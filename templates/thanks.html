@@ -362,6 +362,10 @@ Mart{% endblock %} {% block extra_css %}
     </div>
 
     <div class="action-buttons">
+      <a href="{{ url_for('export_order', order_number=order_number) }}" class="btn-action btn-primary" style="background: linear-gradient(135deg, #107c41, #185c37); color: white;">
+        <i class="fas fa-file-excel"></i>
+        Download Excel Report
+      </a>
       <a href="/shop" class="btn-action btn-primary">
         <i class="fas fa-leaf"></i>
         Continue Shopping
@@ -440,43 +444,14 @@ Mart{% endblock %} {% block extra_css %}
     }
   }
 
-  // Auto redirect after 15 seconds
-  let countdown = 15;
-  function autoRedirect() {
-    countdown--;
-    if (countdown > 0) {
-      setTimeout(autoRedirect, 1000);
-    } else {
-      const notification = document.createElement("div");
-      notification.style.cssText = `
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: #4CAF50;
-      color: white;
-      padding: 1rem 1.5rem;
-      border-radius: 10px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-      z-index: 10000;
-      animation: slideInRight 0.5s ease;
-    `;
-      notification.innerHTML =
-        '<i class="fas fa-home"></i> Redirecting to home...';
-      document.body.appendChild(notification);
-
-      setTimeout(() => {
-        window.location.href = "/";
-      }, 2000);
-    }
-  }
+  // NOTE: Disabled the Auto redirect timer so the user has time to click the Download Excel button
+  // let countdown = 15;
+  // function autoRedirect() { ... }
 
   // Initialize effects
   document.addEventListener("DOMContentLoaded", function () {
     // Start confetti after a short delay
     setTimeout(createConfetti, 800);
-
-    // Start auto redirect timer
-    setTimeout(autoRedirect, 15000);
 
     // Add slide in animation
     const card = document.querySelector(".thanks-card");

@@ -1,11 +1,7 @@
-{% extends "base.html" %} {% block title %}Shopping Cart - Grow Mart{% endblock
-%} {% block extra_css %}
-<link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='css/cart.css') }}"
-/>
+{% extends "base.html" %} {% block title %}Shopping Cart - Grow Mart{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cart.css') }}" />
 {% endblock %} {% block content %}
-<!-- Breadcrumb -->
 <div class="breadcrumb-section">
   <div class="container">
     <nav class="breadcrumb">
@@ -16,7 +12,6 @@
   </div>
 </div>
 
-<!-- Cart Header -->
 <div class="cart-header">
   <div class="container">
     <div class="cart-header-content">
@@ -26,13 +21,10 @@
   </div>
 </div>
 
-<!-- Cart Content -->
 <div class="cart-section">
   <div class="container">
-    <!-- Dynamic Cart loaded from localStorage -->
     <div id="dynamicCart" style="display: none">
       <div class="cart-layout">
-        <!-- Cart Items -->
         <div class="cart-items">
           <div class="cart-items-header">
             <h2>Your Items (<span id="itemCount">0</span>)</h2>
@@ -42,11 +34,9 @@
           </div>
 
           <div class="cart-items-list" id="cartItemsList">
-            <!-- Items will be loaded here by JavaScript -->
-          </div>
+            </div>
         </div>
 
-        <!-- Order Summary -->
         <div class="cart-summary">
           <div class="summary-card">
             <h3>Order Summary</h3>
@@ -70,10 +60,7 @@
             </div>
 
             <div class="checkout-buttons">
-              <button
-                class="btn btn-primary btn-lg checkout-btn"
-                onclick="proceedToCheckout()"
-              >
+              <button class="btn btn-primary btn-lg checkout-btn" onclick="proceedToCheckout()">
                 <i class="fas fa-lock"></i> Proceed to Checkout
               </button>
               <a href="/shop" class="btn btn-outline btn-lg continue-shopping">
@@ -102,7 +89,6 @@
 
     {% if cart_items %}
     <div class="cart-layout">
-      <!-- Cart Items -->
       <div class="cart-items">
         <div class="cart-items-header">
           <h2>Your Items ({{ cart_items|length }})</h2>
@@ -120,59 +106,23 @@
           >
             <div class="cart-item-image">
               {% if 'snake' in item.product.name.lower() %}
-              <img
-                src="https://images.unsplash.com/photo-1509423350716-97f2360b4e09?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1509423350716-97f2360b4e09?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% elif 'monstera' in item.product.name.lower() %}
-              <img
-                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% elif 'peace lily' in item.product.name.lower() %}
-              <img
-                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% elif 'rubber' in item.product.name.lower() %}
-              <img
-                src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% elif 'spider' in item.product.name.lower() %}
-              <img
-                src="https://images.unsplash.com/photo-1558618666-fbd0c1ee0e5e?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1558618666-fbd0c1ee0e5e?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% elif 'aloe' in item.product.name.lower() %}
-              <img
-                src="https://images.unsplash.com/photo-1509589045265-2344768e2169?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1509589045265-2344768e2169?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% elif 'pothos' in item.product.name.lower() %}
-              <img
-                src="https://images.unsplash.com/photo-1597149235987-6418e6c1b6e8?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1597149235987-6418e6c1b6e8?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% elif 'zz' in item.product.name.lower() %}
-              <img
-                src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% else %}
-              <img
-                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop"
-                alt="{{ item.product.name }}"
-                loading="lazy"
-              />
+              <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop" alt="{{ item.product.name }}" loading="lazy" />
               {% endif %}
             </div>
 
@@ -187,13 +137,11 @@
                 <div class="cart-item-features">
                   {% if item.product.light_requirement %}
                   <span class="feature-tag">
-                    <i class="fas fa-sun"></i> {{
-                    item.product.light_requirement|title }} Light
+                    <i class="fas fa-sun"></i> {{ item.product.light_requirement|title }} Light
                   </span>
                   {% endif %} {% if item.product.care_level %}
                   <span class="feature-tag">
-                    <i class="fas fa-leaf"></i> {{ item.product.care_level|title
-                    }} Care
+                    <i class="fas fa-leaf"></i> {{ item.product.care_level|title }} Care
                   </span>
                   {% endif %}
                 </div>
@@ -204,52 +152,25 @@
 
               <div class="cart-item-actions">
                 <div class="quantity-controls">
-                  <button
-                    class="qty-btn minus"
-                    data-item-id="{{ item.id }}"
-                    data-change="-1"
-                  >
+                  <button class="qty-btn minus" data-item-id="{{ item.id }}" data-change="-1">
                     <i class="fas fa-minus"></i>
                   </button>
-                  <input
-                    type="number"
-                    class="qty-input"
-                    value="{{ item.quantity }}"
-                    min="1"
-                    max="99"
-                    data-item-id="{{ item.id }}"
-                  />
-                  <button
-                    class="qty-btn plus"
-                    data-item-id="{{ item.id }}"
-                    data-change="1"
-                  >
+                  <input type="number" class="qty-input" value="{{ item.quantity }}" min="1" max="99" data-item-id="{{ item.id }}" />
+                  <button class="qty-btn plus" data-item-id="{{ item.id }}" data-change="1">
                     <i class="fas fa-plus"></i>
                   </button>
                 </div>
 
                 <div class="cart-item-price">
-                  <span class="item-unit-price"
-                    >₹{{ "%.0f"|format(item.product.price) }} each</span
-                  >
-                  <span class="item-total-price"
-                    >₹{{ "%.0f"|format(item.subtotal) }}</span
-                  >
+                  <span class="item-unit-price">₹{{ "%.0f"|format(item.product.price) }} each</span>
+                  <span class="item-total-price">₹{{ "%.0f"|format(item.subtotal) }}</span>
                 </div>
 
                 <div class="cart-item-buttons">
-                  <button
-                    class="btn-secondary save-later"
-                    data-item-id="{{ item.id }}"
-                    data-action="wishlist"
-                  >
+                  <button class="btn-secondary save-later" data-item-id="{{ item.id }}" data-action="wishlist">
                     <i class="fas fa-heart"></i> Save for Later
                   </button>
-                  <button
-                    class="btn-danger remove-item"
-                    data-item-id="{{ item.id }}"
-                    data-action="remove"
-                  >
+                  <button class="btn-danger remove-item" data-item-id="{{ item.id }}" data-action="remove">
                     <i class="fas fa-trash"></i> Remove
                   </button>
                 </div>
@@ -260,7 +181,6 @@
         </div>
       </div>
 
-      <!-- Order Summary -->
       <div class="cart-summary">
         <div class="summary-card">
           <h3>Order Summary</h3>
@@ -284,22 +204,13 @@
           <div class="promo-section">
             <h4>Have a Promo Code?</h4>
             <div class="promo-input">
-              <input
-                type="text"
-                placeholder="Enter promo code"
-                id="promoCode"
-              />
-              <button class="btn btn-outline" onclick="applyPromo()">
-                Apply
-              </button>
+              <input type="text" placeholder="Enter promo code" id="promoCode" />
+              <button class="btn btn-outline" onclick="applyPromo()">Apply</button>
             </div>
           </div>
 
           <div class="checkout-buttons">
-            <button
-              class="btn btn-primary btn-lg checkout-btn"
-              onclick="proceedToCheckout()"
-            >
+            <button class="btn btn-primary btn-lg checkout-btn" onclick="proceedToCheckout()">
               <i class="fas fa-lock"></i> Proceed to Checkout
             </button>
             <a href="/shop" class="btn btn-outline btn-lg continue-shopping">
@@ -323,17 +234,14 @@
           </div>
         </div>
 
-        <!-- Recently Viewed -->
         <div class="recently-viewed">
           <h3>Recently Viewed</h3>
           <div class="recently-viewed-items">
-            <!-- Recently viewed items will be loaded via JavaScript -->
-          </div>
+            </div>
         </div>
       </div>
     </div>
     {% else %}
-    <!-- Empty Cart -->
     <div class="empty-cart">
       <div class="empty-cart-content">
         <div class="empty-cart-icon">
@@ -378,13 +286,11 @@
   </div>
 </div>
 
-<!-- Recommended Products -->
 <div class="recommended-section">
   <div class="container">
     <h2>You Might Also Like</h2>
     <div class="recommended-products">
-      <!-- Recommended products will be loaded via JavaScript -->
-    </div>
+      </div>
   </div>
 </div>
 {% endblock %} {% block extra_js %}
@@ -546,8 +452,13 @@
   }
 
   function proceedToCheckout() {
-    // Check if cart has items
-    const cartItems = document.querySelectorAll(".cart-item");
+    // Only target cart items from the currently visible layout (prevents duplicated data)
+    const allCartItems = document.querySelectorAll(".cart-item");
+    const cartItems = Array.from(allCartItems).filter(item => {
+      const layout = item.closest('.cart-layout');
+      return layout && layout.style.display !== 'none';
+    });
+
     if (cartItems.length === 0) {
       alert("Your cart is empty! Please add some items first.");
       window.location.href = "/shop";
@@ -555,41 +466,62 @@
     }
 
     // Show loading state
-    const checkoutBtn = document.querySelector(".checkout-btn");
-    if (checkoutBtn) {
-      checkoutBtn.innerHTML =
-        '<i class="fas fa-spinner fa-spin"></i> Processing...';
-      checkoutBtn.disabled = true;
-    }
+    const checkoutBtns = document.querySelectorAll(".checkout-btn");
+    checkoutBtns.forEach(btn => {
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      btn.disabled = true;
+    });
 
-    // Simulate order processing then redirect to thanks page
-    setTimeout(() => {
-      // Send POST request to checkout route
-      fetch("/checkout", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          cart_items: Array.from(cartItems).map((item) => ({
-            name: item.querySelector(".item-name")?.textContent,
-            quantity: item.querySelector(".qty-input")?.value,
-            price: item.dataset.price,
-          })),
-        }),
-      })
-        .then((response) => {
-          if (response.redirected) {
-            window.location.href = response.url;
-          } else {
-            window.location.href = "/thanks";
-          }
-        })
-        .catch((error) => {
-          console.error("Checkout error:", error);
-          window.location.href = "/thanks";
-        });
-    }, 1000);
+    // Extract exactly what we need
+    const itemsData = cartItems.map((item) => {
+      const nameEl = item.querySelector(".cart-item-name");
+      const qtyEl = item.querySelector(".qty-input");
+      return {
+        id: item.dataset.itemId,
+        name: nameEl ? nameEl.textContent.trim() : "Unknown Product",
+        quantity: qtyEl ? qtyEl.value : 1,
+        price: item.dataset.price
+      };
+    });
+
+    // Send POST request to checkout route
+    fetch("/checkout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        cart_items: itemsData
+      }),
+    })
+    .then(response => {
+      // If the user isn't authenticated and the backend returns a redirect to the login page
+      if (response.redirected && response.url.includes('/login')) {
+        window.location.href = response.url;
+        return null;
+      }
+      return response.json();
+    })
+    .then(data => {
+      if (!data) return; // Means we were redirected
+      
+      if (data.success) {
+        // Clear out the frontend local storage on success!
+        localStorage.removeItem("cart");
+        window.location.href = data.redirect;
+      } else {
+        alert(data.message || "Checkout failed");
+        window.location.href = data.redirect || "/cart";
+      }
+    })
+    .catch((error) => {
+      console.error("Checkout error:", error);
+      checkoutBtns.forEach(btn => {
+        btn.innerHTML = '<i class="fas fa-lock"></i> Proceed to Checkout';
+        btn.disabled = false;
+      });
+      alert("Something went wrong with your checkout process. Please try again.");
+    });
   }
 
   function updateCartTotals() {

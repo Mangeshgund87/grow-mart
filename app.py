@@ -2,7 +2,7 @@
 # 
 # 
 # 
-from flask import Flask, render_template, request, jsonify, session, redirect, url_for, flash
+from flask import Flask, render_template, request, jsonify, session, redirect, url_for, flash, send_file
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, logout_user, login_required, current_user
 from flask_mail import Mail, Message
@@ -16,6 +16,8 @@ import json
 import datetime
 from PIL import Image
 import requests
+import pandas as pd
+from io import BytesIO
 from flowering_products import get_all_products, get_featured_products, get_product_by_id
 try:
     import importlib
@@ -1195,24 +1197,192 @@ def smart_farming():
 def checkout():
     """Handle checkout process and redirect to thanks page"""
     if request.method == 'POST':
-        # Process the checkout (simulate order placement)
-        import random
-        import string
-        order_number = ''.join(random.choices(string.digits, k=8))
-        
-        # Clear cart if exists (you can add cart clearing logic here)
-        
-        # Redirect to thanks page with order number
-        return redirect(f'/thanks?order={order_number}')
-    
-    # If GET request, redirect to thanks page directly
-    return redirect('/thanks')
+        try:
+            import random
+            import string
+            order_number = ''.join(random.choices(string.digits, k=8))
+            
+            cart_items_data = []
+            subtotal = 0
+            
+            # 1. First, check if JSON payload was sent from frontend (LocalStorage or Dynamic Cart)
+            if request.is_json:
+                data = request.get_json()
+                frontend_items = data.get('cart_items', [])
+                
+                if frontend_items:
+                    for item in frontend_items:
+                        qty = int(item.get('quantity', 1))
+                        price = float(item.get('price', 0))
+                        product_id = item.get('id')
+                        name = item.get('name', 'Unknown Product')
+                        
+                        subtotal += price * qty
+                        
+                        # Find the actual product in DB to ensure integrity and get SKU
+                        product = None
+                        if product_id and str(product_id).lower() != 'undefined':
+                            product = Product.query.get(product_id)
+                        if not product:
+                            product = Product.query.filter_by(name=name).first()
+                            
+                        actual_sku = product.sku if (product and product.sku) else 'N/A'
+                        actual_product_id = product.id if product else 1 # fallback
+                        
+                        cart_items_data.append({
+                            'product_id': actual_product_id,
+                            'quantity': qty,
+                            'unit_price': price,
+                            'total_price': price * qty,
+                            'product_name': name,
+                            'product_sku': actual_sku
+                        })
+            
+            # 2. If no JSON items, fallback to database cart (Server Cart)
+            if not cart_items_data:
+                db_cart_items = CartItem.query.filter_by(user_id=current_user.id).all()
+                
+                if not db_cart_items:
+                    if request.is_json:
+                        return jsonify({'success': False, 'message': 'Your cart is empty', 'redirect': url_for('cart')})
+                    flash('Your cart is empty', 'error')
+                    return redirect(url_for('cart'))
+                    
+                for item in db_cart_items:
+                    if item.product:
+                        qty = item.quantity
+                        price = item.product.price
+                        subtotal += price * qty
+                        cart_items_data.append({
+                            'product_id': item.product.id,
+                            'quantity': qty,
+                            'unit_price': price,
+                            'total_price': price * qty,
+                            'product_name': item.product.name,
+                            'product_sku': item.product.sku if item.product.sku else 'N/A'
+                        })
+                        
+            # 3. Create the Order record
+            new_order = Order(
+                order_number=order_number,
+                user_id=current_user.id,
+                subtotal=subtotal,
+                total_amount=subtotal, 
+                status='confirmed',
+                payment_status='paid'
+            )
+            db.session.add(new_order)
+            db.session.flush() # Flushes to generate the new_order.id
+            
+            # 4. Create Order Items
+            for item_data in cart_items_data:
+                order_item = OrderItem(
+                    order_id=new_order.id,
+                    product_id=item_data['product_id'],
+                    quantity=item_data['quantity'],
+                    unit_price=item_data['unit_price'],
+                    total_price=item_data['total_price'],
+                    product_name=item_data['product_name'],
+                    product_sku=item_data['product_sku']
+                )
+                db.session.add(order_item)
+            
+            # 5. Clear the user's database cart just in case
+            CartItem.query.filter_by(user_id=current_user.id).delete()
+            
+            # 6. Commit everything to the database
+            db.session.commit()
+            
+            # Return JSON response if requested via Fetch API
+            if request.is_json:
+                return jsonify({'success': True, 'redirect': url_for('thanks', order=order_number)})
+                
+            return redirect(url_for('thanks', order=order_number))
+            
+        except Exception as e:
+            db.session.rollback()
+            logger.error(f"Checkout error: {str(e)}")
+            if request.is_json:
+                return jsonify({'success': False, 'message': 'An error occurred during checkout', 'redirect': url_for('cart')})
+            flash('An error occurred during checkout. Please try again.', 'error')
+            return redirect(url_for('cart'))
+            
+    return redirect(url_for('thanks'))
 
 @app.route('/thanks')
 def thanks():
     """Thank you page after successful order"""
     order_number = request.args.get('order', '12345678')
     return render_template('thanks.html', order_number=order_number)
+
+@app.route('/export-order/<order_number>')
+@login_required
+def export_order(order_number):
+    """Export order details to an Excel file matching the requested format"""
+    try:
+        # Fetch the order from the database
+        order = Order.query.filter_by(order_number=order_number, user_id=current_user.id).first()
+        
+        if not order:
+            flash('Order not found or you do not have permission to view it.', 'error')
+            return redirect(url_for('index'))
+            
+        # Prepare data for the Excel DataFrame
+        data = []
+        for item in order.items:
+            data.append({
+                'Order Number': order.order_number,
+                'Order Date': order.created_at.strftime('%Y-%m-%d %H:%M:%S'),
+                'User Account': f"{current_user.first_name} {current_user.last_name} ({current_user.email})",
+                'Product ID': item.product_sku if item.product_sku else 'N/A',
+                'Product Name': item.product_name,
+                'Quantity': item.quantity,
+                'Unit Price': item.unit_price,
+                'Total Price': item.total_price
+            })
+            
+        df = pd.DataFrame(data)
+        
+        # Create and append the Grand Total row
+        grand_total_row = pd.DataFrame([{
+            'Order Number': 'GRAND TOTAL',
+            'Order Date': '',
+            'User Account': '',
+            'Product ID': '',
+            'Product Name': '',
+            'Quantity': '',
+            'Unit Price': '',
+            'Total Price': order.total_amount
+        }])
+        
+        df = pd.concat([df, grand_total_row], ignore_index=True)
+        
+        # Write to a BytesIO stream instead of a physical file
+        output = BytesIO()
+        with pd.ExcelWriter(output, engine='openpyxl') as writer:
+            sheet_name = f'Order_{order_number}'
+            df.to_excel(writer, index=False, sheet_name=sheet_name)
+            
+            # Adjust column widths for better readability
+            worksheet = writer.sheets[sheet_name]
+            for idx, col in enumerate(df.columns):
+                max_len = max(df[col].astype(str).map(len).max(), len(col)) + 2
+                worksheet.column_dimensions[chr(65 + idx)].width = max_len
+        
+        output.seek(0)
+        
+        return send_file(
+            output,
+            mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            as_attachment=True,
+            download_name=f'Order_Report_GM{order_number}.xlsx'
+        )
+        
+    except Exception as e:
+        logger.error(f"Error exporting order: {str(e)}")
+        flash('Failed to generate order report.', 'error')
+        return redirect(url_for('thanks', order=order_number))
+
 
 @app.route('/services')
 def services():
