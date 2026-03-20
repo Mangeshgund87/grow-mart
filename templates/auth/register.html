@@ -1,0 +1,154 @@
+{% extends "base.html" %} {% block title %}Register - Grow Mart{% endblock %} {%
+block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/auth.css') }}"
+/>
+{% endblock %} {% block content %}
+<div class="auth-container">
+  <div class="container">
+    <div class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>Join Grow Mart</h1>
+          <p>Create your account and start your gardening journey</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+          {% with messages = get_flashed_messages(with_categories=true) %} {% if
+          messages %} {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            <i
+              class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-triangle' }}"
+            ></i>
+            {{ message }}
+          </div>
+          {% endfor %} {% endif %} {% endwith %}
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first_name">
+                <i class="fas fa-user"></i>
+                First Name
+              </label>
+              <input
+                type="text"
+                id="first_name"
+                name="first_name"
+                required
+                placeholder="Enter your first name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="last_name">
+                <i class="fas fa-user"></i>
+                Last Name
+              </label>
+              <input
+                type="text"
+                id="last_name"
+                name="last_name"
+                required
+                placeholder="Enter your last name"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">
+              <i class="fas fa-envelope"></i>
+              Email Address
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              placeholder="your.email@example.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="username">
+              <i class="fas fa-user-circle"></i>
+              Username
+            </label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              required
+              placeholder="Choose a unique username"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="password">
+                <i class="fas fa-lock"></i>
+                Password
+              </label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                placeholder="Create a strong password"
+              />
+            </div>
+            <div class="form-group">
+              <label for="confirm_password">
+                <i class="fas fa-lock"></i>
+                Confirm Password
+              </label>
+              <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                required
+                placeholder="Re-enter your password"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">
+              <i class="fas fa-phone"></i>
+              Phone Number (Optional)
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Enter your phone number"
+            />
+          </div>
+
+          <div class="form-terms">
+            <label class="checkbox">
+              <input type="checkbox" name="agree_terms" required />
+              <span class="checkmark"></span>
+              <span
+                >I agree to the <a href="#">Terms of Service</a> and
+                <a href="#">Privacy Policy</a></span
+              >
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fas fa-user-plus"></i>
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>
+            Already have an account?
+            <a href="{{ url_for('login') }}">Sign in here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

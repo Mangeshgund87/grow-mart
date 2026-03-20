@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<!-- Force site-wide dark mode by setting data-theme on the root element -->
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Preferred theme color for browsers (dark) -->
+    <meta name="theme-color" content="#1E1E1E" />
+    <title>
+      {% block title %}Grow Mart - Smart Nursery & Agri Store {% endblock %}
+    </title>
+
+    <!-- CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/themes.css') }}"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="{{ url_for('static', filename='images/favicon.ico') }}"
+    />
+
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <!-- Theme Toggle removed per request (black & white / theme switching disabled) -->
+
+    <!-- Shared header included site-wide -->
+    {% include 'header.html' %}
+
+
+    <!-- Main Content -->
+    <main class="main-content">{% block content %}{% endblock %}</main>
+
+    <!-- Cart Sidebar (Site-wide) -->
+    <div id="cartSidebar" class="cart-sidebar">
+      <div class="cart-header">
+        <h3>Your Cart</h3>
+        <button onclick="toggleCart()">&times;</button>
+      </div>
+      <div class="cart-content">
+        <div id="cartItems"></div>
+        <div id="cartEmpty" style="text-align: center; padding: 2rem; color: #666;">
+          Your cart is empty
+        </div>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-line">
+          <span>Total:</span>
+          <span>₹<span id="cartTotal">0</span></span>
+        </div>
+        <button class="btn-checkout" onclick="checkout()">
+          <i class="fas fa-shopping-bag"></i> Checkout
+        </button>
+        <button class="btn-view-cart" onclick="viewCart()">
+          <i class="fas fa-shopping-cart"></i> View Full Cart
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Toggle Button (Site-wide) -->
+    <div class="cart-toggle" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cartCount">0</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section footer-brand">
+            <div class="footer-logo-container">
+              <div class="footer-logo-content">
+                <img
+                  src="{{ url_for('static', filename='images/logo.png') }}"
+                  alt="Grow Mart Logo"
+                  class="footer-logo-image"
+                />
+                <div class="footer-logo-text-content">
+                  <span class="footer-logo-text">Grow Mart</span>
+                  <span class="footer-logo-tagline"
+                    >Smart Gardening Solutions</span
+                  >
+                </div>
+              </div>
+              <p class="footer-description">
+                Your trusted partner in smart gardening and agriculture. Growing green, growing smart!
+              </p>
+            </div>
+            <div class="footer-social-links">
+              <h5>Follow Us</h5>
+              <div class="social-links-grid">
+                <a href="#" class="social-link facebook" aria-label="Facebook">
+                  <i class="fab fa-facebook-f"></i>
+                  <span>Facebook</span>
+                </a>
+                <a
+                  href="#"
+                  class="social-link instagram"
+                  aria-label="Instagram"
+                >
+                  <i class="fab fa-instagram"></i>
+                  <span>Instagram</span>
+                </a>
+                <a href="#" class="social-link twitter" aria-label="Twitter">
+                  <i class="fab fa-twitter"></i>
+                  <span>Twitter</span>
+                </a>
+                <a href="#" class="social-link youtube" aria-label="YouTube">
+                  <i class="fab fa-youtube"></i>
+                  <span>YouTube</span>
+                </a>
+                <a href="#" class="social-link whatsapp" aria-label="WhatsApp">
+                  <i class="fab fa-whatsapp"></i>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/shop">Nursery</a></li>
+              <li><a href="/agricultural">Agricultural Products</a></li>
+              <li><a href="/services">Services</a></li>
+              <li><a href="/about">About Us</a></li>
+              <li><a href="/contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Services</h4>
+            <ul>
+              <li>Landscaping</a></li>
+              <li>Terrace Garden</a></li>
+              <li>Plant Maintenance</a></li>
+              <li>Garden Consultation</a></li>
+              <li> Doctor</a></li>
+              <li>Membership</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Contact Info</h4>
+            <div class="contact-info">
+              <p class="contact-address">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>123 Green Street, Garden City, GC 12345</span>
+              </p>
+              <div class="contact-details-line">
+                <span class="contact-item">
+                  <i class="fas fa-phone"></i>
+                  <a href="tel:+919876543210">+91 98765 43210</a>
+                </span>
+                <span class="contact-divider">|</span>
+                <span class="contact-item">
+                  <i class="fas fa-envelope"></i>
+                  <a href="mailto:info@growmart.com">info@growmart.com</a>
+                </span>
+                <span class="contact-divider">|</span>
+                <span class="contact-item">
+                  <i class="fas fa-clock"></i>
+                  <span>Mon-Sat: 9:00 AM - 8:00 PM</span>
+                </span>
+              </div>
+            </div>
+            <div class="newsletter">
+              <h5>Subscribe to Newsletter</h5>
+              <form class="newsletter-form">
+                <input type="email" placeholder="Your email" required />
+                <button type="submit">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-bottom-content">
+            <div class="footer-brand-small">
+              <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="Grow Mart Logo"
+                class="footer-bottom-logo"
+              />
+              <span>&copy; 2025 Grow Mart. All rights reserved.</span>
+            </div>
+            <div class="footer-bottom-links">
+              <a >Privacy Policy</a>
+              <a >Terms & Conditions</a>
+              <a >Return Policy</a>
+              <a >Shipping Policy</a>
+            </div>
+            <div class="footer-bottom-badges">
+              <span class="secure-badge">
+                <i class="fas fa-shield-alt"></i>
+                <small>Secure Shopping</small>
+              </span>
+              <span class="organic-badge">
+                <i class="fas fa-leaf"></i>
+                <small>100% Organic</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Chatbot removed site-wide -->
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <!-- Theme script removed to disable user theme switching -->
+    {% if request.path != '/shop' %}
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/search.js') }}"></script>
+
+    <!-- Cart Update Script -->
+    <script>
+      // Update cart count from localStorage
+      function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cartCountElement = document.getElementById("cartCount");
+        if (cartCountElement) {
+          // Count total items including quantities
+          const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+          cartCountElement.textContent = totalItems;
+        }
+      }
+
+      // Display cart items in sidebar
+      function displaySidebarCart() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const cartItemsDiv = document.getElementById("cartItems");
+        const cartEmptyDiv = document.getElementById("cartEmpty");
+        const cartTotalSpan = document.getElementById("cartTotal");
+
+        if (cart.length === 0) {
+          if (cartItemsDiv) cartItemsDiv.innerHTML = "";
+          if (cartEmptyDiv) cartEmptyDiv.style.display = "block";
+          if (cartTotalSpan) cartTotalSpan.textContent = "0";
+          return;
+        }
+
+        if (cartEmptyDiv) cartEmptyDiv.style.display = "none";
+
+        let total = 0;
+        let html = "";
+
+        cart.forEach(item => {
+          const itemTotal = (Number(item.price) || 0) * (Number(item.quantity) || 1);
+          total += itemTotal;
+          
+          const itemId = typeof item.id === 'string' ? `'${item.id}'` : item.id;
+          
+          html += `
+            <div class="sidebar-cart-item">
+              <img src="${item.image || 'https://via.placeholder.com/60'}" alt="${item.name}" />
+              <div class="item-info">
+                <h4>${item.name}</h4>
+                <p class="item-price">₹${Number(item.price).toFixed(0)} × ${item.quantity}</p>
+              </div>
+              <div class="item-actions">
+                <button class="btn-qty" onclick="updateSidebarQuantity(${itemId}, -1)">-</button>
+                <span>${item.quantity}</span>
+                <button class="btn-qty" onclick="updateSidebarQuantity(${itemId}, 1)">+</button>
+                <button class="btn-remove" onclick="removeSidebarItem(${itemId})">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        });
+
+        if (cartItemsDiv) cartItemsDiv.innerHTML = html;
+        if (cartTotalSpan) cartTotalSpan.textContent = total.toFixed(0);
+      }
+
+      // Update quantity in sidebar
+      function updateSidebarQuantity(itemId, change) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const item = cart.find(i => i.id == itemId);
+        
+        if (item) {
+          item.quantity = Number(item.quantity) + change;
+          if (item.quantity <= 0) {
+            cart = cart.filter(i => i.id != itemId);
+          }
+          localStorage.setItem("cart", JSON.stringify(cart));
+          updateCartCount();
+          displaySidebarCart();
+        }
+      }
+
+      // Remove item from sidebar
+      function removeSidebarItem(itemId) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart = cart.filter(i => i.id != itemId);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        displaySidebarCart();
+        if (typeof window.showNotification === 'function') {
+          window.showNotification("Item removed from cart", "success");
+        }
+      }
+
+      // Toggle cart sidebar
+      function toggleCart() {
+        const sidebar = document.getElementById("cartSidebar");
+        if (sidebar) {
+          const isOpen = sidebar.classList.contains("open");
+          if (!isOpen) {
+            displaySidebarCart(); // Refresh cart display when opening
+          }
+          sidebar.classList.toggle("open");
+        }
+      }
+
+      // View full cart page
+      function viewCart() {
+        window.location.href = "/cart";
+      }
+
+      // Checkout
+      function checkout() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        if (cart.length === 0) {
+          if (typeof window.showNotification === 'function') {
+            window.showNotification("Your cart is empty!", "error");
+          } else {
+            alert("Your cart is empty!");
+          }
+          return;
+        }
+        window.location.href = "/cart";
+      }
+
+      // Update on page load
+      document.addEventListener("DOMContentLoaded", updateCartCount);
+
+      // Update when localStorage changes (from other tabs)
+      window.addEventListener("storage", function (e) {
+        if (e.key === "cart") {
+          updateCartCount();
+        }
+      });
+
+      // Simple notification system
+      window.showNotification = function(message, type) {
+        type = type || 'success';
+        const notif = document.createElement('div');
+        notif.style.cssText = 'position:fixed;top:20px;right:20px;background:' + (type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3') + ';color:white;padding:1rem 1.5rem;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.2);z-index:10000;animation:slideIn 0.3s ease;font-size:0.95rem;';
+        notif.innerHTML = '<i class="fas fa-' + (type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle') + '"></i> ' + message;
+        document.body.appendChild(notif);
+        setTimeout(function() {
+          notif.style.animation = 'slideOut 0.3s ease';
+          setTimeout(function() { notif.remove(); }, 300);
+        }, 3000);
+      };
+
+      // Add CSS for animations
+      if (!document.getElementById('notificationStyles')) {
+        const style = document.createElement('style');
+        style.id = 'notificationStyles';
+        style.textContent = '@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(400px);opacity:0}}';
+        document.head.appendChild(style);
+      }
+
+      // Add CSS for cart sidebar and toggle
+      if (!document.getElementById('cartStyles')) {
+        const style = document.createElement('style');
+        style.id = 'cartStyles';
+        style.textContent = `
+          .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 400px;
+            max-width: 90vw;
+            height: 100vh;
+            background: var(--card-background, #ffffff);
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+            transition: right 0.3s ease;
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+          }
+          .cart-sidebar.open {
+            right: 0;
+          }
+          .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--primary-color, #4caf50);
+            color: white;
+          }
+          .cart-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+          }
+          .cart-header button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+          }
+          .cart-header button:hover {
+            transform: scale(1.2);
+          }
+          .cart-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+          }
+          .sidebar-cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color, #e0e0e0);
+            align-items: center;
+          }
+          .sidebar-cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+          }
+          .sidebar-cart-item .item-info {
+            flex: 1;
+          }
+          .sidebar-cart-item .item-info h4 {
+            margin: 0 0 0.25rem 0;
+            font-size: 0.95rem;
+            color: var(--text-color, #333);
+          }
+          .sidebar-cart-item .item-price {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted, #666);
+          }
+          .sidebar-cart-item .item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+          }
+          .btn-qty {
+            background: var(--primary-color, #4caf50);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .btn-qty:hover {
+            opacity: 0.8;
+          }
+          .btn-remove {
+            background: #f44336;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          .btn-remove:hover {
+            opacity: 0.8;
+          }
+          .cart-footer {
+            padding: 1.5rem;
+            background: var(--background-alt, #f5f5f5);
+            border-top: 2px solid var(--border-color, #e0e0e0);
+          }
+          .cart-total-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--text-color, #333);
+          }
+          .btn-checkout, .btn-view-cart {
+            width: 100%;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+          }
+          .btn-checkout {
+            background: var(--primary-color, #4caf50);
+            color: white;
+            margin-bottom: 0.75rem;
+          }
+          .btn-checkout:hover {
+            background: var(--primary-dark, #388e3c);
+            transform: translateY(-2px);
+          }
+          .btn-view-cart {
+            background: var(--secondary-color, #2196F3);
+            color: white;
+          }
+          .btn-view-cart:hover {
+            background: #1976D2;
+            transform: translateY(-2px);
+          }
+          .cart-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color, #4caf50);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.5);
+            z-index: 999;
+            transition: all 0.3s ease;
+          }
+          .cart-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+          }
+          .cart-toggle i {
+            font-size: 1.5rem;
+          }
+          #cartCount {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #f44336;
+            color: white;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+          }
+          @media (max-width: 768px) {
+            .cart-sidebar {
+              width: 100%;
+              right: -100%;
+            }
+            .cart-toggle {
+              width: 50px;
+              height: 50px;
+              bottom: 20px;
+              right: 20px;
+            }
+            .cart-toggle i {
+              font-size: 1.25rem;
+            }
+            #cartCount {
+              min-width: 20px;
+              height: 20px;
+              font-size: 0.7rem;
+            }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+    </script>
+
+      <!-- Normalize Add-to-Cart button labels site-wide -->
+      <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          document.querySelectorAll('button.btn-cart, button.add-to-cart-btn, button.btn-add-to-cart').forEach(function (btn) {
+            var icon = btn.querySelector('i');
+            if (icon) {
+              btn.innerHTML = icon.outerHTML + ' Add to Cart';
+            } else if (btn.textContent.trim() === '' || btn.textContent.trim() === 'Add') {
+              btn.textContent = 'Add to Cart';
+            }
+          });
+        });
+      </script>
+
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,513 @@
+{% extends "base.html" %} {% block title %}Order Successful - Thank You - Grow
+Mart{% endblock %} {% block extra_css %}
+<style>
+  .thanks-container {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #000000, #111111, #1a1a1a);
+  }
+
+  .thanks-card {
+    background: linear-gradient(145deg, #0a0a0a, #1a1a1a);
+    padding: 4rem 3rem;
+    border-radius: 25px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #333;
+  }
+
+  .thanks-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #00e676, #4caf50, #00e676);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .success-icon {
+    font-size: 5rem;
+    color: #00e676;
+    margin-bottom: 2rem;
+    animation: successPulse 2s ease-in-out infinite;
+    position: relative;
+    text-shadow: 0 0 20px #00e676;
+  }
+
+  .success-icon::after {
+    content: "✨";
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 2rem;
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+
+  @keyframes successPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes sparkle {
+    0%,
+    100% {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: rotate(180deg) scale(1.2);
+    }
+  }
+
+  .thanks-title {
+    font-size: 2.8rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .thanks-subtitle {
+    font-size: 1.3rem;
+    color: #00e676;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-shadow: 0 0 10px #00e676;
+  }
+
+  .thanks-message {
+    font-size: 1.1rem;
+    color: #e0e0e0;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    background: rgba(0, 230, 118, 0.1);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #00e676;
+    border: 1px solid rgba(0, 230, 118, 0.3);
+  }
+
+  .order-details {
+    background: linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.6),
+      rgba(26, 26, 26, 0.8)
+    );
+    padding: 2.5rem;
+    border-radius: 18px;
+    margin: 2.5rem 0;
+    border: 1px solid rgba(0, 230, 118, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    width: 100%;
+  }
+
+  .order-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #00e676;
+    background: rgba(30, 30, 30, 0.8);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    box-shadow: 0 4px 12px rgba(0, 230, 118, 0.3);
+    letter-spacing: 1px;
+    border: 2px dashed #00e676;
+    text-shadow: 0 0 10px #00e676;
+  }
+
+  .order-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .info-item {
+    background: rgba(42, 42, 42, 0.8);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .info-label {
+    font-size: 0.9rem;
+    color: #b0b0b0;
+    margin-bottom: 0.5rem;
+  }
+
+  .info-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .btn-action {
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #00e676, #4caf50);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(0, 230, 118, 0.4);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #4caf50, #00c853);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 230, 118, 0.6);
+    color: #000;
+  }
+
+  .btn-secondary {
+    background: rgba(42, 42, 42, 0.8);
+    color: #00e676;
+    border: 2px solid #00e676;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-secondary:hover {
+    background: #00e676;
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 230, 118, 0.4);
+  }
+
+  .features-section {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 2px dashed rgba(0, 230, 118, 0.4);
+    width: 100%;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .feature-item {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2rem 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(0, 230, 118, 0.3);
+  }
+
+  .feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 230, 118, 0.3);
+    border-color: rgba(0, 230, 118, 0.5);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    color: #00e676;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px #00e676;
+  }
+
+  .feature-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+  }
+
+  .feature-desc {
+    font-size: 0.9rem;
+    color: #b0b0b0;
+    line-height: 1.5;
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #00e676;
+    animation: confetti-fall 3s linear infinite;
+    box-shadow: 0 0 6px #00e676;
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(-100vh) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .thanks-title {
+      font-size: 2.2rem;
+    }
+
+    .thanks-card {
+      padding: 2rem 1rem;
+      margin: 1rem;
+    }
+
+    .order-info {
+      grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn-action {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="thanks-container">
+  <div class="thanks-card">
+    <div class="success-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+
+    <h1 class="thanks-title">Thank You for Your Order 🎉</h1>
+    <h2 class="thanks-subtitle">!</h2>
+
+    <div class="thanks-message">
+      <p>
+        Your order has been <strong>successfully placed</strong> and is being
+        processed.
+      </p>
+    </div>
+
+    <div class="order-details">
+      <h3 style="margin-top: 0; color: #ffffff; margin-bottom: 1rem">
+        <i class="fas fa-receipt"></i> Order Information
+      </h3>
+
+      <div class="order-number">
+        Order #: GM{{ order_number or '12345678' }}
+      </div>
+
+      <div class="order-info">
+        <div class="info-item">
+          <div class="info-label">Payment Status</div>
+          <div class="info-value">✅ Confirmed</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Delivery Time</div>
+          <div class="info-value">3-5 Business Days</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Order Status</div>
+          <div class="info-value">📦 Processing</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Support</div>
+          <div class="info-value">24/7 Available</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <a href="/shop" class="btn-action btn-primary">
+        <i class="fas fa-leaf"></i>
+        Continue Shopping
+      </a>
+      <a href="/" class="btn-action btn-secondary">
+        <i class="fas fa-home"></i>
+        Back to Home
+      </a>
+    </div>
+
+    <div class="features-section">
+      <h3 style="color: #ffffff; margin-bottom: 1rem">Why Choose Grow Mart?</h3>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <div class="feature-title">Secure Payment</div>
+          <div class="feature-desc">
+            100% secure transactions with trusted payment gateways
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-shipping-fast"></i>
+          </div>
+          <div class="feature-title">Fast Delivery</div>
+          <div class="feature-desc">
+            Quick and safe delivery to your doorstep
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <div class="feature-title">Quality Plants</div>
+          <div class="feature-desc">Fresh, healthy plants guaranteed</div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <div class="feature-title">Expert Support</div>
+          <div class="feature-desc">Plant care experts ready to help</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Create confetti effect
+  function createConfetti() {
+    const colors = ["#4CAF50", "#8BC34A", "#66BB6A", "#81C784", "#A5D6A7"];
+
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "%";
+        confetti.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 2 + "s";
+        confetti.style.animationDuration = Math.random() * 2 + 3 + "s";
+
+        document.querySelector(".thanks-container").appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 5000);
+      }, i * 100);
+    }
+  }
+
+  // Auto redirect after 15 seconds
+  let countdown = 15;
+  function autoRedirect() {
+    countdown--;
+    if (countdown > 0) {
+      setTimeout(autoRedirect, 1000);
+    } else {
+      const notification = document.createElement("div");
+      notification.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      z-index: 10000;
+      animation: slideInRight 0.5s ease;
+    `;
+      notification.innerHTML =
+        '<i class="fas fa-home"></i> Redirecting to home...';
+      document.body.appendChild(notification);
+
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 2000);
+    }
+  }
+
+  // Initialize effects
+  document.addEventListener("DOMContentLoaded", function () {
+    // Start confetti after a short delay
+    setTimeout(createConfetti, 800);
+
+    // Start auto redirect timer
+    setTimeout(autoRedirect, 15000);
+
+    // Add slide in animation
+    const card = document.querySelector(".thanks-card");
+    card.style.animation = "slideInUp 0.8s ease-out";
+  });
+
+  // Add CSS for animations
+  const style = document.createElement("style");
+  style.textContent = `
+  @keyframes slideInUp {
+    from {
+      transform: translateY(50px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideInRight {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+`;
+  document.head.appendChild(style);
+</script>
+{% endblock %}

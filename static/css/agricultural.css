@@ -1,0 +1,457 @@
+/* ============================================
+   Agricultural Products Page - Modern Clean Design
+   ============================================ */
+
+/* Color Palette */
+:root {
+  --primary-green: #2ecc71;
+  --green-dark: #27ae60;
+  --green-light: #52d681;
+  --bg-page: #0a1015;
+  --bg-card: #111921;
+  --text-primary: #e8f0f7;
+  --text-secondary: #9ba5b0;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 12px 48px rgba(46, 204, 113, 0.15);
+}
+
+/* Page Container */
+.agricultural-products-page {
+  background: var(--bg-page);
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* Hero Section */
+.shop-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  background-color: #081018;
+  overflow: hidden;
+  margin-top: 0;
+  margin-bottom: 3rem;
+}
+
+.shop-hero .hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.shop-hero .hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2; /* show full image */
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+.shop-hero .hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 2rem;
+}
+
+.shop-hero .hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  padding: 0.7rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--primary-green);
+}
+
+.shop-hero .hero-text h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.shop-hero .text-gradient {
+  background: linear-gradient(135deg, var(--primary-green), var(--green-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shop-hero .hero-sub {
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.shop-hero .hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2.5rem;
+}
+
+.shop-hero .stat {
+  text-align: center;
+}
+
+.shop-hero .stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-green);
+  margin-bottom: 0.3rem;
+}
+
+.shop-hero .stat-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Section Styling */
+.shop-section {
+  padding: 3rem 0;
+}
+
+.agricultural-products-page .container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-tag {
+  display: inline-block;
+  background: rgba(46, 204, 113, 0.1);
+  color: var(--primary-green);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.section-header h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+}
+
+.section-header h2 i {
+  color: var(--primary-green);
+  margin-right: 0.5rem;
+}
+
+.section-header p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Products Grid - Uniform Layout */
+.products-grid,
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+/* Uniform Card Design */
+.plant-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.plant-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(46, 204, 113, 0.3);
+}
+
+/* Card Image Section */
+.plant-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(135deg, #1a2329 0%, #0d1418 100%);
+  overflow: hidden;
+}
+
+.plant-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.plant-card:hover .plant-image img {
+  transform: scale(1.05);
+}
+
+/* Badges */
+.plant-badge,
+.plant-category-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(46, 204, 113, 0.95);
+  color: #fff;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(10px);
+}
+
+.plant-category-badge {
+  left: auto;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Card Info Section */
+.plant-info {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.plant-info h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.botanical-name {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.8rem;
+  font-style: italic;
+}
+
+.plant-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+/* Plant Details Tags */
+.plant-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.plant-details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.plant-details span i {
+  color: var(--primary-green);
+  font-size: 0.85rem;
+}
+
+/* Price Section */
+.plant-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary-green);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* UNIFORM BUTTON - ALL SAME SIZE */
+.add-to-cart-btn,
+.btn-cart,
+.plant-info button {
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  min-width: 0 !important;
+  background: linear-gradient(
+    135deg,
+    var(--primary-green),
+    var(--green-dark)
+  ) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.25s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  box-shadow: 0 4px 16px rgba(46, 204, 113, 0.25) !important;
+  padding: 0 1rem !important;
+  margin: 0 !important;
+}
+
+.add-to-cart-btn:hover,
+.btn-cart:hover,
+.plant-info button:hover {
+  background: linear-gradient(
+    135deg,
+    var(--green-light),
+    var(--primary-green)
+  ) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 24px rgba(46, 204, 113, 0.4) !important;
+}
+
+/* Dark theme */
+.dark-theme .agricultural-products-page {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.dark-theme .plant-card {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.dark-theme .add-to-cart-btn,
+.dark-theme .btn-cart {
+  background: linear-gradient(
+    135deg,
+    var(--primary-green),
+    var(--green-dark)
+  ) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .products-grid,
+  .plants-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-hero .hero-text h1 {
+    font-size: 2.5rem;
+  }
+  .shop-hero .hero-stats {
+    gap: 2rem;
+  }
+  .products-grid,
+  .plants-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .agricultural-products-page .container {
+    padding: 0 1rem;
+  }
+  .section-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-hero {
+    min-height: 70vh;
+  }
+  .shop-hero .hero-text h1 {
+    font-size: 2rem;
+  }
+  .shop-hero .hero-stats {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .products-grid,
+  .plants-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .plant-image {
+    height: 200px;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.plant-card {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.plant-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.plant-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.plant-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.plant-card:nth-child(4) {
+  animation-delay: 0.2s;
+}
+.plant-card:nth-child(5) {
+  animation-delay: 0.25s;
+}
+.plant-card:nth-child(6) {
+  animation-delay: 0.3s;
+}

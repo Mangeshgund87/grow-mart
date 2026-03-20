@@ -1,0 +1,4849 @@
+<!-- Agricultural Products Page -->
+{% extends "base.html" %} {% block title %}Agricultural Products & Chemicals -
+Grow Mart{% endblock %} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/agricultural.css') }}"
+/>
+{% endblock %} {% block content %}
+<main class="agricultural-products-page dark-theme">
+  <!-- Hero Section -->
+  <section class="shop-hero">
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1920&h=800&fit=crop"
+        alt="Agricultural Products"
+      />
+    </div>
+    <div class="hero-content container">
+      <div class="hero-left">
+        <span class="hero-badge">
+          <i class="fas fa-leaf"></i> Premium Quality
+        </span>
+        <div class="hero-text">
+          <h1>
+            Agricultural <span class="text-gradient">Products & Chemicals</span>
+          </h1>
+          <p class="hero-sub">
+            🌾 Complete range of Insecticides, Fungicides, Herbicides, and
+            Agricultural Chemicals for better crop protection and higher yields
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-stats">
+          <div class="stat">
+            <i
+              class="fas fa-box"
+              style="font-size: 1.5rem; color: #4caf50; margin-bottom: 0.5rem"
+            ></i>
+            <span class="stat-number">100+</span>
+            <span class="stat-label">Products</span>
+          </div>
+          <div class="stat">
+            <i
+              class="fas fa-shield-alt"
+              style="font-size: 1.5rem; color: #4caf50; margin-bottom: 0.5rem"
+            ></i>
+            <span class="stat-number">10</span>
+            <span class="stat-label">Categories</span>
+          </div>
+          <div class="stat">
+            <i
+              class="fas fa-truck"
+              style="font-size: 1.5rem; color: #4caf50; margin-bottom: 0.5rem"
+            ></i>
+            <span class="stat-number">Fast</span>
+            <span class="stat-label">Delivery</span>
+          </div>
+          <div class="stat">
+            <i
+              class="fas fa-certificate"
+              style="font-size: 1.5rem; color: #ffd700; margin-bottom: 0.5rem"
+            ></i>
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Authentic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) Fungicides Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Disease Control</span>
+        <h2><i class="fas fa-shield-alt"></i> Fungicides</h2>
+        <p>Advanced fungicides for plant disease prevention and control</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Fungicide 1: Tebuconazole -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://cpimg.tistatic.com/09867373/b/4/Tebuconazole-25-9-EC-Fungicide..jpg"
+              alt="Tebuconazole"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Tebuconazole 25.9% EC</h3>
+            <p class="botanical-name">Triazole Group</p>
+            <p class="plant-description">
+              Systemic fungicide for sheath blight, rust, and leaf spot diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Broad Spectrum</span>
+            </div>
+            <div class="plant-price">₹649</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="101"
+              data-name="Tebuconazole 25.9% EC"
+              data-price="649"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 2: Myclobutanil -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2025/5/508776004/WH/BY/YP/26332674/mycloid-myclobutanil-10-wp.jpg"
+              alt="Myclobutanil"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Myclobutanil 10% WP</h3>
+            <p class="botanical-name">Triazole Group</p>
+            <p class="plant-description">
+              Effective against powdery mildew and apple scab diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Protective</span>
+              <span><i class="fas fa-apple-alt"></i> Fruit Crops</span>
+            </div>
+            <div class="plant-price">₹729</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="102"
+              data-name="Myclobutanil 10% WP"
+              data-price="729"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 3: Penconazole -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.rayfull.net/uploads/202028235/penconazole55116382444.jpg"
+              alt="Penconazole"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Penconazole 10% EC</h3>
+            <p class="botanical-name">Triazole Group</p>
+            <p class="plant-description">
+              Controls powdery mildew in grapes and apple diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-wine-bottle"></i> Grapes</span>
+            </div>
+            <div class="plant-price">₹799</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="103"
+              data-name="Penconazole 10% EC"
+              data-price="799"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 4: Fluopyram -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2024/8/445875463/ES/VR/JP/140711730/fluopyram-17-7-sc.jpg"
+              alt="Fluopyram"
+            />
+            <div class="plant-badge">Advanced</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Fluopyram 17.7% SC</h3>
+            <p class="botanical-name">Pyridinyl-ethyl-benzamide</p>
+            <p class="plant-description">
+              Next-generation fungicide for soil-borne and foliar diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-seedling"></i> Soil Health</span>
+            </div>
+            <div class="plant-price">₹949</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="104"
+              data-name="Fluopyram 17.7% SC"
+              data-price="949"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 5: Boscalid -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.rayfull.net/uploads/202028235/boscalid24051496733.jpg"
+              alt="Boscalid"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Boscalid 25.2% SC</h3>
+            <p class="botanical-name">Carboxamide Group</p>
+            <p class="plant-description">
+              Broad-spectrum control of leaf spot and blight diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹879</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="105"
+              data-name="Boscalid 25.2% SC"
+              data-price="879"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 6: Chlorothalonil -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://image.made-in-china.com/2f0j00oAlWwqSKSYkG/Chlorothalonil-Fungicide-50-Wp-75-Wp-40-Sc-75-Wdg-97-Tc-72-Sc-50-Sc.webp"
+              alt="Chlorothalonil"
+            />
+            <div class="plant-badge">Trusted</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Chlorothalonil 75% WP</h3>
+            <p class="botanical-name">Multi-site Action</p>
+            <p class="plant-description">
+              Proven multi-site fungicide for vegetable and fruit crops
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Protective</span>
+              <span><i class="fas fa-leaf"></i> Multi-crop</span>
+            </div>
+            <div class="plant-price">₹599</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="106"
+              data-name="Chlorothalonil 75% WP"
+              data-price="599"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 7: Captan -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/61vhbWcsnSL.jpg"
+              alt="Captan"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Captan 50% WP</h3>
+            <p class="botanical-name">Phthalimide Group</p>
+            <p class="plant-description">
+              Protective fungicide for fruit and vegetable diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-apple-alt"></i> Fruits</span>
+            </div>
+            <div class="plant-price">₹549</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="107"
+              data-name="Captan 50% WP"
+              data-price="549"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 8: Thiram -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2023/12/371642625/SZ/JJ/TO/9550204/thiron-thiram-75-ws-ds-500x500.jpg"
+              alt="Thiram"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Thiram 75% WS</h3>
+            <p class="botanical-name">Dithiocarbamate</p>
+            <p class="plant-description">
+              Seed treatment and foliar fungicide for disease protection
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-seed"></i> Seed Treatment</span>
+              <span><i class="fas fa-leaf"></i> Foliar</span>
+            </div>
+            <div class="plant-price">₹499</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="108"
+              data-name="Thiram 75% WS"
+              data-price="499"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 9: Zineb -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.globalcropcare.com/wp-content/uploads/2023/03/G-75.png"
+              alt="Zineb"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Zineb 75% WP</h3>
+            <p class="botanical-name">Dithiocarbamate</p>
+            <p class="plant-description">
+              Multi-site protective fungicide for various crops
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Protective</span>
+              <span><i class="fas fa-leaf"></i> Multi-crop</span>
+            </div>
+            <div class="plant-price">₹529</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="109"
+              data-name="Zineb 75% WP"
+              data-price="529"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Fungicide 10: Cymoxanil -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://dujjhct8zer0r.cloudfront.net/media/prod_image/80a4abec6291d115de76019d066cf99d-02-03-24-12-26-28.webp"
+              alt="Cymoxanil"
+            />
+            <div class="plant-badge">Effective</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Cymoxanil 8% + Mancozeb 64% WP</h3>
+            <p class="botanical-name">Combination Fungicide</p>
+            <p class="plant-description">
+              Dual action against late blight and downy mildew
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Curative</span>
+              <span><i class="fas fa-leaf"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹679</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="110"
+              data-name="Cymoxanil + Mancozeb WP"
+              data-price="679"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 3) Insecticides Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Pest Control</span>
+        <h2><i class="fas fa-bug"></i> Insecticides</h2>
+        <p>Effective insecticides for chewing and sucking pests</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Flubendiamide -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://hellocrop.in/wp-content/uploads/2021/09/takumi-1-small.png"
+              alt="Flubendiamide"
+            />
+            <div class="plant-badge">Effective</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Flubendiamide</h3>
+            <p class="botanical-name">Lepidoptera Control</p>
+            <p class="plant-description">
+              Long-lasting protection against caterpillars and borers.
+            </p>
+            <div class="plant-price">₹799</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1101"
+              data-name="Flubendiamide"
+              data-price="799"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Chlorantraniliprole -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://dujjhct8zer0r.cloudfront.net/media/prod_image/8301106561733208381.webp"
+              alt="Chlorantraniliprole"
+            />
+            <div class="plant-badge">Best Seller</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Chlorantraniliprole</h3>
+            <p class="botanical-name">Broad Spectrum</p>
+            <p class="plant-description">
+              Controls lepidopteran pests effectively; excellent residual
+              activity.
+            </p>
+            <div class="plant-price">₹899</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1102"
+              data-name="Chlorantraniliprole"
+              data-price="899"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Cyantraniliprole -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.globalcropcare.com/wp-content/uploads/2023/03/Diamide.png"
+              alt="Cyantraniliprole"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Cyantraniliprole</h3>
+            <p class="botanical-name">Multi-Pest Control</p>
+            <p class="plant-description">
+              Fast-acting against sucking and chewing pests.
+            </p>
+            <div class="plant-price">₹849</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1103"
+              data-name="Cyantraniliprole"
+              data-price="849"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Bifenthrin -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.syngenta.com.pk/sites/g/files/kgtney1471/files/media/image/2025/01/16/Bifenthrin-10%25-EC-Prodcut-Image.png"
+              alt="Bifenthrin"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Bifenthrin</h3>
+            <p class="botanical-name">Pyrethroid</p>
+            <p class="plant-description">
+              Synthetic pyrethroid for broad-spectrum control.
+            </p>
+            <div class="plant-price">₹699</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1104"
+              data-name="Bifenthrin"
+              data-price="699"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Profenofos -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.pomais.com/wp-content/uploads/2024/08/Profenofos3.jpg"
+              alt="Profenofos"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Profenofos</h3>
+            <p class="botanical-name">Organophosphate</p>
+            <p class="plant-description">
+              Contact and stomach insecticide with acaricidal properties.
+            </p>
+            <div class="plant-price">₹599</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1105"
+              data-name="Profenofos"
+              data-price="599"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Quinalphos -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://siplagro.com/wp-content/uploads/2022/10/Quinolux_Front-scaled.jpg"
+              alt="Quinalphos"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Quinalphos</h3>
+            <p class="botanical-name">OP Insecticide</p>
+            <p class="plant-description">
+              Broad-spectrum organophosphate effective against sucking and
+              chewing pests.
+            </p>
+            <div class="plant-price">₹549</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1106"
+              data-name="Quinalphos"
+              data-price="549"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Diafenthiuron -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/51HYxg9t8GL._AC_UF350,350_QL50_.jpg"
+              alt="Diafenthiuron"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Diafenthiuron</h3>
+            <p class="botanical-name">Thiourea Derivative</p>
+            <p class="plant-description">
+              Controls whiteflies, aphids and mites; acts as insecticide and
+              acaricide.
+            </p>
+            <div class="plant-price">₹749</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1107"
+              data-name="Diafenthiuron"
+              data-price="749"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Novaluron -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2025/3/497661632/QI/PS/ZL/10148300/nuvaluron-10.jpg"
+              alt="Novaluron"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Novaluron</h3>
+            <p class="botanical-name">IGR - Chitin Synthesis Inhibitor</p>
+            <p class="plant-description">
+              Prevents molting; effective larval control.
+            </p>
+            <div class="plant-price">₹879</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1108"
+              data-name="Novaluron"
+              data-price="879"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Lufenuron -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://image.made-in-china.com/202f0j00rFyhEOUaEAqo/Lufenuron-95-Tc-10-Ec-5-Ec-Insecticide-Lufenuron-Powder-25-Wp-Larvaes.webp"
+              alt="Lufenuron"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Lufenuron</h3>
+            <p class="botanical-name">Benzoylphenyl Urea</p>
+            <p class="plant-description">
+              Chitin synthesis inhibitor for larval control with long residual
+              activity.
+            </p>
+            <div class="plant-price">₹829</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1109"
+              data-name="Lufenuron"
+              data-price="829"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Pyriproxyfen -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://farmmate.in/cdn/shop/files/nanofaspyriproxyfen10_ecinsecticide.png?v=1699087988"
+              alt="Pyriproxyfen"
+            />
+            <div class="plant-badge">IGR</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Pyriproxyfen</h3>
+            <p class="botanical-name">Juvenile Hormone Mimic</p>
+            <p class="plant-description">
+              IGR affecting insect development; controls whiteflies and scales.
+            </p>
+            <div class="plant-price">₹759</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1110"
+              data-name="Pyriproxyfen"
+              data-price="759"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) Herbicides / Weedicides Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Weed Management</span>
+        <h2><i class="fas fa-ban"></i> Herbicides / Weedicides</h2>
+        <p>Selective and non-selective herbicides for effective weed control</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Herbicide 1 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://parijatagrochemicals.com/wp-content/uploads/2023/09/MicrosoftTeams-image-2.jpg"
+              alt="Metsulfuron Methyl"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Metsulfuron Methyl 20% WP</h3>
+            <p class="botanical-name">Sulfonylurea</p>
+            <p class="plant-description">
+              Post-emergence herbicide for wheat and rice
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Cereal Crops</span>
+            </div>
+            <div class="plant-price">₹449</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="151"
+              data-name="Metsulfuron Methyl 20% WP"
+              data-price="449"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 2 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.bestagrolife.com/img/majour.webp"
+              alt="Chlorimuron Ethyl"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Chlorimuron Ethyl 25% WP</h3>
+            <p class="botanical-name">Sulfonylurea</p>
+            <p class="plant-description">
+              Selective herbicide for soybean crops
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Selective</span>
+              <span><i class="fas fa-leaf"></i> Soybean</span>
+            </div>
+            <div class="plant-price">₹499</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="152"
+              data-name="Chlorimuron Ethyl 25% WP"
+              data-price="499"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 3 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://parijatagrochemicals.com/wp-content/uploads/2021/06/Parimaze_new.png"
+              alt="Imazethapyr"
+            />
+            <div class="plant-badge">Effective</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Imazethapyr 10% SL</h3>
+            <p class="botanical-name">Imidazolinone</p>
+            <p class="plant-description">
+              Broad-spectrum weed control in legumes
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Legumes</span>
+            </div>
+            <div class="plant-price">₹549</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="153"
+              data-name="Imazethapyr 10% SL"
+              data-price="549"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 4 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://4.imimg.com/data4/BG/VG/MY-4647384/aa-500x500.gif"
+              alt="Imazamox"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Imazamox 35% + Imazethapyr 35% WG</h3>
+            <p class="botanical-name">Imidazolinone Mix</p>
+            <p class="plant-description">
+              Combination herbicide for enhanced control
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Combo</span>
+              <span><i class="fas fa-leaf"></i> Multi-crop</span>
+            </div>
+            <div class="plant-price">₹649</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="154"
+              data-name="Imazamox + Imazethapyr WG"
+              data-price="649"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 5 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.bestagrolife.com/img/headshot.png"
+              alt="Halosulfuron"
+            />
+            <div class="plant-badge">Advanced</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Halosulfuron 75% WG</h3>
+            <p class="botanical-name">Sulfonylurea</p>
+            <p class="plant-description">
+              Controls nutgrass and broadleaf weeds
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Selective</span>
+              <span><i class="fas fa-leaf"></i> Sugarcane</span>
+            </div>
+            <div class="plant-price">₹749</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="155"
+              data-name="Halosulfuron 75% WG"
+              data-price="749"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 6 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://lh6.googleusercontent.com/proxy/Rffoz0B1z0925i8wdIx5R9ITShC4E3aSgNb6cQb_x9QYsi1DDl-97CTSOYnnu-oagdA2gNJXGr5rEEHk9M24OqRHX3EhdVpM5c8fTfp_MVLwaFGEQ9s-BCZ87g"
+              alt="Fenoxaprop"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Fenoxaprop-P-ethyl 9.3% EC</h3>
+            <p class="botanical-name">Aryloxyphenoxy</p>
+            <p class="plant-description">
+              Grassy weed control in wheat and rice
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Selective</span>
+              <span><i class="fas fa-leaf"></i> Cereals</span>
+            </div>
+            <div class="plant-price">₹599</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="156"
+              data-name="Fenoxaprop-P-ethyl 9.3% EC"
+              data-price="599"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 7 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://dujjhct8zer0r.cloudfront.net/media/prod_image/2716586631737529187.webp"
+              alt="Clodinafop"
+            />
+            <div class="plant-badge">Trusted</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Clodinafop Propargyl 15% WP</h3>
+            <p class="botanical-name">Aryloxyphenoxy</p>
+            <p class="plant-description">Post-emergence herbicide for wheat</p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Wheat</span>
+            </div>
+            <div class="plant-price">₹629</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="157"
+              data-name="Clodinafop Propargyl 15% WP"
+              data-price="629"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 8 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2022/9/UC/RM/HD/143655691/tynzer-topramezone-336g-l-sc-herbicide.jpg"
+              alt="Topramezone"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Topramezone 33.6% SC</h3>
+            <p class="botanical-name">Triketone</p>
+            <p class="plant-description">Post-emergence herbicide for maize</p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Foliar</span>
+              <span><i class="fas fa-leaf"></i> Maize</span>
+            </div>
+            <div class="plant-price">₹849</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="158"
+              data-name="Topramezone 33.6% SC"
+              data-price="849"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 9 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2024/1/382039021/HK/FA/QD/6488586/whatsapp-image-2024-01-30-at-12-53-56-am-500x500.jpeg"
+              alt="Tembotrione"
+            />
+            <div class="plant-badge">New</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Tembotrione 34.4% SC</h3>
+            <p class="botanical-name">Triketone</p>
+            <p class="plant-description">
+              Next-generation herbicide for maize crops
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Maize</span>
+            </div>
+            <div class="plant-price">₹899</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="159"
+              data-name="Tembotrione 34.4% SC"
+              data-price="899"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Herbicide 10 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2023/8/335210883/UY/HB/OH/80065742/adama-diuron-80-wp-herbicide.jpeg"
+              alt="Diuron"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-ban"></i> Herbicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Diuron 80% WP</h3>
+            <p class="botanical-name">Urea Herbicide</p>
+            <p class="plant-description">Pre and post-emergence weed control</p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Residual</span>
+              <span><i class="fas fa-leaf"></i> Sugarcane</span>
+            </div>
+            <div class="plant-price">₹479</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="160"
+              data-name="Diuron 80% WP"
+              data-price="479"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) Miticides / Acaricides Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Mite Control</span>
+        <h2><i class="fas fa-spider"></i> Miticides / Acaricides</h2>
+        <p>Specialized products for mite and spider mite control</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Miticide 1 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://jlftanuku.com/images/20250716170008-SPIRON.jpg"
+              alt="Spiromesifen"
+            />
+            <div class="plant-badge">Effective</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Spiromesifen 22.9% SC</h3>
+            <p class="botanical-name">Tetronic Acid</p>
+            <p class="plant-description">
+              Controls all life stages of mites and whiteflies
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹849</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="201"
+              data-name="Spiromesifen 22.9% SC"
+              data-price="849"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 2 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://dujjhct8zer0r.cloudfront.net/media/prod_image/12415236211718879587.webp"
+              alt="Propargite"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Propargite 57% EC</h3>
+            <p class="botanical-name">Sulfite Ester</p>
+            <p class="plant-description">
+              Broad-spectrum miticide for spider mites
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-apple-alt"></i> Fruits</span>
+            </div>
+            <div class="plant-price">₹699</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="202"
+              data-name="Propargite 57% EC"
+              data-price="699"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 3 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://jlftanuku.com/images/20241001060911-Fenate-web.jpg"
+              alt="Fenpyroximate"
+            />
+            <div class="plant-badge">Fast Acting</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Fenpyroximate 5% EC</h3>
+            <p class="botanical-name">METI Acaricide</p>
+            <p class="plant-description">
+              Quick knockdown of mites in all crops
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Multi-crop</span>
+            </div>
+            <div class="plant-price">₹799</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="203"
+              data-name="Fenpyroximate 5% EC"
+              data-price="799"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 4 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://cdn.dotpe.in/longtail/store-items/8009603/GhoqCE5O.webp"
+              alt="Fenazaquin"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Fenazaquin 10% EC</h3>
+            <p class="botanical-name">Quinazoline</p>
+            <p class="plant-description">
+              Effective against resistant mite populations
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Tea & Cotton</span>
+            </div>
+            <div class="plant-price">₹749</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="204"
+              data-name="Fenazaquin 10% EC"
+              data-price="749"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 5 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.bestagrolife.com/img/cubex4.webp"
+              alt="Hexythiazox"
+            />
+            <div class="plant-badge">IGR</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Hexythiazox 5.45% EC</h3>
+            <p class="botanical-name">Growth Regulator</p>
+            <p class="plant-description">
+              Insect growth regulator for long-term mite control
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> IGR</span>
+              <span><i class="fas fa-apple-alt"></i> Fruits</span>
+            </div>
+            <div class="plant-price">₹899</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="205"
+              data-name="Hexythiazox 5.45% EC"
+              data-price="899"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 6 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://cultree.in/cdn/shop/files/Borneo.jpg?v=1707475259"
+              alt="Etoxazole"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Etoxazole 10% SC</h3>
+            <p class="botanical-name">Diphenyl Oxazoline</p>
+            <p class="plant-description">
+              Long residual control of mites and eggs
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹879</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="206"
+              data-name="Etoxazole 10% SC"
+              data-price="879"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 7 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.engebiotech.com/uploads/Bifenazate-43-SC.jpg"
+              alt="Bifenazate"
+            />
+            <div class="plant-badge">Safe</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Bifenazate 43% SC</h3>
+            <p class="botanical-name">Carbazate</p>
+            <p class="plant-description">
+              Selective miticide safe for beneficial insects
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Selective</span>
+              <span><i class="fas fa-leaf"></i> Multi-crop</span>
+            </div>
+            <div class="plant-price">₹949</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="207"
+              data-name="Bifenazate 43% SC"
+              data-price="949"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 8 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2025/10/553991748/BX/OO/GI/5907974/abamectin-1-9-ec.jpg"
+              alt="Abamectin"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Abamectin 1.9% EC</h3>
+            <p class="botanical-name">Avermectin</p>
+            <p class="plant-description">
+              Biological origin miticide for various crops
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Biological</span>
+              <span><i class="fas fa-leaf"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹829</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="208"
+              data-name="Abamectin 1.9% EC"
+              data-price="829"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 9 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/ZH/ZX/SV/SELLER-89484953/difol-pesticide-500x500.jpg"
+              alt="Dicofol"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Dicofol 18.5% EC</h3>
+            <p class="botanical-name">Organochlorine</p>
+            <p class="plant-description">
+              Classic miticide for red spider mite control
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-apple-alt"></i> Cotton</span>
+            </div>
+            <div class="plant-price">₹649</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="209"
+              data-name="Dicofol 18.5% EC"
+              data-price="649"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Miticide 10 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://image.made-in-china.com/2f0j00ZvgoikdMMScQ/Insecticide-Cyflumetofen-20-Sc-for-Rice-Planthopper.webp"
+              alt="Cyflumetofen"
+            />
+            <div class="plant-badge">New</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spider"></i> Miticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Cyflumetofen 20% SC</h3>
+            <p class="botanical-name">Beta-keto Nitrile</p>
+            <p class="plant-description">
+              Novel chemistry for resistant mite management
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Specialty</span>
+            </div>
+            <div class="plant-price">₹999</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="210"
+              data-name="Cyflumetofen 20% SC"
+              data-price="999"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) Nematicides Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nematode Control</span>
+        <h2><i class="fas fa-microscope"></i> Nematicides</h2>
+        <p>Effective nematode control solutions for root protection</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Pyriproxyfen -->
+        <div class="plant-card" data-category="insecticide" data-price="759">
+          <div class="plant-image">
+            <img
+              src="https://www.pomais.com/wp-content/uploads/2024/10/Pyriproxyfen18EC-.jpg"
+              alt="Pyriproxyfen"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-flask"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Pyriproxyfen</h3>
+            <p class="botanical-name">Juvenile Hormone Mimic</p>
+            <p class="plant-description">
+              IGR affecting insect development. Controls whiteflies, scales, and
+              other sucking pests.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> IGR</span>
+              <span
+                ><i class="fas fa-shield-alt"></i> Development Inhibitor</span
+              >
+              <span><i class="fas fa-leaf"></i> Safe</span>
+            </div>
+            <div class="plant-price">₹759</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="1010"
+              data-name="Pyriproxyfen"
+              data-price="759"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+        <div class="plant-card" data-category="nematicide" data-price="599">
+          <div class="plant-image">
+            <img
+              src="https://krishirasayan.com/storage/product/kritap-4g-cartap-hydrochloride-sku4.png"
+              alt="Cartap"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Nematicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Cartap Hydrochloride 4% G</h3>
+            <p class="botanical-name">Nereistoxin</p>
+            <p class="plant-description">
+              Controls nematodes and stem borers in rice
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Rice</span>
+            </div>
+            <div class="plant-price">₹599</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="302"
+              data-name="Cartap Hydrochloride 4% G"
+              data-price="599"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nematicide 3 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.novaagrisciences.com/products/images/novaphorate.jpg"
+              alt="Phorate"
+            />
+            <div class="plant-badge">Effective</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Nematicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Phorate 10% CG</h3>
+            <p class="botanical-name">Organophosphate</p>
+            <p class="plant-description">
+              Granular nematicide for soil pests and nematodes
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-seedling"></i> Granular</span>
+            </div>
+            <div class="plant-price">₹629</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="303"
+              data-name="Phorate 10% CG"
+              data-price="629"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nematicide 4 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://agromec-international.com/wp-content/uploads/2025/06/cadusafos-10g-granular-label.jpg"
+              alt="Cadusafos"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Nematicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Cadusafos 10% G</h3>
+            <p class="botanical-name">Organophosphate</p>
+            <p class="plant-description">
+              Pre-plant nematicide for vegetables and bananas
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Fumigant</span>
+              <span><i class="fas fa-leaf"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹749</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="304"
+              data-name="Cadusafos 10% G"
+              data-price="749"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nematicide 5 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/61orxMgWeFL.jpg"
+              alt="Paecilomyces"
+            />
+            <div class="plant-badge">Organic</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Bio-Nematicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Paecilomyces lilacinus</h3>
+            <p class="botanical-name">Biological Agent</p>
+            <p class="plant-description">
+              Organic bio-nematicide for sustainable farming
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-leaf"></i> Biological</span>
+              <span><i class="fas fa-seedling"></i> Organic</span>
+            </div>
+            <div class="plant-price">₹449</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="305"
+              data-name="Paecilomyces lilacinus"
+              data-price="449"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nematicide 6 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://image.made-in-china.com/2f0j00JFnVHLytQdbD/Pesticide-Nematicide-Insecticide-Lythidathion-Fosthiazate-95-Tc-10-Gr-5-Ec.webp"
+              alt="Fosthiazate"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Nematicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Fosthiazate 10% G</h3>
+            <p class="botanical-name">Organophosphate</p>
+            <p class="plant-description">
+              Nematicide with contact and systemic activity
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Multi-crop</span>
+            </div>
+            <div class="plant-price">₹799</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="306"
+              data-name="Fosthiazate 10% G"
+              data-price="799"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nematicide 7 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/61kA8t-efbL.jpg"
+              alt="Trichoderma"
+            />
+            <div class="plant-badge">Bio</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Bio-Nematicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Trichoderma viride</h3>
+            <p class="botanical-name">Fungal Biocontrol</p>
+            <p class="plant-description">
+              Bio-agent for nematode and disease management
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-leaf"></i> Biological</span>
+              <span><i class="fas fa-seedling"></i> Safe</span>
+            </div>
+            <div class="plant-price">₹399</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="307"
+              data-name="Trichoderma viride"
+              data-price="399"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nematicide 8 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/61w1QDBfHkL._AC_UF1000,1000_QL80_.jpg"
+              alt="Neem Cake"
+            />
+            <div class="plant-badge">Natural</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Organic
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Neem Cake Powder</h3>
+            <p class="botanical-name">Azadirachtin</p>
+            <p class="plant-description">
+              Natural neem-based nematicide and soil enricher
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-leaf"></i> Natural</span>
+              <span><i class="fas fa-seedling"></i> Organic</span>
+            </div>
+            <div class="plant-price">₹349</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="308"
+              data-name="Neem Cake Powder"
+              data-price="349"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nematicide 9 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/71Xce6-l+4L._AC_UF1000,1000_QL80_.jpg"
+              alt="Pochonia"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Bio-Nematicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Pochonia chlamydosporia</h3>
+            <p class="botanical-name">Fungal Biocontrol</p>
+            <p class="plant-description">
+              Egg parasite for long-term nematode control
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-leaf"></i> Biological</span>
+              <span><i class="fas fa-seedling"></i> Sustainable</span>
+            </div>
+            <div class="plant-price">₹499</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="309"
+              data-name="Pochonia chlamydosporia"
+              data-price="499"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nematicide 10 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.rayfull.net/uploads/202028235/dazomet32333842417.jpg"
+              alt="Dazomet"
+            />
+            <div class="plant-badge">Fumigant</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-microscope"></i> Nematicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Dazomet 98% GR</h3>
+            <p class="botanical-name">Soil Fumigant</p>
+            <p class="plant-description">
+              Soil fumigant for nematodes and soil-borne diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Fumigant</span>
+              <span><i class="fas fa-seedling"></i> Pre-plant</span>
+            </div>
+            <div class="plant-price">₹899</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="310"
+              data-name="Dazomet 98% GR"
+              data-price="899"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) Rodenticides (Rat Control) Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Rat Control</span>
+        <h2><i class="fas fa-bug"></i> Rodenticides (Rat Control)</h2>
+        <p>
+          Effective rodent control solutions for agricultural and storage areas
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Rodenticide 1 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://agribegri.com/_next/image?url=https%3A%2F%2Fdujjhct8zer0r.cloudfront.net%2Fmedia%2Fprod_image%2F9990141741761898578.webp&w=1080&q=75"
+              alt="Zinc Phosphide"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Rodenticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Zinc Phosphide 80% WP</h3>
+            <p class="botanical-name">Acute Poison</p>
+            <p class="plant-description">
+              Fast-acting rodenticide for rats and mice control
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Acute</span>
+              <span><i class="fas fa-warehouse"></i> Storage</span>
+            </div>
+            <div class="plant-price">₹349</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="401"
+              data-name="Zinc Phosphide 80% WP"
+              data-price="349"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 2 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2023/2/IP/BI/IM/13125127/run-rat-bromadiolone-rb-rodenticide.jpg"
+              alt="Bromadiolone"
+            />
+            <div class="plant-badge">Effective</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Rodenticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Bromadiolone 0.005% RB</h3>
+            <p class="botanical-name">Anticoagulant</p>
+            <p class="plant-description">
+              Second generation anticoagulant rodenticide
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Chronic</span>
+              <span><i class="fas fa-home"></i> Indoor/Outdoor</span>
+            </div>
+            <div class="plant-price">₹449</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="402"
+              data-name="Bromadiolone 0.005% RB"
+              data-price="449"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 3 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.pestmanglobal.com/wp-content/uploads/2019/11/Coumatetralyl-0.75-Tracking-Powder-09.jpg"
+              alt="Coumatetralyl"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Rodenticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Coumatetralyl 0.75% Tracking Powder</h3>
+            <p class="botanical-name">Anticoagulant</p>
+            <p class="plant-description">
+              Powder formulation for burrow application
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-home"></i> Burrows</span>
+            </div>
+            <div class="plant-price">₹399</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="403"
+              data-name="Coumatetralyl 0.75% TP"
+              data-price="399"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 4 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.pestmanglobal.com/wp-content/uploads/2019/11/Brodifacoum-0.005-Paste-Bait-01.jpg"
+              alt="Brodifacoum"
+            />
+            <div class="plant-badge">Advanced</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Rodenticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Brodifacoum 0.005% Bait</h3>
+            <p class="botanical-name">Super Warfarin</p>
+            <p class="plant-description">
+              Single-feed anticoagulant rodenticide
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Single Feed</span>
+              <span><i class="fas fa-warehouse"></i> Commercial</span>
+            </div>
+            <div class="plant-price">₹549</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="404"
+              data-name="Brodifacoum 0.005% Bait"
+              data-price="549"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 5 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://whyteagri.ie/cdn/shop/files/IMG-0793.jpg?v=1746635666"
+              alt="Difenacoum"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Rodenticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Difenacoum 0.005% RB</h3>
+            <p class="botanical-name">Anticoagulant</p>
+            <p class="plant-description">Ready-to-use rodent bait blocks</p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Chronic</span>
+              <span><i class="fas fa-home"></i> All Areas</span>
+            </div>
+            <div class="plant-price">₹479</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="405"
+              data-name="Difenacoum 0.005% RB"
+              data-price="479"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 6 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2024/3/400409626/DP/NQ/LV/6669899/warfarin-bp-0-5mg-tablet.jpg"
+              alt="Warfarin"
+            />
+            <div class="plant-badge">Classic</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Rodenticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Warfarin 0.5% Concentrate</h3>
+            <p class="botanical-name">First Gen Anticoagulant</p>
+            <p class="plant-description">
+              Traditional anticoagulant for rat control
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Multi-feed</span>
+              <span><i class="fas fa-warehouse"></i> Storage</span>
+            </div>
+            <div class="plant-price">₹299</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="406"
+              data-name="Warfarin 0.5% Concentrate"
+              data-price="299"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 7 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://liphatechag.com/wp-content/uploads/rozol-pellets-50lb-bag-center-medium-shadow_resize.png"
+              alt="Chlorophacinone"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Rodenticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Chlorophacinone 0.005% Pellets</h3>
+            <p class="botanical-name">Indandione</p>
+            <p class="plant-description">
+              Pellet formulation for field rodent control
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Anticoagulant</span>
+              <span><i class="fas fa-leaf"></i> Field Use</span>
+            </div>
+            <div class="plant-price">₹379</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="407"
+              data-name="Chlorophacinone Pellets"
+              data-price="379"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 8 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://remedyanimalhealth.ca/cdn/shop/products/072502_4cc57503-0aaa-4331-9344-26f392a852ec_1280x1280.jpg?v=1541780518"
+              alt="Diphacinone"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Rodenticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Diphacinone 0.005% Grain Bait</h3>
+            <p class="botanical-name">Indandione</p>
+            <p class="plant-description">
+              Grain-based bait for agricultural use
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Chronic</span>
+              <span><i class="fas fa-leaf"></i> Agriculture</span>
+            </div>
+            <div class="plant-price">₹429</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="408"
+              data-name="Diphacinone Grain Bait"
+              data-price="429"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 9 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2021/8/XT/GD/CZ/9429922/aluminium-phosphide-56-tablet.jpg"
+              alt="Aluminum Phosphide"
+            />
+            <div class="plant-badge">Fumigant</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Fumigant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Aluminum Phosphide 56% Tablets</h3>
+            <p class="botanical-name">Fumigant</p>
+            <p class="plant-description">
+              Fumigation tablets for storage rodent control
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Fumigant</span>
+              <span><i class="fas fa-warehouse"></i> Storage</span>
+            </div>
+            <div class="plant-price">₹599</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="409"
+              data-name="Aluminum Phosphide Tablets"
+              data-price="599"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Rodenticide 10 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.shopaholic.pk/cdn/shop/files/mouse-rat-glue-trap-board.jpg?v=1744365661"
+              alt="Rodent Glue Board"
+            />
+            <div class="plant-badge">Non-toxic</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Trap
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Rodent Glue Trap Boards</h3>
+            <p class="botanical-name">Physical Control</p>
+            <p class="plant-description">
+              Non-toxic adhesive traps for live capture
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-hand-paper"></i> Non-toxic</span>
+              <span><i class="fas fa-home"></i> Indoor</span>
+            </div>
+            <div class="plant-price">₹249</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="410"
+              data-name="Rodent Glue Trap Boards"
+              data-price="249"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) Adjuvants / Stickers / Spreaders Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Spray Enhancers</span>
+        <h2>
+          <i class="fas fa-spray-can"></i> Adjuvants / Stickers / Spreaders
+        </h2>
+        <p>Enhance pesticide efficacy and coverage with quality adjuvants</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Adjuvant 1 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2025/5/508512584/ET/KU/TQ/26332674/sticker-silicone-based-spreader-activator-sticker.jpg"
+              alt="Silicone Spreader"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Spreader
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Silicone Spreader Sticker</h3>
+            <p class="botanical-name">Organosilicone</p>
+            <p class="plant-description">
+              Premium spreader for better spray coverage
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Spreader</span>
+              <span><i class="fas fa-leaf"></i> All Crops</span>
+            </div>
+            <div class="plant-price">₹349</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="501"
+              data-name="Silicone Spreader Sticker"
+              data-price="349"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 2 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.kalo.com/media/fvrjqhqj/80_-nonionic-surfactant.png"
+              alt="Non-ionic Surfactant"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Surfactant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Non-ionic Surfactant 80%</h3>
+            <p class="botanical-name">Alkyl Phenol Ethoxylate</p>
+            <p class="plant-description">
+              Reduces surface tension for better penetration
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Surfactant</span>
+              <span><i class="fas fa-leaf"></i> Universal</span>
+            </div>
+            <div class="plant-price">₹299</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="502"
+              data-name="Non-ionic Surfactant 80%"
+              data-price="299"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 3 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://i5.walmartimages.com/seo/Argosy-RF-Elastic-Sticker-Spreader-Water-Soluble-Polymer-Rainfast-Protective-Coating-Enhances-Fertilizer-Longevity-Improves-Drought-Tolerance-Multi-P_f159b894-8e92-4bd6-92ad-51f055ab7e15.1491415e79dc55e6a8628ec0fbfc0ad5.jpeg"
+              alt="Sticker"
+            />
+            <div class="plant-badge">Rainfast</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Sticker
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Polymer Sticker Adjuvant</h3>
+            <p class="botanical-name">Acrylic Polymer</p>
+            <p class="plant-description">
+              Improves rainfastness and retention on leaves
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Sticker</span>
+              <span><i class="fas fa-cloud-rain"></i> Rainfast</span>
+            </div>
+            <div class="plant-price">₹399</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="503"
+              data-name="Polymer Sticker Adjuvant"
+              data-price="399"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 4 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://cdn11.bigcommerce.com/s-s3ju3f26xy/images/stencil/1280x1280/products/675/4105/Better_Wetter_1L__36770.1665723197.jpg?c=1"
+              alt="Wetting Agent"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Wetting Agent
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Wetting Agent Concentrate</h3>
+            <p class="botanical-name">Alkyl Ethoxylate</p>
+            <p class="plant-description">
+              Enhances spray droplet spreading on leaf surface
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Wetting</span>
+              <span><i class="fas fa-leaf"></i> Foliage</span>
+            </div>
+            <div class="plant-price">₹279</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="504"
+              data-name="Wetting Agent Concentrate"
+              data-price="279"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 5 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://alligare.com/wp-content/uploads/2022/06/Alligare-Crop-Oil-full-color-BOTTLE-.png"
+              alt="Oil Adjuvant"
+            />
+            <div class="plant-badge">Premium</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Oil Adjuvant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Crop Oil Concentrate (COC)</h3>
+            <p class="botanical-name">Methylated Seed Oil</p>
+            <p class="plant-description">
+              Petroleum-based carrier for herbicides
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Carrier</span>
+              <span><i class="fas fa-leaf"></i> Herbicide</span>
+            </div>
+            <div class="plant-price">₹449</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="505"
+              data-name="Crop Oil Concentrate COC"
+              data-price="449"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 6 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://i0.wp.com/www.montereylawngarden.com/wp-content/uploads/2025/09/Monterey-Magnify_Quart_Web-Image_1000x1000.png?w=1000&ssl=1"
+              alt="Penetrant"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Penetrant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Penetrant Activator</h3>
+            <p class="botanical-name">Ammonium Sulfate</p>
+            <p class="plant-description">
+              Enhances systemic pesticide absorption
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Penetrant</span>
+              <span><i class="fas fa-leaf"></i> Systemic</span>
+            </div>
+            <div class="plant-price">₹249</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="506"
+              data-name="Penetrant Activator"
+              data-price="249"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 7 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/CX/RA/PA/SELLER-1689480/ph-regulator-500x500.jpg"
+              alt="Buffer"
+            />
+            <div class="plant-badge">pH Control</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Buffer
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>pH Buffer Adjuvant</h3>
+            <p class="botanical-name">Acidifying Agent</p>
+            <p class="plant-description">Maintains optimal spray solution pH</p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Buffer</span>
+              <span><i class="fas fa-vial"></i> pH Control</span>
+            </div>
+            <div class="plant-price">₹329</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="507"
+              data-name="pH Buffer Adjuvant"
+              data-price="329"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 8 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/41LCzGHo0OL._AC_UF1000,1000_QL80_.jpg"
+              alt="Defoamer"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Defoamer
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Anti-foam Agent</h3>
+            <p class="botanical-name">Silicone Emulsion</p>
+            <p class="plant-description">Reduces foam in spray tank mixtures</p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Defoamer</span>
+              <span><i class="fas fa-spray-can"></i> Tank Mix</span>
+            </div>
+            <div class="plant-price">₹199</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="508"
+              data-name="Anti-foam Agent"
+              data-price="199"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 9 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://image.made-in-china.com/2f0j00YjCWAitKbrfl/Drone-Use-Drift-Control-Agent-Spray-Adjuvant-for-Herbicide-Insecticide-Tis-360-Great-Wetting-Penetrating.webp"
+              alt="Drift Control"
+            />
+            <div class="plant-badge">Drift Reducer</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Drift Control
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Drift Control Agent</h3>
+            <p class="botanical-name">Polyacrylamide</p>
+            <p class="plant-description">
+              Reduces spray drift and improves deposition
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Drift Control</span>
+              <span><i class="fas fa-wind"></i> Anti-drift</span>
+            </div>
+            <div class="plant-price">₹379</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="509"
+              data-name="Drift Control Agent"
+              data-price="379"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Adjuvant 10 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2rFf5ReR3dtYSYEDlrJFxTkyamjQTNHJevw&s"
+              alt="Compatibility Agent"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Compatibility
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Tank Mix Compatibility Agent</h3>
+            <p class="botanical-name">Emulsifier Blend</p>
+            <p class="plant-description">
+              Improves compatibility of tank mix partners
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Emulsifier</span>
+              <span><i class="fas fa-spray-can"></i> Tank Mix</span>
+            </div>
+            <div class="plant-price">₹299</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="510"
+              data-name="Compatibility Agent"
+              data-price="299"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8) Desiccants / Defoliants Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Harvest Aid</span>
+        <h2><i class="fas fa-seedling"></i> Desiccants / Defoliants</h2>
+        <p>Harvest aids for efficient crop maturation and defoliation</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Desiccant 1 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://cdn.globalso.com/tangagri/diquat.png"
+              alt="Diquat"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Desiccant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Diquat 20% SL</h3>
+            <p class="botanical-name">Bipyridylium</p>
+            <p class="plant-description">
+              Fast-acting desiccant for pre-harvest use
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Cotton</span>
+            </div>
+            <div class="plant-price">₹649</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="601"
+              data-name="Diquat 20% SL"
+              data-price="649"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 2 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/1/12/Sodium_chlorate.jpg"
+              alt="Sodium Chlorate"
+            />
+            <div class="plant-badge">Effective</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Defoliant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Sodium Chlorate 60% SC</h3>
+            <p class="botanical-name">Inorganic</p>
+            <p class="plant-description">
+              Cotton defoliant for mechanical harvesting
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Cotton</span>
+            </div>
+            <div class="plant-price">₹549</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="602"
+              data-name="Sodium Chlorate 60% SC"
+              data-price="549"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 3 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://cpimg.tistatic.com/09313196/b/4/Paraquat-Dichloride-24-Sl-Herbicides.jpg"
+              alt="Paraquat"
+            />
+            <div class="plant-badge">Fast Acting</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Desiccant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Paraquat 24% SL</h3>
+            <p class="botanical-name">Bipyridylium</p>
+            <p class="plant-description">
+              Rapid desiccation for potato and pulses
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Potato</span>
+            </div>
+            <div class="plant-price">₹699</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="603"
+              data-name="Paraquat 24% SL"
+              data-price="699"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 4 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://agribegri.com/_next/image?url=https%3A%2F%2Fdujjhct8zer0r.cloudfront.net%2Fmedia%2Fprod_image%2F4849823461752749438.webp&w=1080&q=75"
+              alt="Carfentrazone"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Defoliant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Carfentrazone 40% DF</h3>
+            <p class="botanical-name">Triazolinone</p>
+            <p class="plant-description">
+              Selective cotton defoliant and desiccant
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Cotton</span>
+            </div>
+            <div class="plant-price">₹749</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="604"
+              data-name="Carfentrazone 40% DF"
+              data-price="749"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 5 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.tangagri.com/uploads/4013.jpg"
+              alt="Pyraflufen"
+            />
+            <div class="plant-badge">Advanced</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Defoliant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Pyraflufen-ethyl 0.5% EC</h3>
+            <p class="botanical-name">Phenylpyrazole</p>
+            <p class="plant-description">Cotton harvest aid for leaf drop</p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Cotton</span>
+            </div>
+            <div class="plant-price">₹849</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="605"
+              data-name="Pyraflufen-ethyl 0.5% EC"
+              data-price="849"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 6 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://image.made-in-china.com/318f0j00ATeUarJIsHpg/Thidiazuron-50-WP-mp4.webp"
+              alt="Thidiazuron"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Desiccant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Thidiazuron 50% WP</h3>
+            <p class="botanical-name">Growth Regulator</p>
+            <p class="plant-description">
+              Plant growth regulator used as defoliant and desiccant for cotton
+              harvest.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Cotton</span>
+            </div>
+            <div class="plant-price">₹799</div>
+            <button
+              class="add-to-cart-btn"
+              data-id="606"
+              data-name="Thidiazuron 50% WP"
+              data-price="799"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 7 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/61f1sk64vUS.jpg"
+              alt="Ethephon"
+            />
+            <div class="plant-badge">Growth Regulator</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Defoliant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Ethephon 39% SL</h3>
+            <p class="botanical-name">Plant Growth Regulator</p>
+            <p class="plant-description">
+              Ethylene releaser for fruit ripening and defoliation
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> PGR</span>
+              <span><i class="fas fa-apple-alt"></i> Fruits</span>
+            </div>
+            <div class="plant-price">₹599</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="607"
+              data-name="Ethephon 39% SL"
+              data-price="599"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 8 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2023/10/349081392/EJ/FT/RT/45505912/weedmar.jpeg"
+              alt="Dimethipin"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Defoliant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Dimethipin 60% SL</h3>
+            <p class="botanical-name">Growth Modifier</p>
+            <p class="plant-description">
+              Cotton harvest aid for uniform defoliation
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Modifier</span>
+              <span><i class="fas fa-leaf"></i> Cotton</span>
+            </div>
+            <div class="plant-price">₹729</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="608"
+              data-name="Dimethipin 60% SL"
+              data-price="729"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 9 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2025/4/500101967/HZ/DV/FZ/110019580/glufosinate-ammonium-13-5-w-w-sl-15-w-v.jpeg"
+              alt="Glufosinate"
+            />
+            <div class="plant-badge">Broad Spectrum</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Desiccant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Glufosinate Ammonium 13.5% SL</h3>
+            <p class="botanical-name">Phosphinic Acid</p>
+            <p class="plant-description">
+              Non-selective desiccant for pre-harvest
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Multi-crop</span>
+            </div>
+            <div class="plant-price">₹679</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="609"
+              data-name="Glufosinate Ammonium"
+              data-price="679"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Desiccant 10 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.engebiotech.com/uploads/Flumioxazin2.jpg"
+              alt="Flumioxazin"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Defoliant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Flumioxazin 50% WDG</h3>
+            <p class="botanical-name">N-phenylphthalimide</p>
+            <p class="plant-description">Cotton and soybean harvest aid</p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Contact</span>
+              <span><i class="fas fa-leaf"></i> Soybean</span>
+            </div>
+            <div class="plant-price">₹879</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="610"
+              data-name="Flumioxazin 50% WDG"
+              data-price="879"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9) Seed Treatment Chemicals Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Seed Protection</span>
+        <h2><i class="fas fa-seedling"></i> Seed Treatment Chemicals</h2>
+        <p>
+          Protect seeds and improve germination with quality seed treatments
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Seed Treatment 1 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2023/12/371642625/SZ/JJ/TO/9550204/thiron-thiram-75-ws-ds-500x500.jpg"
+              alt="Thiram"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Thiram 75% WS</h3>
+            <p class="botanical-name">Dithiocarbamate</p>
+            <p class="plant-description">
+              Broad-spectrum seed treatment fungicide
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Protectant</span>
+              <span><i class="fas fa-leaf"></i> All Seeds</span>
+            </div>
+            <div class="plant-price">₹399</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="701"
+              data-name="Thiram 75% WS"
+              data-price="399"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 2 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2022/4/ZO/RV/TB/8542708/whatsapp-image-2022-03-09-at-1-24-37-pm.jpeg"
+              alt="Carbendazim"
+            />
+            <div class="plant-badge">Effective</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Carbendazim 50% WP</h3>
+            <p class="botanical-name">Benzimidazole</p>
+            <p class="plant-description">
+              Systemic seed treatment for soil-borne diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Cereals</span>
+            </div>
+            <div class="plant-price">₹449</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="702"
+              data-name="Carbendazim 50% WP"
+              data-price="449"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 3 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://indohobby.co/wp-content/uploads/Tropical-Agrosystem-MAGIC-70-Imidacloprid-Systemic-Insecticide.jpg"
+              alt="Imidacloprid"
+            />
+            <div class="plant-badge">Insecticide</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Imidacloprid 70% WS</h3>
+            <p class="botanical-name">Neonicotinoid</p>
+            <p class="plant-description">
+              Seed treatment insecticide for sucking pests
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-bug"></i> Pest Control</span>
+            </div>
+            <div class="plant-price">₹549</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="703"
+              data-name="Imidacloprid 70% WS"
+              data-price="549"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 4 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2024/1/378058997/YK/QJ/VZ/124931305/thiamethoxam-30-fs-insecticide.jpeg"
+              alt="Thiamethoxam"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-bug"></i> Insecticide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Thiamethoxam 30% FS</h3>
+            <p class="botanical-name">Neonicotinoid</p>
+            <p class="plant-description">
+              Long-lasting seed treatment for early season pests
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Cotton/Corn</span>
+            </div>
+            <div class="plant-price">₹599</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="704"
+              data-name="Thiamethoxam 30% FS"
+              data-price="599"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 5 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://image.made-in-china.com/2f0j00IJVihjeBSUoN/Fungicide-Captan-95-Tc-80-Wdg-75-Wp-50-Wp-40-Sc-20-.webp"
+              alt="Captan"
+            />
+            <div class="plant-badge">Broad Spectrum</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Captan 75% WP</h3>
+            <p class="botanical-name">Phthalimide</p>
+            <p class="plant-description">
+              Protectant fungicide for vegetable seeds
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Protectant</span>
+              <span><i class="fas fa-carrot"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹429</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="705"
+              data-name="Captan 75% WP"
+              data-price="429"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 6 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://krishirasayan.com/storage/product/krilaxyl-plus-plus-35-ws-metalaxyl-sku22.png"
+              alt="Metalaxyl"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Metalaxyl 35% WS</h3>
+            <p class="botanical-name">Acylalanine</p>
+            <p class="plant-description">
+              Seed treatment for downy mildew and damping-off
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Multi-crop</span>
+            </div>
+            <div class="plant-price">₹499</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="706"
+              data-name="Metalaxyl 35% WS"
+              data-price="499"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 7 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2024/3/404778307/VA/GQ/ZS/13924378/fighter-plus-lambda-cyhalothrin-4-9-cs.png"
+              alt="Carboxin"
+            />
+            <div class="plant-badge">Specialized</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Carboxin 75% WP</h3>
+            <p class="botanical-name">Carboxamide</p>
+            <p class="plant-description">
+              Seed treatment for smut and bunt diseases
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-leaf"></i> Cereals</span>
+            </div>
+            <div class="plant-price">₹479</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="707"
+              data-name="Carboxin 75% WP"
+              data-price="479"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 8 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://agribegri.com/_next/image?url=https%3A%2F%2Fdujjhct8zer0r.cloudfront.net%2Fmedia%2Fprod_image%2F17678804711735272518.webp&w=1080&q=75"
+              alt="Trichoderma"
+            />
+            <div class="plant-badge">Organic</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Bio-fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Trichoderma viride 1% WP</h3>
+            <p class="botanical-name">Biocontrol Agent</p>
+            <p class="plant-description">
+              Organic seed treatment for disease suppression
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Biological</span>
+              <span><i class="fas fa-leaf"></i> Organic</span>
+            </div>
+            <div class="plant-price">₹349</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="708"
+              data-name="Trichoderma viride 1% WP"
+              data-price="349"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 9 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2022/7/KE/FN/TQ/59373149/amistar-azoxystrobin-25-sc-100-ml.png"
+              alt="Azoxystrobin"
+            />
+            <div class="plant-badge">Advanced</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Fungicide
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Azoxystrobin 25% SC</h3>
+            <p class="botanical-name">Strobilurin</p>
+            <p class="plant-description">
+              Seed treatment with plant health benefits
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Systemic</span>
+              <span><i class="fas fa-seedling"></i> Growth</span>
+            </div>
+            <div class="plant-price">₹649</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="709"
+              data-name="Azoxystrobin 25% SC"
+              data-price="649"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Seed Treatment 10 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://spcolour.in/wp-content/uploads/2024/08/WhatsApp-Image-2024-07-25-at-13.42-scaled.webp"
+              alt="Polymer Coating"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-spray-can"></i> Coating
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Polymer Seed Coating</h3>
+            <p class="botanical-name">Film Coating</p>
+            <p class="plant-description">
+              Colorant and binder for seed treatment adhesion
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Polymer</span>
+              <span><i class="fas fa-seedling"></i> All Seeds</span>
+            </div>
+            <div class="plant-price">₹299</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="710"
+              data-name="Polymer Seed Coating"
+              data-price="299"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10) Special Purpose Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Specialty Products</span>
+        <h2><i class="fas fa-star"></i> Special Purpose Chemicals</h2>
+        <p>Specialized agricultural chemicals for unique farming needs</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Special Purpose 1 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2021/2/IR/JR/BG/45913187/18-green-humic-acid.png"
+              alt="Humic Acid"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Soil Conditioner
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Humic Acid 18% Granules</h3>
+            <p class="botanical-name">Soil Amendment</p>
+            <p class="plant-description">
+              Improves soil structure and nutrient availability
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Organic</span>
+              <span><i class="fas fa-seedling"></i> Soil Health</span>
+            </div>
+            <div class="plant-price">₹449</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="801"
+              data-name="Humic Acid 18% Granules"
+              data-price="449"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 2 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.katyayaniorganics.com/wp-content/uploads/2022/06/Seaweed_Extract_Fertilizer.webp"
+              alt="Seaweed Extract"
+            />
+            <div class="plant-badge">Organic</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Biostimulant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Seaweed Extract Liquid</h3>
+            <p class="botanical-name">Ascophyllum nodosum</p>
+            <p class="plant-description">
+              Natural plant growth stimulant and stress reliever
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Natural</span>
+              <span><i class="fas fa-leaf"></i> All Crops</span>
+            </div>
+            <div class="plant-price">₹549</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="802"
+              data-name="Seaweed Extract Liquid"
+              data-price="549"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 3 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/51OtxPXLo1L.jpg"
+              alt="Gibberellic Acid"
+            />
+            <div class="plant-badge">Growth Regulator</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> PGR
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Gibberellic Acid 0.001% L</h3>
+            <p class="botanical-name">Plant Growth Regulator</p>
+            <p class="plant-description">
+              Promotes flowering, fruiting, and stem elongation
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Hormone</span>
+              <span><i class="fas fa-apple-alt"></i> Fruits</span>
+            </div>
+            <div class="plant-price">₹649</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="803"
+              data-name="Gibberellic Acid 0.001% L"
+              data-price="649"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 4 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2023/4/303426713/BY/XA/DT/30646743/amino-acid-80-.jpg"
+              alt="Amino Acids"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Nutrient
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Amino Acid Complex 80%</h3>
+            <p class="botanical-name">Plant Nutrition</p>
+            <p class="plant-description">
+              Enhances protein synthesis and stress tolerance
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Organic</span>
+              <span><i class="fas fa-leaf"></i> All Crops</span>
+            </div>
+            <div class="plant-price">₹599</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="804"
+              data-name="Amino Acid Complex 80%"
+              data-price="599"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 5 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://m.media-amazon.com/images/I/61IDtQK8w-L._AC_UF1000,1000_QL80_.jpg"
+              alt="Potassium Humate"
+            />
+            <div class="plant-badge">Soil Enhancer</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Conditioner
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Potassium Humate 98% Powder</h3>
+            <p class="botanical-name">Soil Amendment</p>
+            <p class="plant-description">
+              Improves nutrient uptake and soil fertility
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Organic</span>
+              <span><i class="fas fa-seedling"></i> Soil</span>
+            </div>
+            <div class="plant-price">₹499</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="805"
+              data-name="Potassium Humate 98%"
+              data-price="499"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 6 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2024/6/428210954/LG/JA/UE/89784501/chitosan-oligosaccharide-liquid.jpg"
+              alt="Chitosan"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Immunity
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Chitosan 5% Liquid</h3>
+            <p class="botanical-name">Plant Defense Elicitor</p>
+            <p class="plant-description">
+              Boosts plant immunity and disease resistance
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Natural</span>
+              <span><i class="fas fa-shield-alt"></i> Defense</span>
+            </div>
+            <div class="plant-price">₹749</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="806"
+              data-name="Chitosan 5% Liquid"
+              data-price="749"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 7 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.humintech.com/fileadmin/content_images/agriculture/products/fulvagra_25_liquid/EN_fulvagra_25_liquid/3_Fulvagra_Basic_Liquid_25_EN.png"
+              alt="Fulvic Acid"
+            />
+            <div class="plant-badge">Bio-stimulant</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Stimulant
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Fulvic Acid 25% Liquid</h3>
+            <p class="botanical-name">Chelating Agent</p>
+            <p class="plant-description">
+              Improves nutrient absorption and plant vitality
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Organic</span>
+              <span><i class="fas fa-leaf"></i> All Crops</span>
+            </div>
+            <div class="plant-price">₹529</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="807"
+              data-name="Fulvic Acid 25% Liquid"
+              data-price="529"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 8 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.katyayaniorganics.com/wp-content/uploads/2022/06/ALPHA_resize.png
+              "
+              alt="NAA"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> PGR
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>NAA (Alpha Naphthalene Acetic Acid)</h3>
+            <p class="botanical-name">Auxin Growth Regulator</p>
+            <p class="plant-description">
+              Prevents fruit drop and promotes rooting
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Hormone</span>
+              <span><i class="fas fa-apple-alt"></i> Fruits</span>
+            </div>
+            <div class="plant-price">₹399</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="808"
+              data-name="NAA Growth Regulator"
+              data-price="399"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 9 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://agribegri.com/_next/image?url=https%3A%2F%2Fdujjhct8zer0r.cloudfront.net%2Fmedia%2Fprod_image%2F2425339571732619706.webp&w=1080&q=75"
+              alt="PGPR"
+            />
+            <div class="plant-badge">Biological</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Bio-agent
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>PGPR (Bacillus subtilis) Bio-fertilizer</h3>
+            <p class="botanical-name">Plant Growth Promoting Rhizobacteria</p>
+            <p class="plant-description">
+              Beneficial bacteria for enhanced plant growth
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Biological</span>
+              <span><i class="fas fa-seedling"></i> Growth</span>
+            </div>
+            <div class="plant-price">₹349</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="809"
+              data-name="PGPR Bio-fertilizer"
+              data-price="349"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Special Purpose 10 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://pratikindia.com/wp-content/uploads/2018/07/275275-p-silicon.png"
+              alt="Silicon"
+            />
+            <div class="plant-category-badge">
+              <i class="fas fa-shield-alt"></i> Strengthener
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Soluble Silicon 20% Liquid</h3>
+            <p class="botanical-name">Plant Strengthener</p>
+            <p class="plant-description">
+              Strengthens cell walls and improves stress tolerance
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-flask"></i> Mineral</span>
+              <span><i class="fas fa-shield-alt"></i> Strength</span>
+            </div>
+            <div class="plant-price">₹479</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="810"
+              data-name="Soluble Silicon 20%"
+              data-price="479"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11) Complex / Mixed Fertilizers (NPK) Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Balanced Nutrition</span>
+        <h2>
+          <i class="fas fa-layer-group"></i> Complex / Mixed Fertilizers (NPK)
+        </h2>
+        <p>
+          Complete NPK fertilizers for balanced crop nutrition and optimal
+          growth
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <!-- NPK 1: 10:26:26 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.spic.in/wp-content/uploads/2021/10/04.-BHARAT-NPK-10-26-26.png"
+              alt="NPK 10:26:26"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-layer-group"></i> NPK
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>NPK 10:26:26</h3>
+            <p class="botanical-name">Complex Fertilizer</p>
+            <p class="plant-description">
+              High phosphorus and potassium formula ideal for flowering and
+              fruiting stages. Perfect for all crops requiring strong root
+              development.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> All Crops</span>
+            </div>
+            <div class="plant-price">₹1,299</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="npk-10-26-26"
+              data-name="NPK 10:26:26"
+              data-price="1299"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- NPK 2: 12:32:16 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://mahadhan.co.in/wp-content/uploads/2018/12/PZ-Mahadhan-300x413-adaptation-bag-12-32-16.png"
+              alt="NPK 12:32:16"
+            />
+            <div class="plant-badge">Best Seller</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-layer-group"></i> NPK
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>NPK 12:32:16</h3>
+            <p class="botanical-name">Complex Fertilizer</p>
+            <p class="plant-description">
+              Excellent phosphorus content for root establishment and early crop
+              growth. Recommended for basal application in all crops.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Universal</span>
+            </div>
+            <div class="plant-price">₹1,399</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="npk-12-32-16"
+              data-name="NPK 12:32:16"
+              data-price="1399"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- NPK 3: 19:19:19 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://www.khethari.com/cdn/shop/files/NPKcopy3.png?v=1704361980"
+              alt="NPK 19:19:19"
+            />
+            <div class="plant-badge">Balanced</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-layer-group"></i> NPK
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>NPK 19:19:19</h3>
+            <p class="botanical-name">Complex Fertilizer</p>
+            <p class="plant-description">
+              Perfectly balanced NPK ratio for all growth stages. Ideal for
+              vegetables, fruits, and field crops requiring uniform nutrition.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> All Stages</span>
+            </div>
+            <div class="plant-price">₹1,449</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="npk-19-19-19"
+              data-name="NPK 19:19:19"
+              data-price="1449"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- NPK 4: 15:15:15 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKaTysjZyBzCQ1hMn8hbMymO1ZUZTbvF2fUA&s"
+              alt="NPK 15:15:15"
+            />
+            <div class="plant-badge">Classic</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-layer-group"></i> NPK
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>NPK 15:15:15</h3>
+            <p class="botanical-name">Complex Fertilizer</p>
+            <p class="plant-description">
+              Classic balanced formula for general purpose application. Suitable
+              for all crops and soil types with moderate nutrient requirements.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> General Use</span>
+            </div>
+            <div class="plant-price">₹1,199</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="npk-15-15-15"
+              data-name="NPK 15:15:15"
+              data-price="1199"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- NPK 5: 20:20:0:13 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrPTLF0pBkN0GmwNbSppSxDNBrhHcIawoD0g&s"
+              alt="NPK 20:20:0:13"
+            />
+            <div class="plant-badge">Sulfur Enriched</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-layer-group"></i> NPK+S
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>NPK 20:20:0:13</h3>
+            <p class="botanical-name">Complex Fertilizer with Sulfur</p>
+            <p class="plant-description">
+              High N-P ratio with added sulfur for oil seeds and pulse crops.
+              Excellent for mustard, groundnut, soybean, and other sulfur-loving
+              crops.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Oil Seeds</span>
+            </div>
+            <div class="plant-price">₹1,549</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="npk-20-20-0-13"
+              data-name="NPK 20:20:0:13"
+              data-price="1549"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- NPK 6: 14:35:14 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://cdn.shopify.com/s/files/1/0722/2059/files/gromor-14-35-14-water-soluble-fertilizer-file-4541.jpg?v=1737430369"
+              alt="NPK 14:35:14"
+            />
+            <div class="plant-badge">High Phosphorus</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-layer-group"></i> NPK
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>NPK 14:35:14</h3>
+            <p class="botanical-name">Complex Fertilizer</p>
+            <p class="plant-description">
+              Very high phosphorus content for maximum root development and
+              tillering. Specially formulated for cereals and transplanted
+              crops.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Cereals</span>
+            </div>
+            <div class="plant-price">₹1,649</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="npk-14-35-14"
+              data-name="NPK 14:35:14"
+              data-price="1649"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- NPK 7: 28:28:0 -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://5.imimg.com/data5/SELLER/Default/2023/6/312694346/FP/VQ/YJ/78594082/gromor-28-28-0-fertilizers.jpeg"
+              alt="NPK 28:28:0"
+            />
+            <div class="plant-badge">High Concentration</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-layer-group"></i> NPK
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>NPK 28:28:0</h3>
+            <p class="botanical-name">Complex Fertilizer</p>
+            <p class="plant-description">
+              High concentration N-P formula without potassium. Ideal for soils
+              with sufficient potassium levels and crops requiring intensive N-P
+              nutrition.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> High Yield</span>
+            </div>
+            <div class="plant-price">₹1,799</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="npk-28-28-0"
+              data-name="NPK 28:28:0"
+              data-price="1799"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12) Phosphatic Fertilizers Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Phosphorus Nutrition</span>
+        <h2><i class="fas fa-seedling"></i> Phosphatic Fertilizers</h2>
+        <p>
+          Essential phosphorus fertilizers for strong root development and early
+          crop growth
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Phosphatic 1: DAP -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://plantscart.com/wp-content/uploads/2021/11/DAP.jpg"
+              alt="DAP Fertilizer"
+            />
+            <div class="plant-badge">Best Seller</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Phosphatic
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>DAP (Di-Ammonium Phosphate)</h3>
+            <p class="botanical-name">18:46:0 NPK</p>
+            <p class="plant-description">
+              Most popular phosphatic fertilizer with high phosphorus content.
+              Excellent for basal application, promotes strong root system and
+              early plant growth.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> All Crops</span>
+            </div>
+            <div class="plant-price">₹1,450</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="dap-fertilizer"
+              data-name="DAP (Di-Ammonium Phosphate)"
+              data-price="1450"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Phosphatic 2: SSP -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://shehrikisaan.com/wp-content/uploads/2023/06/SSP-Single-Super-Phosphate.jpg"
+              alt="SSP Fertilizer"
+            />
+            <div class="plant-badge">Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Phosphatic
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>SSP (Single Super Phosphate)</h3>
+            <p class="botanical-name">16% P2O5 + 11% Sulfur</p>
+            <p class="plant-description">
+              Classic phosphatic fertilizer with added sulfur and calcium. Ideal
+              for oil seeds, pulses, and sulfur-deficient soils. Economical and
+              effective.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Oil Seeds</span>
+            </div>
+            <div class="plant-price">₹420</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="ssp-fertilizer"
+              data-name="SSP (Single Super Phosphate)"
+              data-price="420"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Phosphatic 3: TSP -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI4N8j7E0ZX-EP_cB6ziN4ORUAhp0Q9-Df4A&s"
+              alt="TSP Fertilizer"
+            />
+            <div class="plant-badge">High Concentration</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Phosphatic
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>TSP (Triple Super Phosphate)</h3>
+            <p class="botanical-name">46% P2O5</p>
+            <p class="plant-description">
+              Highly concentrated phosphorus fertilizer with triple the strength
+              of SSP. Perfect for high-value crops and intensive farming
+              systems.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> High Value Crops</span>
+            </div>
+            <div class="plant-price">₹950</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="tsp-fertilizer"
+              data-name="TSP (Triple Super Phosphate)"
+              data-price="950"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Phosphatic 4: Rock Phosphate -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU7ePzbBPcopX6kN9VBtWlGgjg-WguxwUZFg&s"
+              alt="Rock Phosphate"
+            />
+            <div class="plant-badge">Organic</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Natural
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Rock Phosphate</h3>
+            <p class="botanical-name">25-35% P2O5</p>
+            <p class="plant-description">
+              Natural slow-release phosphorus source for organic farming.
+              Excellent for acidic soils and long-term phosphorus management in
+              orchards.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Organic Farming</span>
+            </div>
+            <div class="plant-price">₹380</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="rock-phosphate"
+              data-name="Rock Phosphate"
+              data-price="380"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Phosphatic 5: Bone Meal -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://plantscart.com/wp-content/uploads/2020/12/Bonemeal.jpg"
+              alt="Bone Meal"
+            />
+            <div class="plant-badge">Organic</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-seedling"></i> Natural
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Bone Meal</h3>
+            <p class="botanical-name">20-25% P2O5 + Calcium</p>
+            <p class="plant-description">
+              Premium organic phosphorus from steamed bone meal. Rich in
+              phosphorus and calcium, ideal for flowering plants, vegetables,
+              and organic gardens.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 25 Kg</span>
+              <span><i class="fas fa-leaf"></i> Organic</span>
+            </div>
+            <div class="plant-price">₹680</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="bone-meal"
+              data-name="Bone Meal"
+              data-price="680"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13) Nitrogen Fertilizers Section -->
+  <section class="shop-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nitrogen Nutrition</span>
+        <h2><i class="fas fa-leaf"></i> Nitrogen Fertilizers</h2>
+        <p>
+          Essential nitrogen fertilizers for vegetative growth and high crop
+          yields
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Nitrogen 1: Urea -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://infinitygalaxy.org/wp-content/uploads/2023/06/What-is-urea-nitrogen-46-1024x683.jpg"
+              alt="Urea"
+            />
+            <div class="plant-badge">Most Popular</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Nitrogen
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Urea</h3>
+            <p class="botanical-name">46% Nitrogen</p>
+            <p class="plant-description">
+              World's most widely used nitrogen fertilizer with highest nitrogen
+              content. Quick-acting and highly effective for all crops. Ideal
+              for top dressing and foliar application.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> All Crops</span>
+            </div>
+            <div class="plant-price">₹280</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="urea-fertilizer"
+              data-name="Urea"
+              data-price="280"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nitrogen 2: Ammonium Sulphate -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://media.licdn.com/dms/image/v2/D5612AQGpVB63KRQu3w/article-cover_image-shrink_720_1280/B56ZsqO9L5J4AI-/0/1765940123809?e=2147483647&v=beta&t=RtJ6TzkxpxHQ0ffJOiw35-9Cv1Nv4Knzmdmwko9p6Xg"
+              alt="Ammonium Sulphate"
+            />
+            <div class="plant-badge">Dual Nutrient</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Nitrogen
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Ammonium Sulphate</h3>
+            <p class="botanical-name">20% N + 24% Sulfur</p>
+            <p class="plant-description">
+              Provides both nitrogen and sulfur. Excellent for alkaline and
+              sulfur-deficient soils. Ideal for oil seeds, pulses, and tea
+              plantations.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Oil Seeds</span>
+            </div>
+            <div class="plant-price">₹420</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="ammonium-sulphate"
+              data-name="Ammonium Sulphate"
+              data-price="420"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nitrogen 3: Ammonium Chloride -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJi978u9ytQfiXToGEv5qdMn1cx75SZ0zOsA&s"
+              alt="Ammonium Chloride"
+            />
+            <div class="plant-badge">Specialty</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Nitrogen
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Ammonium Chloride</h3>
+            <p class="botanical-name">25% Nitrogen</p>
+            <p class="plant-description">
+              Chloride-containing nitrogen source for rice cultivation. Helps in
+              disease suppression and improves grain quality. Particularly good
+              for paddy fields.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Rice/Paddy</span>
+            </div>
+            <div class="plant-price">₹380</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="ammonium-chloride"
+              data-name="Ammonium Chloride"
+              data-price="380"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nitrogen 4: Ammonium Nitrate -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEVpA71a783pp7ujULxb9NvaWplGetPxUIwg&s"
+              alt="Ammonium Nitrate"
+            />
+            <div class="plant-badge">Fast Acting</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Nitrogen
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Ammonium Nitrate</h3>
+            <p class="botanical-name">33-34% Nitrogen</p>
+            <p class="plant-description">
+              Dual-form nitrogen (nitrate + ammonium) for immediate and
+              sustained nutrition. Excellent for vegetables, fruits, and
+              high-value crops requiring quick response.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹580</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="ammonium-nitrate"
+              data-name="Ammonium Nitrate"
+              data-price="580"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nitrogen 5: CAN -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGYwwX-ozhDRXQ7Xz2ZNaRuccY1Sl_Gal5Dg&s"
+              alt="Calcium Ammonium Nitrate"
+            />
+            <div class="plant-badge">Calcium Enriched</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Nitrogen
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Calcium Ammonium Nitrate (CAN)</h3>
+            <p class="botanical-name">25% N + Calcium</p>
+            <p class="plant-description">
+              Nitrogen fertilizer with added calcium. Reduces soil acidity while
+              providing nitrogen. Excellent for acidic soils and calcium-loving
+              crops like tomatoes and peppers.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> 50 Kg</span>
+              <span><i class="fas fa-leaf"></i> Vegetables</span>
+            </div>
+            <div class="plant-price">₹520</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="can-fertilizer"
+              data-name="Calcium Ammonium Nitrate (CAN)"
+              data-price="520"
+            >
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Nitrogen 6: Anhydrous Ammonia -->
+        <div class="plant-card">
+          <div class="plant-image">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoI7otLUZGyIgepptCyVDlCIKbUi7DjJoEtQ&s"
+              alt="Anhydrous Ammonia"
+            />
+            <div class="plant-badge">Industrial Grade</div>
+            <div class="plant-category-badge">
+              <i class="fas fa-leaf"></i> Nitrogen
+            </div>
+          </div>
+          <div class="plant-info">
+            <h3>Anhydrous Ammonia</h3>
+            <p class="botanical-name">82% Nitrogen</p>
+            <p class="plant-description">
+              Highest concentration nitrogen fertilizer in liquid form. Used for
+              large-scale farming with special application equipment. Most
+              economical nitrogen source for commercial farming.
+            </p>
+            <div class="plant-details">
+              <span><i class="fas fa-box"></i> Bulk Only</span>
+              <span><i class="fas fa-leaf"></i> Commercial</span>
+            </div>
+            <div class="plant-price">₹1,850/ton</div>
+            <button
+              class="btn-add-to-cart"
+              data-id="anhydrous-ammonia"
+              data-name="Anhydrous Ammonia"
+              data-price="1850"
+            >
+              <i class="fas fa-shopping-cart"></i> Contact Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Getting Started Section -->
+
+  <!-- Weather Recommendations will be inserted here by JavaScript -->
+
+  {% endblock %} {% block extra_js %}
+  <script src="{{ url_for('static', filename='js/smart-features.js') }}"></script>
+  <script>
+    // Cart functionality
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function updateCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      // Also update sidebar if it exists
+      if (typeof displaySidebarCart === "function") {
+        displaySidebarCart();
+      }
+    }
+
+    function showNotification(message) {
+      // Try to use the notification system from base.html if available
+      if (typeof window.showNotification === "function") {
+        window.showNotification(message, "success");
+      } else {
+        // Fallback notification
+        alert(message);
+      }
+    }
+
+    // Initialize page-specific features
+    document.addEventListener("DOMContentLoaded", function () {
+      // Setup add to cart buttons (handle both class names)
+      const addButtons = document.querySelectorAll(
+        ".add-to-cart-btn, .btn-add-to-cart",
+      );
+
+      addButtons.forEach((button) => {
+        button.addEventListener("click", function () {
+          // Handle both numeric and string IDs
+          const id = this.dataset.id;
+          const name = this.dataset.name;
+          const price = Number(this.dataset.price) || 0;
+
+          // Get image from the card
+          const card = this.closest(".plant-card");
+          const imgElement = card.querySelector(".plant-image img");
+          const image = imgElement ? imgElement.src : "";
+
+          const existing = cart.find((item) => item.id == id); // Use == for loose comparison
+          if (existing) {
+            existing.quantity = Number(existing.quantity) + 1;
+          } else {
+            cart.push({
+              id: id,
+              name: name,
+              price: price,
+              quantity: 1,
+              image: image,
+            });
+          }
+
+          // Save and update immediately
+          localStorage.setItem("cart", JSON.stringify(cart));
+          updateCartCount();
+          // Update sidebar if exists
+          if (typeof displaySidebarCart === "function") {
+            displaySidebarCart();
+          }
+          showNotification(name + " added to cart!");
+        });
+      });
+
+      // Load weather recommendations with error handling
+      try {
+        if (typeof smartFeatures !== "undefined") {
+          smartFeatures.loadWeatherRecommendations();
+        }
+      } catch (e) {
+        console.log("Smart features not available");
+      }
+
+      // Initialize demo charts for IoT preview
+      try {
+        initializeDemoCharts();
+      } catch (e) {
+        console.log("Charts not initialized");
+      }
+
+      // Check if user has plants and show personalized content
+      try {
+        loadPersonalizedContent();
+      } catch (e) {
+        console.log("Personalized content not loaded");
+      }
+    });
+
+    function initializeDemoCharts() {
+      // Create simple demo charts for IoT sensors
+      const charts = ["moistureChart", "tempChart", "lightChart", "phChart"];
+
+      charts.forEach((chartId) => {
+        const canvas = document.getElementById(chartId);
+        if (canvas) {
+          const ctx = canvas.getContext("2d");
+
+          // Generate sample data
+          const data = Array.from({ length: 24 }, () => Math.random() * 100);
+
+          // Simple line chart
+          ctx.strokeStyle = "var(--primary-color)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+
+          data.forEach((value, index) => {
+            const x = (index / (data.length - 1)) * canvas.width;
+            const y = canvas.height - (value / 100) * canvas.height;
+
+            if (index === 0) {
+              ctx.moveTo(x, y);
+            } else {
+              ctx.lineTo(x, y);
+            }
+          });
+
+          ctx.stroke();
+        }
+      });
+    }
+
+    function loadPersonalizedContent() {
+      // Check if user is logged in and has plants
+      fetch("/api/smart/my-plants")
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success && data.plants.length > 0) {
+            // Show personalized insights
+            updatePersonalizedInsights(data.plants);
+          }
+        })
+        .catch((error) => {
+          console.log("No personalized data available");
+        });
+    }
+
+    function updatePersonalizedInsights(plants) {
+      // Update health score based on actual plant data
+      const healthScoreElement = document.querySelector(".score");
+      const plantCount = plants.length;
+      const healthyPlants = plants.filter(
+        (p) => p.care_status === "good",
+      ).length;
+      const score = Math.round((healthyPlants / plantCount) * 100);
+
+      if (healthScoreElement) {
+        healthScoreElement.textContent = score;
+      }
+
+      // Update recommendations based on plant status
+      const needsWater = plants.filter((p) => p.care_status === "needs_water");
+      if (needsWater.length > 0) {
+        const recommendationsList = document.querySelector(
+          ".recommendations-list",
+        );
+        if (recommendationsList) {
+          needsWater.forEach((plant) => {
+            const item = document.createElement("div");
+            item.className = "recommendation-item";
+            item.innerHTML = `
+                        <i class="fas fa-tint"></i>
+                        <span>${plant.name} needs watering</span>
+                    `;
+            recommendationsList.appendChild(item);
+          });
+        }
+      }
+    }
+  </script>
+  {% endblock %}
+
+  <style>
+    /* Page-specific styles */
+    .smart-hero {
+      background: linear-gradient(
+        135deg,
+        var(--primary-color),
+        var(--secondary-color)
+      );
+      color: white;
+      padding: 4rem 0;
+      margin-bottom: 3rem;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-text p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .smart-animation {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 300px;
+    }
+
+    .plant-icon {
+      font-size: 4rem;
+      z-index: 2;
+    }
+
+    .ai-rings {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .ring {
+      position: absolute;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: pulse-ring 2s infinite;
+    }
+
+    .ring-1 {
+      width: 100px;
+      height: 100px;
+      top: -50px;
+      left: -50px;
+      animation-delay: 0s;
+    }
+
+    .ring-2 {
+      width: 150px;
+      height: 150px;
+      top: -75px;
+      left: -75px;
+      animation-delay: 0.7s;
+    }
+
+    .ring-3 {
+      width: 200px;
+      height: 200px;
+      top: -100px;
+      left: -100px;
+      animation-delay: 1.4s;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        opacity: 1;
+        transform: scale(0.8);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.2);
+      }
+    }
+
+    .smart-features-grid {
+      padding: 3rem 0;
+      background: var(--background-alt);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .feature-card {
+      background: var(--card-background);
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-color);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--primary-color);
+    }
+
+    .feature-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .feature-status {
+      margin-top: 1rem;
+    }
+
+    .status-badge {
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-badge.active {
+      background: var(--success-light);
+      color: var(--success-color);
+    }
+
+    .status-badge.coming-soon {
+      background: var(--warning-light);
+      color: var(--warning-color);
+    }
+
+    .iot-preview {
+      padding: 3rem 0;
+      background: var(--background-light);
+    }
+
+    .iot-dashboard {
+      background: var(--card-background);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow-md);
+      margin-top: 2rem;
+    }
+
+    .sensor-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .sensor-card {
+      background: var(--background-alt);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .sensor-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sensor-header i {
+      color: var(--primary-color);
+      font-size: 1.2rem;
+    }
+
+    .sensor-value {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+
+    .status {
+      padding: 0.2rem 0.8rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status.optimal {
+      background: var(--success-light);
+      color: var(--success-color);
+    }
+
+    .status.good {
+      background: var(--info-light);
+      color: var(--info-color);
+    }
+
+    .sensor-chart {
+      height: 40px;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .ai-insights {
+      padding: 3rem 0;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .insight-card {
+      background: var(--card-background);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .insight-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .health-score {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .score-circle {
+      width: 100px;
+      height: 100px;
+      background: conic-gradient(
+        var(--success-color) 87%,
+        var(--border-color) 0
+      );
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-circle::before {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: var(--card-background);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .score {
+      font-size: 1.5rem;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      z-index: 2;
+    }
+
+    .score-details ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 1rem;
+    }
+
+    .score-details li {
+      padding: 0.3rem 0;
+      font-size: 0.9rem;
+    }
+
+    .recommendation-item,
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem;
+      background: var(--background-alt);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    .task-item.completed {
+      opacity: 0.7;
+    }
+
+    .task-item i {
+      color: var(--primary-color);
+    }
+
+    .getting-started {
+      padding: 3rem 0;
+      background: var(--background-alt);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .step-card {
+      background: var(--card-background);
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .step-number {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .step-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin: 1rem auto;
+    }
+
+    .cta-section {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 2rem;
+      background: linear-gradient(
+        135deg,
+        var(--primary-color),
+        var(--secondary-color)
+      );
+      border-radius: 15px;
+      color: white;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .btn-lg {
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .health-score {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</main>

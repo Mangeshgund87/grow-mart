@@ -1,0 +1,3523 @@
+{% extends "base.html" %}
+{% block title %}Shop - Flowering Plants - Grow Mart{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}" />
+{% endblock %}
+{% block content %}
+<main class="agricultural-products-page dark-theme">
+<section class="shop-hero">
+  <div class="hero-bg">
+    <img
+      src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&h=800&fit=crop&q=80"
+      alt="Grow Mart Plants Hero"
+    />
+  </div>
+  <div class="hero-content">
+    <div class="hero-center">
+      <span class="hero-badge">
+        <i class="fas fa-leaf"></i> Premium Plant Collection
+      </span>
+      <div class="hero-text">
+        <h1>Grow Mart <span class="text-gradient">Plant Store</span></h1>
+        <p class="hero-sub">
+          🌱 Discover our curated collection of premium Indoor Plants, Outdoor Beauties,
+          Fresh Fruit Plants, Organic Vegetables & Quality Agriculture Seeds
+        </p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <i class="fas fa-seedling"></i>
+          <span class="stat-number">50+</span>
+          <span class="stat-label">PLANT VARIETIES</span>
+        </div>
+        <div class="stat">
+          <i class="fas fa-tag"></i>
+          <span class="stat-number">₹25-₹500</span>
+          <span class="stat-label">PRICE RANGE</span>
+        </div>
+        <div class="stat">
+          <i class="fas fa-star"></i>
+          <span class="stat-number">4.8★</span>
+          <span class="stat-label">CUSTOMER RATING</span>
+        </div>
+        <div class="stat">
+          <i class="fas fa-shipping-fast"></i>
+          <span class="stat-number">Free</span>
+          <span class="stat-label">DELIVERY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Filter & Category Bar -->
+<section class="filter-bar hero-bottom">
+  <div class="container">
+    <div class="filter-wrapper">
+      <div class="category-filters">
+        <button class="category-btn active" data-category="all">
+          <i class="fas fa-th-large"></i>
+          <span>All Plants</span>
+        </button>
+        <button class="category-btn" data-category="indoor">
+          <i class="fas fa-home"></i>
+          <span>Indoor</span>
+        </button>
+        <button class="category-btn" data-category="outdoor">
+          <i class="fas fa-tree"></i>
+          <span>Outdoor</span>
+        </button>
+        <button class="category-btn" data-category="fruit">
+          <i class="fas fa-apple-alt"></i>
+          <span>Fruits</span>
+        </button>
+        <button class="category-btn" data-category="vegetable">
+          <i class="fas fa-carrot"></i>
+          <span>Vegetables</span>
+        </button>
+        <button class="category-btn" data-category="seeds">
+          <i class="fas fa-seedling"></i>
+          <span>Seeds</span>
+        </button>
+      </div>
+      <div class="filter-actions">
+        <select class="sort-select" id="sortProducts">
+          <option value="">Sort By</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name: A-Z</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Indoor Plants -->
+<section class="plants-catalog" id="indoor-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-info">
+        <h2>
+          <i class="fas fa-home" style="color: #4caf50; margin-right: 0.5rem;"></i>
+          <span class="section-title-text">Indoor Plants</span>
+        </h2>
+        <p class="section-desc">🏡 Perfect plants for your home and office spaces - bringing nature indoors</p>
+      </div>
+      <span class="product-count"><i class="fas fa-box"></i> 10 Products</span>
+    </div>
+    <div class="plants-grid">
+      <!-- Money Plant (Pothos) -->
+      <div class="plant-card" data-category="indoor" data-price="149">
+        <div class="plant-image">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0646/8327/8550/files/Spread_Positive_Energy.png?v=1680173399"
+            alt="Money Plant (Pothos)"
+          />
+          <div class="plant-badge">Air Purifying</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Money Plant (Pothos)</h3>
+          <p class="botanical">Epipremnum aureum</p>
+          <p class="description">
+            Low-maintenance vine, perfect for indoor spaces. Thrives in low to
+            medium light and helps purify air.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Low-Medium Light</span>
+            <span><i class="fas fa-tint"></i> Water weekly</span>
+            <span><i class="fas fa-ruler-vertical"></i> Trailing vine</span>
+          </div>
+          <div class="price-section"><br><br><br>
+            <span class="current-price">₹149</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="101"
+                data-name="Money Plant (Pothos)"
+                data-price="149"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Snake Plant -->
+      <div class="plant-card" data-category="indoor" data-price="199">
+        <div class="plant-image">
+          <img
+            src="https://media.istockphoto.com/id/1247359811/photo/close-up-of-snake-plants-for-sale.jpg?s=612x612&w=0&k=20&c=brRA3ebqEPedSxm_oOaeGKKtJwfSbUFdGqQRH2UJCXc="
+            alt="Snake Plant"
+          />
+          <div class="plant-badge">Air Purifying</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Snake Plant</h3>
+          <p class="botanical">Sansevieria trifasciata</p>
+          <p class="description">
+            Tolerates low light and irregular watering. Excellent air purifier
+            and ideal for beginners.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Low Light</span>
+            <span><i class="fas fa-tint"></i> Infrequent watering</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-3 feet</span>
+          </div>
+          <div class="price-section"><br><br><br>
+            <span class="current-price">₹199</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="102"
+                data-name="Snake Plant"
+                data-price="199"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spider Plant -->
+      <div class="plant-card" data-category="indoor" data-price="129">
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/61bfaK6hWpL._AC_UF1000,1000_QL80_.jpg"
+            alt="Spider Plant"
+          />
+          <div class="plant-badge">Easy Propagation</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Spider Plant</h3>
+          <p class="botanical">Chlorophytum comosum</p>
+          <p class="description">
+            Fast-growing plant with arching leaves and baby plantlets. Great for
+            hanging baskets.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Bright-Indirect</span>
+            <span><i class="fas fa-tint"></i> Keep slightly moist</span>
+            <span><i class="fas fa-ruler-vertical"></i> 12-24 inches</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹129</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="103"
+                data-name="Spider Plant"
+                data-price="129"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Areca Palm -->
+      <div class="plant-card" data-category="indoor" data-price="399">
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/71E4WiewW1L._AC_UF1000,1000_QL80_.jpg"
+            alt="Areca Palm"
+          />
+          <div class="plant-badge">Decorative</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Areca Palm</h3>
+          <p class="botanical">Dypsis lutescens</p>
+          <p class="description">
+            Elegant indoor palm that adds tropical vibes. Prefers bright
+            indirect light and regular watering.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Bright-Indirect</span>
+            <span><i class="fas fa-tint"></i> Keep evenly moist</span>
+            <span><i class="fas fa-ruler-vertical"></i> 4-7 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹399</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="104"
+                data-name="Areca Palm"
+                data-price="399"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peace Lily -->
+      <div class="plant-card" data-category="indoor" data-price="179">
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/51TV6W-ETmL._AC_UF1000,1000_QL80_.jpg"
+            alt="Peace Lily"
+          />
+          <div class="plant-badge">Flowering Indoor</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Peace Lily</h3>
+          <p class="botanical">Spathiphyllum spp.</p>
+          <p class="description">
+            Graceful indoor plant with white spathes. Tolerates low light and
+            signals when thirsty.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Low-Medium Light</span>
+            <span><i class="fas fa-tint"></i> Keep moist</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-3 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹179</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="105"
+                data-name="Peace Lily"
+                data-price="179"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aloe Vera -->
+      <div class="plant-card" data-category="indoor" data-price="99">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREyQFy6sw9_1yAtyn2Jax7H7K6qlmpgCvn1g&s"
+            alt="Aloe Vera"
+          />
+          <div class="plant-badge">Medicinal</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Aloe Vera</h3>
+          <p class="botanical">Aloe barbadensis miller</p>
+          <p class="description">
+            Succulent plant known for soothing gel. Thrives in bright light and
+            requires minimal watering.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-tint"></i> Sparse watering</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-2 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹99</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="106"
+                data-name="Aloe Vera"
+                data-price="99"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rubber Plant -->
+      <div class="plant-card" data-category="indoor" data-price="259">
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/71z4dJMMBmL.jpg"
+            alt="Rubber Plant"
+          />
+          <div class="plant-badge">Elegant Foliage</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Rubber Plant</h3>
+          <p class="botanical">Ficus elastica</p>
+          <p class="description">
+            Large glossy leaves make this a statement plant. Needs bright
+            indirect light and moderate watering.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Bright-Indirect</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 3-8 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹259</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="107"
+                data-name="Rubber Plant"
+                data-price="259"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZZ Plant -->
+      <div class="plant-card" data-category="indoor" data-price="189">
+        <div class="plant-image">
+          <img
+            src="https://unlimitedgreens.com/cdn/shop/files/ZZ-plant-Large-Front.jpg?v=1684550412"
+            alt="ZZ Plant"
+          />
+          <div class="plant-badge">Low Maintenance</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>ZZ Plant</h3>
+          <p class="botanical">Zamioculcas zamiifolia</p>
+          <p class="description">
+            Extremely hardy plant that tolerates neglect. Perfect for beginners
+            and low light conditions.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Low Light</span>
+            <span><i class="fas fa-tint"></i> Minimal water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 2-3 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹189</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="108"
+                data-name="ZZ Plant"
+                data-price="189"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plant Doctor Bot removed from shop page -->
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+
+<!-- Outdoor / Garden Plants -->
+<section class="plants-catalog" id="outdoor-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-info">
+        <h2>
+          <i class="fas fa-tree" style="color: #4caf50; margin-right: 0.5rem;"></i>
+          <span class="section-title-text">Outdoor / Garden Plants</span>
+        </h2>
+        <p class="section-desc">🌳 Beautiful plants to transform your garden into a green paradise</p>
+      </div>
+      <span class="product-count"><i class="fas fa-box"></i> 10 Products</span>
+    </div>
+    <div class="plants-grid">
+      <!-- Neem -->
+      <div class="plant-card" data-category="outdoor" data-price="199">
+        <div class="plant-image">
+          <img
+            src="https://nurserylive.com/cdn/shop/products/nurserylive-g-neem-tree-azadirachta-indica-plant_512x512.jpg?v=1634224777"
+            alt="Neem"
+          />
+          <div class="plant-badge">Medicinal</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Neem</h3>
+          <p class="botanical">Azadirachta indica</p>
+          <p class="description">
+            Fast-growing evergreen tree known for its medicinal properties and
+            natural pest control.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Direct Sun</span>
+            <span><i class="fas fa-tint"></i> Low-Medium water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 20-40 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹199</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="201"
+                data-name="Neem"
+                data-price="199"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ashoka -->
+      <div class="plant-card" data-category="outdoor" data-price="249">
+        <div class="plant-image">
+          <img
+            src="https://5.imimg.com/data5/SELLER/Default/2020/9/EJ/MJ/OX/35988233/desi-ashoka-plant.jpg"
+            alt="Ashoka"
+          />
+          <div class="plant-badge">Avenue Tree</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Ashoka</h3>
+          <p class="botanical">Polyalthia longifolia</p>
+          <p class="description">
+            Tall, narrow tree ideal for landscaping and privacy screens.
+            Evergreen with elegant form.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Bright Sun</span>
+            <span><i class="fas fa-tint"></i> Regular watering</span>
+            <span><i class="fas fa-ruler-vertical"></i> 20-30 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹249</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="202"
+                data-name="Ashoka"
+                data-price="249"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bougainvillea -->
+      <div
+        class="plant-card climbing"
+        data-category="outdoor climbing"
+        data-price="165"
+      >
+        <div class="plant-image">
+          <img
+            src="https://nurserylive.com/cdn/shop/products/nurserylive-g-bougainvillea-pink-plant.jpg?v=1634214812"
+            alt="Bougainvillea"
+          />
+          <div class="discount-badge">21% OFF</div>
+          <div class="plant-badge">Drought Tolerant</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Bougainvillea</h3>
+          <p class="botanical">Bougainvillea spectabilis</p>
+          <p class="description">
+            Vibrant tropical vine with colorful bracts. Extremely drought
+            tolerant once established.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Direct Sun</span>
+            <span><i class="fas fa-tint"></i> Low water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-20 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹165</span>
+            <span class="original-price">₹210</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="203"
+                data-name="Bougainvillea"
+                data-price="165"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tulsi (Holy Basil) -->
+      <div class="plant-card" data-category="outdoor" data-price="79">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQbNZllbpwcsVLhTHiE2QfMqscfMMKccp3vg&s"
+            alt="Tulsi (Holy Basil)"
+          />
+          <div class="plant-badge">Sacred Plant</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Tulsi (Holy Basil)</h3>
+          <p class="botanical">Ocimum tenuiflorum</p>
+          <p class="description">
+            Aromatic medicinal herb revered in Indian tradition. Thrives in warm
+            climates with regular sun.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Bright Sun</span>
+            <span><i class="fas fa-tint"></i> Regular watering</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-2 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹79</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="204"
+                data-name="Tulsi (Holy Basil)"
+                data-price="79"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bamboo -->
+      <div class="plant-card" data-category="outdoor" data-price="299">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrr-phZGLCDr3DALYB2hpLgN6vRC6ipjry1A&s"
+            alt="Bamboo"
+          />
+          <div class="plant-badge">Fast Growing</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Bamboo</h3>
+          <p class="botanical">Bambusoideae spp.</p>
+          <p class="description">
+            Hardy and fast-growing grass used for privacy screens and
+            landscaping. Requires space and regular care.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Bright Sun</span>
+            <span><i class="fas fa-tint"></i> Regular watering</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-30 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹299</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="205"
+                data-name="Bamboo"
+                data-price="299"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lawn Grass -->
+      <div class="plant-card" data-category="outdoor" data-price="59">
+        <div class="plant-image">
+          <img
+            src="https://nurserylive.com/cdn/shop/products/nurserylive-seeds-bermuda-grass-0-5-kg-seeds-16968628600972_600x600.jpg?v=1634214270"
+            alt="Lawn Grass"
+          />
+          <div class="plant-badge">Ground Cover</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Lawn Grass</h3>
+          <p class="botanical">Cynodon/Paspalum spp.</p>
+          <p class="description">
+            Durable grass for lawns and play areas. Choose varieties based on
+            climate and use.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Spreading</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹59</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="206"
+                data-name="Lawn Grass"
+                data-price="59"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Croton -->
+      <div class="plant-card" data-category="outdoor" data-price="169">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbeneO3zxiD2l1C1MpIy2Bb5oUeIyhaG8mfw&s"
+            alt="Croton"
+          />
+          <div class="plant-badge">Colorful Foliage</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Croton</h3>
+          <p class="botanical">Codiaeum variegatum</p>
+          <p class="description">
+            Vibrant multi-colored leaves. Thrives in warm, bright conditions and
+            adds tropical feel.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 2-6 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹169</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="207"
+                data-name="Croton"
+                data-price="169"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hibiscus -->
+      <div class="plant-card" data-category="outdoor" data-price="189">
+        <div class="plant-image">
+          <img
+            src="https://5.imimg.com/data5/IOS/Default/2022/4/YQ/SP/OG/54048321/product-jpeg.png"
+            alt="Hibiscus"
+          />
+          <div class="plant-badge">Flowering</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Hibiscus</h3>
+          <p class="botanical">Hibiscus rosa-sinensis</p>
+          <p class="description">
+            Large showy flowers in red, pink, yellow. Needs full sun and regular
+            feeding for blooms.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 4-8 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹189</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="208"
+                data-name="Hibiscus"
+                data-price="189"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fern -->
+      <div class="plant-card" data-category="outdoor" data-price="129">
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/81wq7tccI7L.jpg"
+            alt="Fern"
+          />
+          <div class="plant-badge">Shade Loving</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Fern</h3>
+          <p class="botanical">Nephrolepis exaltata</p>
+          <p class="description">
+            Delicate fronds perfect for shaded gardens. Loves humidity and
+            regular misting.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Shade-Partial Sun</span>
+            <span><i class="fas fa-tint"></i> Keep moist</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-3 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹129</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="209"
+                data-name="Fern"
+                data-price="129"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marigold -->
+      <div class="plant-card" data-category="outdoor" data-price="49">
+        <div class="plant-image">
+          <img
+            src="https://5.imimg.com/data5/SELLER/Default/2022/5/NK/AH/BG/136079621/yellow-merigold-flower-plant.jpg"
+            alt="Marigold"
+          />
+          <div class="plant-badge">Easy Flowering</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Marigold</h3>
+          <p class="botanical">Tagetes spp.</p>
+          <p class="description">
+            Bright orange and yellow flowers. Natural pest repellent for
+            vegetable gardens.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-24 inches</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹49</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="210"
+                data-name="Marigold"
+                data-price="49"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fruit Plants -->
+<section class="plants-catalog" id="fruit-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-info">
+        <h2>
+          <i class="fas fa-apple-alt" style="color: #4caf50; margin-right: 0.5rem;"></i>
+          <span class="section-title-text">Fruit Plants</span>
+        </h2>
+        <p class="section-desc">🍎 Grow delicious fresh fruits right in your own garden</p>
+      </div>
+      <span class="product-count"><i class="fas fa-box"></i> 10 Products</span>
+    </div>
+    <div class="plants-grid">
+      <!-- Mango -->
+      <div class="plant-card" data-category="fruit" data-price="249">
+        <div class="plant-image">
+          <img
+            src="https://ilovenursery.com/wp-content/uploads/2025/03/Haping_Mango_58_1714374096855_1nkwfzq07adirhp.webp"
+            alt="Mango"
+          />
+          <div class="plant-badge">Popular Fruit</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Mango</h3>
+          <p class="botanical">Mangifera indica</p>
+          <p class="description">
+            Tropical fruit tree producing sweet, juicy mangoes. Requires warm
+            climate and sun.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 10-40 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹249</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="301"
+                data-name="Mango"
+                data-price="249"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guava -->
+      <div class="plant-card" data-category="fruit" data-price="199">
+        <div class="plant-image">
+          <img
+            src="https://exoticflora.in/cdn/shop/products/IMG_0825_900x.jpg?v=1499122184"
+            alt="Guava"
+          />
+          <div class="plant-badge">Vitamin Rich</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Guava</h3>
+          <p class="botanical">Psidium guajava</p>
+          <p class="description">
+            Hardy fruit tree with sweet-tart fruits. Suitable for warm climates
+            and containers.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-20 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹199</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="302"
+                data-name="Guava"
+                data-price="199"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lemon -->
+      <div class="plant-card" data-category="fruit" data-price="179">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREi1MtzQrcqg-2yzApW1eyo2w8XXVO_en9gw&s"
+            alt="Lemon"
+          />
+          <div class="plant-badge">Citrus</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Lemon</h3>
+          <p class="botanical">Citrus limon</p>
+          <p class="description">
+            Fragrant citrus tree ideal for pots and gardens. Needs sun and
+            protection from frost.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-15 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹179</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="303"
+                data-name="Lemon"
+                data-price="179"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pomegranate -->
+      <div class="plant-card" data-category="fruit" data-price="219">
+        <div class="plant-image">
+          <img
+            src="https://plantmegreen.com/cdn/shop/files/Pomegranate_b09b55fc-82b0-43d3-a897-1454d805805b.jpg?v=1736453685&width=1500"
+            alt="Pomegranate"
+          />
+          <div class="plant-badge">Antioxidant Rich</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Pomegranate</h3>
+          <p class="botanical">Punica granatum</p>
+          <p class="description">
+            Deciduous shrub/tree producing ruby-red fruits. Prefers hot, dry
+            climates with full sun.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-15 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹219</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="304"
+                data-name="Pomegranate"
+                data-price="219"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Papaya -->
+      <div class="plant-card" data-category="fruit" data-price="169">
+        <div class="plant-image">
+          <img
+            src="https://5.imimg.com/data5/SELLER/Default/2024/2/383775481/EU/QG/SS/21949238/papaya-plant.jpg"
+            alt="Papaya"
+          />
+          <div class="plant-badge">Fast Fruiting</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Papaya</h3>
+          <p class="botanical">Carica papaya</p>
+          <p class="description">
+            Tropical plant producing sweet papaya fruits within 6-12 months.
+            Needs warmth and sun.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-12 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹169</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="305"
+                data-name="Papaya"
+                data-price="169"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banana -->
+      <div class="plant-card" data-category="fruit" data-price="189">
+        <div class="plant-image">
+          <img
+            src="https://greenparadiselive.com/cdn/shop/files/Red_banana_2.png?v=1729162532&width=1920"
+            alt="Banana"
+          />
+          <div class="plant-badge">Tropical</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Banana</h3>
+          <p class="botanical">Musa spp.</p>
+          <p class="description">
+            Large-leaved tropical plant producing banana bunches. Needs shelter
+            from strong winds.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> High water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-20 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹189</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="306"
+                data-name="Banana"
+                data-price="189"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orange -->
+      <div class="plant-card" data-category="fruit" data-price="229">
+        <div class="plant-image">
+          <img
+            src="https://plantparadise.in/cdn/shop/files/washingtonNavelOrangeTree-3.jpg?v=1725019948&width=1445"
+            alt="Orange"
+          />
+          <div class="plant-badge">Citrus</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Orange</h3>
+          <p class="botanical">Citrus sinensis</p>
+          <p class="description">
+            Fragrant white blooms followed by sweet oranges. Needs full sun and
+            protection from frost.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 8-15 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹229</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="307"
+                data-name="Orange"
+                data-price="229"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chikoo (Sapota) -->
+      <div class="plant-card" data-category="fruit" data-price="209">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSwjeaLquTPlsU8hhjaUNxZY1_7qkV_8rb4g&s"
+            alt="Chikoo"
+          />
+          <div class="plant-badge">Sweet Fruit</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Chikoo (Sapota)</h3>
+          <p class="botanical">Manilkara zapota</p>
+          <p class="description">
+            Hardy evergreen tree with sweet brown fruits. Thrives in tropical
+            climate with minimal care.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 10-25 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹209</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="308"
+                data-name="Chikoo (Sapota)"
+                data-price="209"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custard Apple -->
+      <div class="plant-card" data-category="fruit" data-price="239">
+        <div class="plant-image">
+          <img
+            src="https://5.imimg.com/data5/SELLER/Default/2021/9/QQ/XC/ZG/48046504/custard-aplle-plant.jpeg"
+            alt="Custard Apple"
+          />
+          <div class="plant-badge">Exotic</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Custard Apple (Sitaphal)</h3>
+          <p class="botanical">Annona squamosa</p>
+          <p class="description">
+            Sweet creamy fruit with unique flavor. Prefers warm climates and
+            well-drained soil.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-12 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹239</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="309"
+                data-name="Custard Apple"
+                data-price="239"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amla (Indian Gooseberry) -->
+      <div class="plant-card" data-category="fruit" data-price="159">
+        <div class="plant-image">
+          <img
+            src="https://plantscart.com/wp-content/uploads/2021/09/Indian-Gooseberry-scaled.jpg"
+            alt="Amla"
+          />
+          <div class="plant-badge">Medicinal</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Amla (Indian Gooseberry)</h3>
+          <p class="botanical">Phyllanthus emblica</p>
+          <p class="description">
+            Vitamin C rich fruit with numerous health benefits. Hardy deciduous
+            tree.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Low-Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 8-20 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹159</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="310"
+                data-name="Amla"
+                data-price="159"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vegetable Seedlings -->
+<section class="plants-catalog" id="vegetable-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-info">
+        <h2>
+          <i class="fas fa-carrot" style="color: #4caf50; margin-right: 0.5rem;"></i>
+          <span class="section-title-text">Vegetable Seedlings</span>
+        </h2>
+        <p class="section-desc">🥕 Grow fresh organic vegetables at home - farm to table made easy</p>
+      </div>
+      <span class="product-count"><i class="fas fa-box"></i> 10 Products</span>
+    </div>
+    <div class="plants-grid">
+      <!-- Tomato -->
+      <div class="plant-card" data-category="vegetable" data-price="25">
+        <div class="plant-image">
+          <img
+            src="https://www.bombaygreens.com/cdn/shop/articles/3.png?v=1741870449"
+            alt="Tomato"
+          />
+          <div class="plant-badge">Popular Vegetable</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Tomato</h3>
+          <p class="botanical">Solanum lycopersicum</p>
+          <p class="description">
+            Easy to grow with high yields. Requires support, sun, and regular
+            feeding.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 2-6 feet</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹25</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="401"
+                data-name="Tomato Seedling"
+                data-price="25"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brinjal (Eggplant) -->
+      <div class="plant-card" data-category="vegetable" data-price="25">
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/51Af6K-jwWL._AC_UF1000,1000_QL80_.jpg"
+            alt="Brinjal (Eggplant)"
+          />
+          <div class="plant-badge">Kitchen Garden</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Brinjal (Eggplant)</h3>
+          <p class="botanical">Solanum melongena</p>
+          <p class="description">
+            Versatile vegetable with many varieties. Needs warmth, sun, and
+            protection from pests.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 2-3 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹25</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="402"
+                data-name="Brinjal Seedling"
+                data-price="25"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chilli -->
+      <div class="plant-card" data-category="vegetable" data-price="20">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWMffcVWW44ryUZjtjWJMt2_bwFUbwge8KqQ&s"
+            alt="Chilli"
+          />
+          <div class="plant-badge">Spicy</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Chilli</h3>
+          <p class="botanical">Capsicum annuum</p>
+          <p class="description">
+            Popular kitchen garden plant. Needs warmth, sun, and moderate
+            watering.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-3 feet</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹20</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="403"
+                data-name="Chilli Seedling"
+                data-price="20"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Capsicum -->
+      <div class="plant-card" data-category="vegetable" data-price="25">
+        <div class="plant-image">
+          <img
+            src="https://www.ugaoo.com/cdn/shop/articles/b4c71b4095.jpg?v=1723537981"
+            alt="Capsicum"
+          />
+          <div class="plant-badge">Colorful</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Capsicum</h3>
+          <p class="botanical">Capsicum annuum</p>
+          <p class="description">
+            Bell pepper varieties in many colors. Needs sun and support in windy
+            areas.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-3 feet</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹25</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="404"
+                data-name="Capsicum Seedling"
+                data-price="25"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabbage -->
+      <div class="plant-card" data-category="vegetable" data-price="20">
+        <div class="plant-image">
+          <img
+            src="https://media.istockphoto.com/id/1142857426/photo/young-seedlings-of-cabbage-in-spring-on-a-bed.jpg?s=612x612&w=0&k=20&c=LPsN1RQijjHbJaIiJZ1VmB0HIP_N5bhW434u8vJV6Oo="
+            alt="Cabbage"
+          />
+          <div class="plant-badge">Cool Season</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Cabbage</h3>
+          <p class="botanical">Brassica oleracea</p>
+          <p class="description">
+            Leafy vegetable for cool seasons. Requires fertile soil and
+            consistent moisture.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Consistent moisture</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-2 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹20</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="405"
+                data-name="Cabbage Seedling"
+                data-price="20"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cauliflower -->
+      <div class="plant-card" data-category="vegetable" data-price="20">
+        <div class="plant-image">
+          <img
+            src="https://www.thespruce.com/thmb/IHdiA0tKj8vzuBQ-KQeDvP8IGto=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/how-to-grow-cauliflower-1403494-02-2e733262eaf548aba903c6c5376d1402.jpg"
+            alt="Cauliflower"
+          />
+          <div class="plant-badge">Cool Season</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Cauliflower</h3>
+          <p class="botanical">Brassica oleracea var. botrytis</p>
+          <p class="description">
+            Nutritious vegetable with white curd. Requires cool climate and
+            careful watering.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Consistent moisture</span>
+            <span><i class="fas fa-ruler-vertical"></i> 1-2 feet</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹20</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="406"
+                data-name="Cauliflower Seedling"
+                data-price="20"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spinach -->
+      <div class="plant-card" data-category="vegetable" data-price="20">
+        <div class="plant-image">
+          <img
+            src="https://bonnieplants.com/cdn/shop/articles/BONNIE-PLANTS_spinach_iStock-915250154-1800px_87cee462-3671-4697-98ef-3007d29145e9.jpg?v=1642541976"
+            alt="Spinach"
+          />
+          <div class="plant-badge">Leafy Green</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Spinach</h3>
+          <p class="botanical">Spinacia oleracea</p>
+          <p class="description">
+            Nutritious leafy green for cool seasons. Quick to harvest and grows
+            in containers too.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full/Partial Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-12 inches</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹20</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="407"
+                data-name="Spinach Seedling"
+                data-price="20"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cucumber -->
+      <div class="plant-card" data-category="vegetable" data-price="22">
+        <div class="plant-image">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0603/4892/4151/files/cucumber-panel-trellis-web.jpg"
+            alt="Cucumber"
+          />
+          <div class="plant-badge">Climbing Vegetable</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Cucumber</h3>
+          <p class="botanical">Cucumis sativus</p>
+          <p class="description">
+            Fast-growing vine crop. Needs support, full sun, and regular
+            watering for best yields.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Climbing vine</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹22</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="408"
+                data-name="Cucumber Seedling"
+                data-price="22"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carrot -->
+      <div class="plant-card" data-category="vegetable" data-price="18">
+        <div class="plant-image">
+          <img
+            src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=300&fit=crop"
+            alt="Carrot"
+          />
+          <div class="plant-badge">Root Vegetable</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Carrot</h3>
+          <p class="botanical">Daucus carota</p>
+          <p class="description">
+            Crunchy root vegetable rich in vitamins. Grows best in loose,
+            well-drained soil.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 6-10 inches</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹18</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="409"
+                data-name="Carrot Seeds"
+                data-price="18"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Radish -->
+      <div class="plant-card" data-category="vegetable" data-price="15">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT21uRpAj4qT9DFZrpg6XfFGtq_2UeOEobEzg&s"
+            alt="Radish"
+          />
+          <div class="plant-badge">Quick Growing</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Radish</h3>
+          <p class="botanical">Raphanus sativus</p>
+          <p class="description">
+            Fast-growing root vegetable ready in 20-30 days. Great for beginner
+            gardeners.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full/Partial Sun</span>
+            <span><i class="fas fa-tint"></i> Regular water</span>
+            <span><i class="fas fa-ruler-vertical"></i> 2-4 inches</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹15</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="410"
+                data-name="Radish Seeds"
+                data-price="15"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Agriculture Seeds (AgriStore) -->
+<section class="plants-catalog" id="seeds-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-info">
+        <h2>
+          <i class="fas fa-seedling" style="color: #4caf50; margin-right: 0.5rem;"></i>
+          <span class="section-title-text">Agriculture Seeds</span>
+        </h2>
+        <p class="section-desc">🌾 Premium quality seeds for successful farming - guaranteed germination</p>
+      </div>
+      <span class="product-count"><i class="fas fa-box"></i> 10 Products</span>
+    </div>
+    <div class="plants-grid">
+      <!-- Wheat -->
+      <div class="plant-card" data-category="seeds" data-price="49">
+        <div class="plant-image">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Vehn%C3%A4pelto_6.jpg"
+            alt="Wheat"
+          />
+          <div class="plant-badge">Cereal</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Cultivation</span>
+          <h3>Wheat Seeds</h3>
+          <p class="botanical">Triticum aestivum</p>
+          <p class="description">
+            Staple cereal crop for rabi season. Requires cool climate and
+            well-drained soil.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field crop</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹49</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="501"
+                data-name="Wheat Seeds"
+                data-price="49"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rice (Paddy) -->
+      <div class="plant-card" data-category="seeds" data-price="59">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6sVdT7_WpwALeXmT1W_vt8-RipjZwnMBEJg&s"
+            alt="Rice (Paddy)"
+          />
+          <div class="plant-badge">Cereal</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Cultivation</span>
+          <h3>Rice (Paddy) Seeds</h3>
+          <p class="botanical">Oryza sativa</p>
+          <p class="description">
+            Kharif season crop requiring standing water or paddy fields. Select
+            regional variety.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> High water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field crop</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹59</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="502"
+                data-name="Rice (Paddy) Seeds"
+                data-price="59"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maize (Corn) -->
+      <div class="plant-card" data-category="seeds" data-price="55">
+        <div class="plant-image">
+          <img
+            src="https://previews.123rf.com/images/sanddebeautheil/sanddebeautheil1108/sanddebeautheil110800069/10425464-rows-of-young-maize-plants.jpg"
+            alt="Maize"
+          />
+          <div class="plant-badge">Cereal</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Cultivation</span>
+          <h3>Maize (Corn) Seeds</h3>
+          <p class="botanical">Zea mays</p>
+          <p class="description">
+            Versatile kharif crop for grain and fodder. Needs warm climate and
+            moderate water.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field crop</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹55</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="503"
+                data-name="Maize Seeds"
+                data-price="55"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bajra (Pearl Millet) -->
+      <div class="plant-card" data-category="seeds" data-price="45">
+        <div class="plant-image">
+          <img
+            src="https://c8.alamy.com/comp/2GKJYPD/pennisetum-glaucum-or-millet-plants-bud-or-sitta-growing-bajra-plant-blossom-vegetative-tropical-crop-2GKJYPD.jpg"
+            alt="Bajra"
+          />
+          <div class="plant-badge">Millet</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Cultivation</span>
+          <h3>Bajra (Pearl Millet) Seeds</h3>
+          <p class="botanical">Pennisetum glaucum</p>
+          <p class="description">
+            Drought-resistant crop ideal for arid regions. Nutritious grain with
+            high fiber content.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Low-Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field crop</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹45</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="504"
+                data-name="Bajra Seeds"
+                data-price="45"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jowar (Sorghum) -->
+      <div class="plant-card" data-category="seeds" data-price="48">
+        <div class="plant-image">
+          <img
+            src="https://cdn.britannica.com/21/136021-050-FA97E7C7/Sorghum.jpg"
+            alt="Jowar"
+          />
+          <div class="plant-badge">Millet</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Cultivation</span>
+          <h3>Jowar (Sorghum) Seeds</h3>
+          <p class="botanical">Sorghum bicolor</p>
+          <p class="description">
+            Gluten-free grain crop perfect for semi-arid regions. Good for both
+            grain and fodder.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Low water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field crop</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹48</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="505"
+                data-name="Jowar Seeds"
+                data-price="48"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chickpea (Chana) -->
+      <div class="plant-card" data-category="seeds" data-price="65">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZbM06fj87wQAq-DO05EdnNs6enYJDQ5VKuw&s"
+            alt="Chickpea"
+          />
+          <div class="plant-badge">Pulse</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Cultivation</span>
+          <h3>Chickpea (Chana) Seeds</h3>
+          <p class="botanical">Cicer arietinum</p>
+          <p class="description">
+            Protein-rich pulse crop for rabi season. Fixes nitrogen and improves
+            soil health.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field crop</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹65</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="506"
+                data-name="Chickpea Seeds"
+                data-price="65"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Moong (Green Gram) -->
+      <div class="plant-card" data-category="seeds" data-price="62">
+        <div class="plant-image">
+          <img
+            src="https://cdn.britannica.com/55/243655-050-0DBBC737/green-bean-plant-Vigna-radiata.jpg"
+            alt="Moong"
+          />
+          <div class="plant-badge">Pulse</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Cultivation</span>
+          <h3>Moong (Green Gram) Seeds</h3>
+          <p class="botanical">Vigna radiata</p>
+          <p class="description">
+            Short-duration pulse crop. Rich in protein and used for sprouts and
+            dal.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field/Garden</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹62</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="507"
+                data-name="Moong Seeds"
+                data-price="62"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Groundnut (Peanut) -->
+      <div class="plant-card" data-category="seeds" data-price="58">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnWIDSUOwNIErxkyy0ZAyQ4P9G0P--SG3NKA&s"
+            alt="Groundnut"
+          />
+          <div class="plant-badge">Oilseed</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Cultivation</span>
+          <h3>Groundnut (Peanut) Seeds</h3>
+          <p class="botanical">Arachis hypogaea</p>
+          <p class="description">
+            Oil-rich legume crop growing underground. Requires well-drained
+            sandy loam soil.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field crop</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹58</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="508"
+                data-name="Groundnut Seeds"
+                data-price="58"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sunflower -->
+      <div class="plant-card" data-category="seeds" data-price="52">
+        <div class="plant-image">
+          <img
+            src="https://creativefarmer.in/cdn/shop/products/23554_1024x1024_a26c0d9c-9a75-4edc-b0c6-1d85c5bcf9aa.jpg?v=1616308984"
+            alt="Sunflower"
+          />
+          <div class="plant-badge">Oilseed</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Cultivation</span>
+          <h3>Sunflower Seeds</h3>
+          <p class="botanical">Helianthus annuus</p>
+          <p class="description">
+            Oil and ornamental crop with large flower heads. Seeds used for oil
+            extraction and snacks.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field/Garden</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹52</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="509"
+                data-name="Sunflower Seeds"
+                data-price="52"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mustard -->
+      <div class="plant-card" data-category="seeds" data-price="42">
+        <div class="plant-image">
+          <img
+            src="https://sc02.alicdn.com/kf/Hb9abc5b0834246918c3f6dd3504d310dk.png"
+            alt="Mustard"
+          />
+          <div class="plant-badge">Oilseed</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Cultivation</span>
+          <h3>Mustard Seeds</h3>
+          <p class="botanical">Brassica juncea</p>
+          <p class="description">
+            Rabi season oilseed crop. Also used for leafy greens and cooking oil
+            production.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-sun"></i> Full Sun</span>
+            <span><i class="fas fa-tint"></i> Moderate water</span>
+            <span><i class="fas fa-ruler-vertical"></i> Field/Garden</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹42</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="510"
+                data-name="Mustard Seeds"
+                data-price="42"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plants-catalog">
+  <div class="container">
+    <h2>Flowering Plants</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPlants('all')">
+        All Plants
+      </button>
+      <button class="filter-btn" onclick="filterPlants('flowering')">
+        🌸 Flowering
+      </button>
+      <button class="filter-btn" onclick="filterPlants('indoor')">
+        🏠 Indoor
+      </button>
+      <button class="filter-btn" onclick="filterPlants('outdoor')">
+        🌳 Outdoor
+      </button>
+      <button class="filter-btn" onclick="filterPlants('fruit')">
+        🍎 Fruit Plants
+      </button>
+      <button class="filter-btn" onclick="filterPlants('vegetable')">
+        🥕 Vegetables
+      </button>
+      <button class="filter-btn" onclick="filterPlants('seeds')">
+        🌾 Agriculture Seeds
+      </button>
+    </div>
+
+    <div class="plants-grid">
+      <!-- Rose -->
+      <div
+        class="plant-card featured"
+        data-category="featured"
+        data-price="150"
+      >
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/61QLvIeEYQL.jpg"
+            alt="Rose"
+          />
+          <div class="discount-badge">25% OFF</div>
+          <div class="plant-badge">Featured</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Rose</h3>
+          <p class="botanical">Rosa spp.</p>
+          <p class="description">
+            Classic flowering plant known for its beauty and fragrance.
+            Available in multiple colors.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 1-6 feet</span>
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-calendar"></i> Spring to Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🌹 Fragrant</span>
+            <span class="feature">🦋 Attracts Butterflies</span>
+            <span class="feature">✂️ Cut Flowers</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹150</span>
+            <span class="original-price">₹200</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="0"
+                data-name="Rose"
+                data-price="150"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marigold -->
+      <div
+        class="plant-card featured"
+        data-category="featured low-price"
+        data-price="45"
+      >
+        <div class="plant-image">
+          <img
+            src="https://mediaserver.krishnanursery.in/7785-large_default/marigold-plant-any-color.jpg"
+            alt="Marigold"
+          />
+          <div class="discount-badge">25% OFF</div>
+          <div class="plant-badge">Easy Care</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Marigold</h3>
+          <p class="botanical">Tagetes spp.</p>
+          <p class="description">
+            Bright and cheerful annual flowers that bloom profusely. Natural
+            pest deterrent.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 6-36 inches</span>
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-calendar"></i> Summer to Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🏷️ Budget Friendly</span>
+            <span class="feature">🐛 Pest Repellent</span>
+            <span class="feature">🌱 Easy Growing</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹45</span>
+            <span class="original-price">₹60</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="1"
+                data-name="Marigold"
+                data-price="45"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sunflower -->
+      <div class="plant-card featured" data-category="featured" data-price="75">
+        <div class="plant-image">
+          <img
+            src="https://creativefarmer.in/cdn/shop/products/23554_1024x1024_a26c0d9c-9a75-4edc-b0c6-1d85c5bcf9aa.jpg?v=1616308984"
+            alt="Sunflower"
+          />
+          <div class="discount-badge">25% OFF</div>
+          <div class="plant-badge">Fast Growing</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Sunflower</h3>
+          <p class="botanical">Helianthus annuus</p>
+          <p class="description">
+            Tall, dramatic annual with large yellow flower heads that follow the
+            sun.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 3-12 feet</span>
+            <span><i class="fas fa-sun"></i> Direct Sun</span>
+            <span><i class="fas fa-calendar"></i> Summer to Early Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🐦 Attracts Birds</span>
+            <span class="feature">🌻 Iconic Flowers</span>
+            <span class="feature">🌾 Edible Seeds</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹75</span>
+            <span class="original-price">₹100</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="2"
+                data-name="Sunflower"
+                data-price="75"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hibiscus -->
+      <div
+        class="plant-card featured"
+        data-category="featured"
+        data-price="185"
+      >
+        <div class="plant-image">
+          <img
+            src="https://shrigramorganics.com/wp-content/uploads/2020/06/hibiscus_rosasinensis.jpg"
+            alt="Hibiscus"
+          />
+          <div class="discount-badge">20% OFF</div>
+          <div class="plant-badge">Tropical</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Hibiscus</h3>
+          <p class="botanical">Hibiscus rosa-sinensis</p>
+          <p class="description">
+            Tropical flowering shrub with large, showy flowers in vibrant
+            colors.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 4-10 feet</span>
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-calendar"></i> Spring to Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🏵️ Large Flowers</span>
+            <span class="feature">🐦 Hummingbird Magnet</span>
+            <span class="feature">💊 Medicinal Properties</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹185</span>
+            <span class="original-price">₹230</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="3"
+                data-name="Hibiscus"
+                data-price="185"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jasmine -->
+      <div
+        class="plant-card climbing"
+        data-category="climbing"
+        data-price="125"
+      >
+        <div class="plant-image">
+          <img
+            src="https://nurserylive.com/cdn/shop/products/nurserylive-g-jasminum-sambac-mogra-arabian-jasmine-1_525x700.jpg?v=1634222610"
+            alt="Jasmine"
+          />
+          <div class="discount-badge">22% OFF</div>
+          <div class="plant-badge">Fragrant</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Jasmine</h3>
+          <p class="botanical">Jasminum spp.</p>
+          <p class="description">
+            Highly fragrant climbing vine with small white or yellow flowers.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 6-15 feet</span>
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-calendar"></i> Spring to Summer</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🌙 Night Blooming</span>
+            <span class="feature">🧴 Perfume Making</span>
+            <span class="feature">🧗 Fast Climbing</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹125</span>
+            <span class="original-price">₹160</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="4"
+                data-name="Jasmine"
+                data-price="125"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Petunia -->
+      <div class="plant-card" data-category="low-price" data-price="55">
+        <div class="plant-image">
+          <img
+            src="https://admin.thegreenyard.in/uploads/product_images/1835162997-Petunia-Light-Magenta-Large.jpg"
+            alt="Petunia"
+          />
+          <div class="discount-badge">27% OFF</div>
+          <div class="plant-badge">Container Friendly</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Petunia</h3>
+          <p class="botanical">Petunia × atkinsiana</p>
+          <p class="description">
+            Popular annual bedding plant with trumpet-shaped flowers in wide
+            range of colors.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 6-18 inches</span>
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-calendar"></i> Spring to Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🪴 Perfect for Pots</span>
+            <span class="feature">🌈 Many Colors</span>
+            <span class="feature">🔄 Continuous Bloom</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹55</span>
+            <span class="original-price">₹75</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="5"
+                data-name="Petunia"
+                data-price="55"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bougainvillea -->
+      <div
+        class="plant-card climbing"
+        data-category="climbing"
+        data-price="165"
+      >
+        <div class="plant-image">
+          <img
+            src="https://nurserylive.com/cdn/shop/products/nurserylive-g-bougainvillea-pink-plant.jpg?v=1634214812"
+            alt="Bougainvillea"
+          />
+          <div class="discount-badge">21% OFF</div>
+          <div class="plant-badge">Drought Tolerant</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Bougainvillea</h3>
+          <p class="botanical">Bougainvillea spectabilis</p>
+          <p class="description">
+            Vibrant tropical vine with colorful bracts. Very drought tolerant
+            once established.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 6-20 feet</span>
+            <span><i class="fas fa-sun"></i> Direct Sun</span>
+            <span
+              ><i class="fas fa-calendar"></i> Year-round (warm climates)</span
+            >
+          </div>
+          <div class="key-features">
+            <span class="feature">🌵 Drought Resistant</span>
+            <span class="feature">🏔️ Low Maintenance</span>
+            <span class="feature">🌺 Vibrant Colors</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹165</span>
+            <span class="original-price">₹210</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="6"
+                data-name="Bougainvillea"
+                data-price="165"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lavender -->
+      <div class="plant-card" data-category="" data-price="95">
+        <div class="plant-image">
+          <img
+            src="https://cdn.mos.cms.futurecdn.net/jxbkV6irQG2pWBBVq8wFsb.jpg"
+            alt="Lavender"
+          />
+          <div class="discount-badge">21% OFF</div>
+          <div class="plant-badge">Aromatic</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Lavender</h3>
+          <p class="botanical">Lavandula angustifolia</p>
+          <p class="description">
+            Aromatic perennial herb with fragrant purple flower spikes. Drought
+            tolerant and bee-friendly.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 1-3 feet</span>
+            <span><i class="fas fa-sun"></i> Direct Sun</span>
+            <span><i class="fas fa-calendar"></i> Summer</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🍃 Aromatherapy</span>
+            <span class="feature">🐝 Bee Friendly</span>
+            <span class="feature">🧴 Culinary Use</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹95</span>
+            <span class="original-price">₹120</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="7"
+                data-name="Lavender"
+                data-price="95"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Geranium -->
+      <div class="plant-card" data-category="low-price" data-price="65">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbOJAFphIY2Lo1SEWQHH8W3_nRsPg9laZXwg&s"
+            alt="Geranium"
+          />
+          <div class="discount-badge">24% OFF</div>
+          <div class="plant-badge">Heat Tolerant</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Geranium</h3>
+          <p class="botanical">Pelargonium spp.</p>
+          <p class="description">
+            Popular bedding plant with clusters of colorful flowers and aromatic
+            foliage.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 8-24 inches</span>
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-calendar"></i> Spring to Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🌡️ Heat Tolerant</span>
+            <span class="feature">🪴 Container Perfect</span>
+            <span class="feature">❄️ Can Overwinter</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹65</span>
+            <span class="original-price">₹85</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="8"
+                data-name="Geranium"
+                data-price="65"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zinnia -->
+      <div class="plant-card" data-category="low-price" data-price="40">
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/516tursipRL._AC_UF1000,1000_QL80_.jpg"
+            alt="Zinnia"
+          />
+          <div class="discount-badge">27% OFF</div>
+          <div class="plant-badge">Butterfly Magnet</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Zinnia</h3>
+          <p class="botanical">Zinnia elegans</p>
+          <p class="description">
+            Colorful annual flowers that are easy to grow and attract
+            butterflies.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 6-36 inches</span>
+            <span><i class="fas fa-sun"></i> Direct Sun</span>
+            <span><i class="fas fa-calendar"></i> Summer to Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🦋 Butterfly Attractor</span>
+            <span class="feature">✂️ Cut Flowers</span>
+            <span class="feature">🌈 Wide Color Range</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹40</span>
+            <span class="original-price">₹55</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="9"
+                data-name="Zinnia"
+                data-price="40"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cosmos -->
+      <div class="plant-card" data-category="low-price" data-price="35">
+        <div class="plant-image">
+          <img
+            src="https://m.media-amazon.com/images/I/51TZjoCjwzL._AC_UF1000,1000_QL80_.jpg"
+            alt="Cosmos"
+          />
+          <div class="discount-badge">30% OFF</div>
+          <div class="plant-badge">Self-Seeding</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge easy">Easy Care</span>
+          <h3>Cosmos</h3>
+          <p class="botanical">Cosmos bipinnatus</p>
+          <p class="description">
+            Delicate annual with feathery foliage and daisy-like flowers.
+            Self-seeds readily.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 1-6 feet</span>
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-calendar"></i> Summer to Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🌱 Self-Seeds</span>
+            <span class="feature">🐛 Beneficial Insects</span>
+            <span class="feature">🍃 Feathery Foliage</span>
+          </div>
+          <div class="price-section"><br>
+            <span class="current-price">₹35</span>
+            <span class="original-price">₹50</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="10"
+                data-name="Cosmos"
+                data-price="35"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dahlia -->
+      <div class="plant-card" data-category="" data-price="135">
+        <div class="plant-image">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRq2yoj4YbYPx5OKIMJ2tbcW8Ts6ND-hcpUfj3vpzEnShWjpik1_FA5Qa9057si4DELxRswCTSeid_yMz8h__AVp7BycehlRcuh-0c3e2Tn"
+            alt="Dahlia"
+          />
+          <div class="discount-badge">23% OFF</div>
+          <div class="plant-badge">Cutting Garden</div>
+        </div>
+        <div class="plant-info">
+          <span class="care-badge medium">Medium Care</span>
+          <h3>Dahlia</h3>
+          <p class="botanical">Dahlia spp.</p>
+          <p class="description">
+            Showy perennial with large, colorful blooms in various forms.
+            Excellent for cutting gardens.
+          </p>
+          <div class="plant-details">
+            <span><i class="fas fa-ruler-vertical"></i> 1-8 feet</span>
+            <span><i class="fas fa-sun"></i> Bright Light</span>
+            <span><i class="fas fa-calendar"></i> Summer to Fall</span>
+          </div>
+          <div class="key-features">
+            <span class="feature">🏆 Show-Stopping</span>
+            <span class="feature">✂️ Perfect Cut Flowers</span>
+            <span class="feature">🧄 Tuber Storage</span>
+          </div>
+          <div class="price-section">
+            <span class="current-price">₹135</span>
+            <span class="original-price">₹175</span>
+            <div class="actions">
+              <button
+                class="btn-cart"
+                data-id="11"
+                data-name="Dahlia"
+                data-price="135"
+              >
+                <i class="fas fa-shopping-cart"></i> Add
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-content">
+    <div id="cartItems"></div>
+    <div id="cartEmpty">Your cart is empty</div>
+  </div>
+  <div class="cart-footer">
+    <div>Total: ₹<span id="cartTotal">0</span></div>
+    <button onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<div class="cart-toggle" onclick="toggleCart()">
+  <i class="fas fa-shopping-cart"></i>
+  <span id="cartCount">0</span>
+</div>
+
+<div id="notification"></div>
+
+<style>
+  /* Hero overlay styles added for category chips and centered content */
+  .shop-hero {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+  }
+
+  .shop-hero .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55);
+    transition: transform 0.8s ease;
+  }
+
+  .shop-hero .hero-content {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 1280px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    z-index: 2;
+    padding: 3rem 2rem;
+    color: #fff;
+    pointer-events: none;
+  }
+
+  .shop-hero .hero-left,
+  .shop-hero .hero-right {
+    pointer-events: auto;
+  }
+
+  .shop-hero .hero-left {
+    max-width: 64%;
+  }
+
+  .shop-hero .hero-text h1 {
+    font-size: 2.6rem;
+    margin: 0 0 0.5rem 0;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  .shop-hero .hero-sub {
+    margin-bottom: 1rem;
+    color: rgba(243, 248, 243, 0.95);
+    font-size: 1.05rem;
+  }
+
+  .shop-hero .hero-search {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .shop-hero .search-input {
+    padding: 0.8rem 1rem;
+    border-radius: 999px;
+    border: none;
+    width: 420px;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .shop-hero .search-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #fff;
+    padding: 0.6rem 0.9rem;
+    border-radius: 999px;
+  }
+
+  .hero-categories {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.6rem;
+  }
+
+  .hero-categories .hero-chip {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: all 0.18s ease;
+  }
+
+  .hero-categories .hero-chip.active {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .hero-stats .stat {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .hero-stats .stat-number {
+    font-weight: 800;
+    display: block;
+    font-size: 1.1rem;
+  }
+
+  /* hide the duplicated filter bar on desktop since chips are on the hero image */
+  .filter-bar.hero-bottom {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .shop-hero {
+      height: auto;
+      padding-bottom: 2rem;
+    }
+    .shop-hero .hero-content {
+      position: relative;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 2rem 1rem;
+    }
+    .shop-hero .hero-left {
+      max-width: 100%;
+    }
+    .hero-stats {
+      flex-direction: row;
+      gap: 0.5rem;
+    }
+    .filter-bar.hero-bottom {
+      display: flex;
+    }
+    .shop-hero .search-input {
+      width: 100%;
+    }
+  }
+
+  .shop-header {
+    background: linear-gradient(135deg, #4caf50, #81c784);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .shop-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .shop-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat .number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat .label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .plants-catalog {
+    padding: 4rem 0;
+  }
+
+  .plants-catalog h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #4caf50;
+    background: white;
+    color: #4caf50;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: #4caf50;
+    color: white;
+  }
+
+  .plants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .plant-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .plant-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  }
+
+  .plant-image {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+  }
+
+  .plant-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+  }
+
+  .plant-card:hover .plant-image img {
+    transform: scale(1.05);
+  }
+
+  .discount-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(45deg, #ff6b6b, #ff5252);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    z-index: 2;
+  }
+
+  .plant-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(76, 175, 80, 0.9);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    z-index: 2;
+  }
+
+  .plant-info {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .care-badge {
+    background: #e8f5e8;
+    color: #2e7d32;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .care-badge.easy {
+    background: #e8f5e8;
+    color: #2e7d32;
+  }
+
+  .care-badge.medium {
+    background: #fff3e0;
+    color: #f57c00;
+  }
+
+  .plant-info h3 {
+    font-size: 1.4rem;
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+  }
+
+  .botanical {
+    font-style: italic;
+    color: #7f8c8d;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .description {
+    color: #555;
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+    font-size: 0.9rem;
+  }
+
+  .plant-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    color: #666;
+  }
+
+  .plant-details i {
+    color: #4caf50;
+    margin-right: 0.3rem;
+  }
+
+  .key-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .feature {
+    background: #f0f8ff;
+    color: #2196f3;
+    padding: 0.3rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .price-section {
+    background: linear-gradient(135deg, #f8f9fa, #e8f5e8);
+    padding: 1.2rem;
+    border-radius: 12px;
+    margin-bottom: 0;
+    margin-top: auto;
+    text-align: center;
+  }
+
+  .current-price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #4caf50;
+  }
+
+  .original-price {
+    font-size: 1rem;
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 0.5rem;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .btn-cart,
+  .btn-view {
+    padding: 0.9rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+
+  .btn-cart {
+    background: linear-gradient(45deg, #4caf50, #66bb6a);
+    color: white;
+  }
+
+  .btn-view {
+    background: linear-gradient(45deg, #2196f3, #42a5f5);
+    color: white;
+  }
+
+  .btn-cart:hover {
+    background: linear-gradient(45deg, #45a049, #5cb85c);
+    transform: translateY(-2px);
+  }
+  .btn-view:hover {
+    background: linear-gradient(45deg, #1976d2, #1e88e5);
+    transform: translateY(-2px);
+  }
+
+  .view-all {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  .btn-view-all {
+    background: linear-gradient(45deg, #4caf50, #66bb6a);
+    color: white;
+    padding: 1.25rem 2.5rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: inline-block;
+  }
+
+  .cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart-sidebar.open {
+    right: 0;
+  }
+
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background: #4caf50;
+    color: white;
+  }
+
+  .cart-header button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  .cart-content {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+  }
+
+  .cart-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #666;
+  }
+
+  .cart-footer {
+    border-top: 1px solid #eee;
+    padding: 1.5rem;
+  }
+
+  .cart-footer div {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .cart-footer button {
+    width: 100%;
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cart-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #4caf50;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+    z-index: 999;
+  }
+
+  .cart-toggle:hover {
+    transform: scale(1.1);
+  }
+
+  #cartCount {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #f44336;
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  #notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #4caf50;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    transform: translateX(400px);
+    transition: transform 0.3s;
+    z-index: 1001;
+  }
+
+  #notification.show {
+    transform: translateX(0);
+  }
+
+  @media (max-width: 768px) {
+    .shop-header h1 {
+      font-size: 2rem;
+    }
+    .shop-stats {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .plants-grid {
+      grid-template-columns: 1fr;
+    }
+    .cart-sidebar {
+      width: 100%;
+      right: -100%;
+    }
+    .actions {
+      grid-template-columns: 1fr;
+    }
+    .filter-bar {
+      justify-content: center;
+    }
+    .plant-details {
+      justify-content: center;
+    }
+    .key-features {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .plants-catalog {
+      padding: 2rem 0;
+    }
+    .plant-info {
+      padding: 1.5rem;
+    }
+    .price-section {
+      padding: 1rem;
+    }
+    .current-price {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function updateCart() {
+    document.getElementById("cartCount").textContent = cart.length;
+    let total = 0;
+    cart.forEach((item) => (total += item.price * item.quantity));
+    document.getElementById("cartTotal").textContent = total;
+
+    const cartItems = document.getElementById("cartItems");
+    const cartEmpty = document.getElementById("cartEmpty");
+
+    if (cart.length === 0) {
+      cartEmpty.style.display = "block";
+      cartItems.innerHTML = "";
+    } else {
+      cartEmpty.style.display = "none";
+      cartItems.innerHTML = cart
+        .map(
+          (item) => `
+            <div style="padding: 1rem; border-bottom: 1px solid #eee; display: flex; gap: 1rem; align-items: center;">
+                ${
+                  item.image
+                    ? `<img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">`
+                    : ""
+                }
+                <div style="flex: 1;">
+                    <h4 style="margin: 0; font-size: 0.9rem;">${item.name}</h4>
+                    <p style="margin: 0.25rem 0; color: #666; font-size: 0.85rem;">₹${
+                      item.price
+                    } x ${item.quantity}</p>
+                    <p style="margin: 0; font-weight: bold; color: #2d6a4f;">₹${
+                      item.price * item.quantity
+                    }</p>
+                </div>
+                <button onclick="removeItem(${
+                  item.id
+                })" style="background: #f44336; color: white; border: none; padding: 0.5rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem;">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `
+        )
+        .join("");
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  function removeItem(id) {
+    cart = cart.filter((item) => item.id !== id);
+    updateCart();
+  }
+
+  function toggleCart() {
+    document.getElementById("cartSidebar").classList.toggle("open");
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      showNotification("Cart is empty!");
+      return;
+    }
+    // Save cart to localStorage and redirect to cart page
+    localStorage.setItem("cart", JSON.stringify(cart));
+    window.location.href = "/cart";
+  }
+
+  function showNotification(message) {
+    const notif = document.getElementById("notification");
+    notif.textContent = message;
+    notif.classList.add("show");
+    setTimeout(() => notif.classList.remove("show"), 3000);
+  }
+
+  // Filter functionality
+  function filterPlants(category) {
+    const cards = document.querySelectorAll(".plant-card");
+    const buttons = document.querySelectorAll(".filter-btn");
+
+    // Update active button
+    buttons.forEach((btn) => btn.classList.remove("active"));
+    event.target.classList.add("active");
+
+    // Filter cards
+    cards.forEach((card) => {
+      if (category === "all") {
+        card.style.display = "block";
+      } else if (category === "featured") {
+        card.style.display = card.classList.contains("featured")
+          ? "block"
+          : "none";
+      } else if (category === "low-price") {
+        const price = parseInt(card.dataset.price);
+        card.style.display = price < 100 ? "block" : "none";
+      } else if (category === "climbing") {
+        card.style.display = card.classList.contains("climbing")
+          ? "block"
+          : "none";
+      }
+    });
+  }
+
+  // Add to cart button event listeners
+  document.addEventListener("DOMContentLoaded", function () {
+    const addButtons = document.querySelectorAll(".btn-cart");
+
+    // Accessibility & performance improvements: mark lists, lazy-load images, and label buttons
+    document.querySelectorAll('.plants-grid').forEach(g => g.setAttribute('role','list'));
+    document.querySelectorAll('.plants-grid .plant-card').forEach(c => c.setAttribute('role','listitem'));
+    document.querySelectorAll('.plant-image img').forEach(img => {
+      if (!img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+      if (!img.hasAttribute('decoding')) img.setAttribute('decoding', 'async');
+    });
+
+    addButtons.forEach((button) => {
+      // Normalize label and add ARIA label
+      const name = button.dataset.name || button.getAttribute('aria-name') || '';
+      const price = button.dataset.price || '';
+      if (button.textContent.trim() === 'Add') {
+        button.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+      }
+      button.setAttribute('aria-label', `Add ${name} to cart for ₹${price}`);
+
+      button.addEventListener("click", function () {
+        const id = parseInt(this.dataset.id);
+        const name = this.dataset.name;
+        const price = parseInt(this.dataset.price);
+
+        // Get image from the card
+        const card = this.closest(".plant-card");
+        const imgElement = card.querySelector(".plant-image img");
+        const image = imgElement ? imgElement.src : "";
+
+        const existing = cart.find((item) => item.id === id);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ id, name, price, quantity: 1, image: image });
+        }
+        updateCart();
+        showNotification(name + " added to cart!");
+
+        // Optional: Redirect to cart after adding
+        // setTimeout(() => { window.location.href = '/cart'; }, 1000);
+      });
+    });
+
+    // Remove/unwrap any legacy .price-section wrappers so price and actions
+    // live directly inside `.plant-info`. This avoids editing many template spots.
+    document.querySelectorAll('.price-section').forEach((ps) => {
+      const parent = ps.parentElement;
+      while (ps.firstChild) parent.insertBefore(ps.firstChild, ps);
+      ps.remove();
+    });
+
+    updateCart();
+  });
+
+  // Category Filter Functionality
+  const categoryBtns = document.querySelectorAll(".category-btn");
+  const allCards = document.querySelectorAll(".plant-card");
+
+  categoryBtns.forEach((btn) => {
+    btn.addEventListener("click", function () {
+      categoryBtns.forEach((b) => b.classList.remove("active"));
+      this.classList.add("active");
+
+      const category = this.dataset.category;
+
+      allCards.forEach((card) => {
+        if (category === "all" || card.dataset.category === category) {
+          card.style.display = "block";
+          setTimeout(() => (card.style.opacity = "1"), 10);
+        } else {
+          card.style.opacity = "0";
+          setTimeout(() => (card.style.display = "none"), 300);
+        }
+      });
+    });
+  });
+
+  // Search Functionality
+  const searchInput = document.getElementById("heroSearch");
+  if (searchInput) {
+    searchInput.addEventListener("input", function (e) {
+      const searchTerm = e.target.value.toLowerCase();
+
+      allCards.forEach((card) => {
+        const plantName = card.querySelector("h3").textContent.toLowerCase();
+        const botanical = card
+          .querySelector(".botanical")
+          .textContent.toLowerCase();
+        const description = card
+          .querySelector(".description")
+          .textContent.toLowerCase();
+
+        if (
+          plantName.includes(searchTerm) ||
+          botanical.includes(searchTerm) ||
+          description.includes(searchTerm)
+        ) {
+          card.style.display = "block";
+          card.style.opacity = "1";
+        } else {
+          card.style.opacity = "0";
+          setTimeout(() => (card.style.display = "none"), 300);
+        }
+      });
+    });
+  }
+
+  // Sort Functionality
+  const sortSelect = document.getElementById("sortProducts");
+  if (sortSelect) {
+    sortSelect.addEventListener("change", function () {
+      const sortValue = this.value;
+      const sections = document.querySelectorAll(".plants-grid");
+
+      sections.forEach((grid) => {
+        const cards = Array.from(grid.querySelectorAll(".plant-card"));
+
+        cards.sort((a, b) => {
+          if (sortValue === "price-low") {
+            return parseInt(a.dataset.price) - parseInt(b.dataset.price);
+          } else if (sortValue === "price-high") {
+            return parseInt(b.dataset.price) - parseInt(a.dataset.price);
+          } else if (sortValue === "name") {
+            const nameA = a.querySelector("h3").textContent;
+            const nameB = b.querySelector("h3").textContent;
+            return nameA.localeCompare(nameB);
+          }
+          return 0;
+        });
+
+        cards.forEach((card) => grid.appendChild(card));
+      });
+    });
+  }
+
+  // Back to Top Button
+  const backToTopBtn = document.createElement("button");
+  backToTopBtn.className = "back-to-top";
+  backToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+  backToTopBtn.title = "Back to top";
+  document.body.appendChild(backToTopBtn);
+
+  window.addEventListener("scroll", () => {
+    if (window.pageYOffset > 400) {
+      backToTopBtn.classList.add("show");
+    } else {
+      backToTopBtn.classList.remove("show");
+    }
+  });
+
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+<script>
+  // Remove extra/duplicate price spans inside price sections so only
+  // the visible price and actions remain.
+  (function removeExtraPriceSpans() {
+    document.querySelectorAll('.price-section').forEach((ps) => {
+      // remove common legacy classes
+      ps.querySelectorAll('.original-price, .old-price, .price-small, .price-tag-small').forEach(el => el.remove());
+
+      // remove any <span> children that are not the main .current-price
+      Array.from(ps.children).forEach((ch) => {
+        if (ch.tagName === 'SPAN' && !ch.classList.contains('current-price')) {
+          ch.remove();
+        }
+      });
+    });
+  })();
+</script>
+</main>
+{% endblock %}

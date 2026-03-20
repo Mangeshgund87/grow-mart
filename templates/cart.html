@@ -1,0 +1,792 @@
+{% extends "base.html" %} {% block title %}Shopping Cart - Grow Mart{% endblock
+%} {% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/cart.css') }}"
+/>
+{% endblock %} {% block content %}
+<!-- Breadcrumb -->
+<div class="breadcrumb-section">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="separator">/</span>
+      <span class="current">Shopping Cart</span>
+    </nav>
+  </div>
+</div>
+
+<!-- Cart Header -->
+<div class="cart-header">
+  <div class="container">
+    <div class="cart-header-content">
+      <h1><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+      <p class="cart-subtitle">Review your items before checkout</p>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Content -->
+<div class="cart-section">
+  <div class="container">
+    <!-- Dynamic Cart loaded from localStorage -->
+    <div id="dynamicCart" style="display: none">
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items">
+          <div class="cart-items-header">
+            <h2>Your Items (<span id="itemCount">0</span>)</h2>
+            <button class="clear-cart-btn" onclick="clearLocalCart()">
+              <i class="fas fa-trash"></i> Clear All
+            </button>
+          </div>
+
+          <div class="cart-items-list" id="cartItemsList">
+            <!-- Items will be loaded here by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="cart-summary">
+          <div class="summary-card">
+            <h3>Order Summary</h3>
+
+            <div class="summary-details">
+              <div class="summary-row">
+                <span>Items (<span id="summaryItemCount">0</span>)</span>
+                <span>₹<span id="summaryTotal">0</span></span>
+              </div>
+              <div class="summary-row">
+                <span>Delivery</span>
+                <span class="free">FREE</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row total-row">
+                <span>Total</span>
+                <span class="total-amount"
+                  >₹<span id="grandTotal">0</span></span
+                >
+              </div>
+            </div>
+
+            <div class="checkout-buttons">
+              <button
+                class="btn btn-primary btn-lg checkout-btn"
+                onclick="proceedToCheckout()"
+              >
+                <i class="fas fa-lock"></i> Proceed to Checkout
+              </button>
+              <a href="/shop" class="btn btn-outline btn-lg continue-shopping">
+                <i class="fas fa-arrow-left"></i> Continue Shopping
+              </a>
+            </div>
+
+            <div class="security-badges">
+              <div class="badge-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Checkout</span>
+              </div>
+              <div class="badge-item">
+                <i class="fas fa-truck"></i>
+                <span>Fast Delivery</span>
+              </div>
+              <div class="badge-item">
+                <i class="fas fa-undo"></i>
+                <span>Easy Returns</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if cart_items %}
+    <div class="cart-layout">
+      <!-- Cart Items -->
+      <div class="cart-items">
+        <div class="cart-items-header">
+          <h2>Your Items ({{ cart_items|length }})</h2>
+          <button class="clear-cart-btn" onclick="clearCart()">
+            <i class="fas fa-trash"></i> Clear All
+          </button>
+        </div>
+
+        <div class="cart-items-list">
+          {% for item in cart_items %}
+          <div
+            class="cart-item"
+            data-item-id="{{ item.id }}"
+            data-price="{{ item.product.price }}"
+          >
+            <div class="cart-item-image">
+              {% if 'snake' in item.product.name.lower() %}
+              <img
+                src="https://images.unsplash.com/photo-1509423350716-97f2360b4e09?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% elif 'monstera' in item.product.name.lower() %}
+              <img
+                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% elif 'peace lily' in item.product.name.lower() %}
+              <img
+                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% elif 'rubber' in item.product.name.lower() %}
+              <img
+                src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% elif 'spider' in item.product.name.lower() %}
+              <img
+                src="https://images.unsplash.com/photo-1558618666-fbd0c1ee0e5e?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% elif 'aloe' in item.product.name.lower() %}
+              <img
+                src="https://images.unsplash.com/photo-1509589045265-2344768e2169?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% elif 'pothos' in item.product.name.lower() %}
+              <img
+                src="https://images.unsplash.com/photo-1597149235987-6418e6c1b6e8?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% elif 'zz' in item.product.name.lower() %}
+              <img
+                src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% else %}
+              <img
+                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop"
+                alt="{{ item.product.name }}"
+                loading="lazy"
+              />
+              {% endif %}
+            </div>
+
+            <div class="cart-item-details">
+              <div class="cart-item-info">
+                <h3 class="cart-item-name">{{ item.product.name }}</h3>
+                {% if item.product.botanical_name %}
+                <p class="cart-item-botanical">
+                  {{ item.product.botanical_name }}
+                </p>
+                {% endif %}
+                <div class="cart-item-features">
+                  {% if item.product.light_requirement %}
+                  <span class="feature-tag">
+                    <i class="fas fa-sun"></i> {{
+                    item.product.light_requirement|title }} Light
+                  </span>
+                  {% endif %} {% if item.product.care_level %}
+                  <span class="feature-tag">
+                    <i class="fas fa-leaf"></i> {{ item.product.care_level|title
+                    }} Care
+                  </span>
+                  {% endif %}
+                </div>
+                <div class="cart-item-stock">
+                  <i class="fas fa-check-circle"></i> In Stock
+                </div>
+              </div>
+
+              <div class="cart-item-actions">
+                <div class="quantity-controls">
+                  <button
+                    class="qty-btn minus"
+                    data-item-id="{{ item.id }}"
+                    data-change="-1"
+                  >
+                    <i class="fas fa-minus"></i>
+                  </button>
+                  <input
+                    type="number"
+                    class="qty-input"
+                    value="{{ item.quantity }}"
+                    min="1"
+                    max="99"
+                    data-item-id="{{ item.id }}"
+                  />
+                  <button
+                    class="qty-btn plus"
+                    data-item-id="{{ item.id }}"
+                    data-change="1"
+                  >
+                    <i class="fas fa-plus"></i>
+                  </button>
+                </div>
+
+                <div class="cart-item-price">
+                  <span class="item-unit-price"
+                    >₹{{ "%.0f"|format(item.product.price) }} each</span
+                  >
+                  <span class="item-total-price"
+                    >₹{{ "%.0f"|format(item.subtotal) }}</span
+                  >
+                </div>
+
+                <div class="cart-item-buttons">
+                  <button
+                    class="btn-secondary save-later"
+                    data-item-id="{{ item.id }}"
+                    data-action="wishlist"
+                  >
+                    <i class="fas fa-heart"></i> Save for Later
+                  </button>
+                  <button
+                    class="btn-danger remove-item"
+                    data-item-id="{{ item.id }}"
+                    data-action="remove"
+                  >
+                    <i class="fas fa-trash"></i> Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="cart-summary">
+        <div class="summary-card">
+          <h3>Order Summary</h3>
+
+          <div class="summary-details">
+            <div class="summary-row">
+              <span>Items ({{ cart_items|length }})</span>
+              <span>₹{{ "%.0f"|format(total) }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <span class="free">FREE</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <span class="total-amount">₹{{ "%.0f"|format(total) }}</span>
+            </div>
+          </div>
+
+          <div class="promo-section">
+            <h4>Have a Promo Code?</h4>
+            <div class="promo-input">
+              <input
+                type="text"
+                placeholder="Enter promo code"
+                id="promoCode"
+              />
+              <button class="btn btn-outline" onclick="applyPromo()">
+                Apply
+              </button>
+            </div>
+          </div>
+
+          <div class="checkout-buttons">
+            <button
+              class="btn btn-primary btn-lg checkout-btn"
+              onclick="proceedToCheckout()"
+            >
+              <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+            <a href="/shop" class="btn btn-outline btn-lg continue-shopping">
+              <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+          </div>
+
+          <div class="security-badges">
+            <div class="badge-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Secure Checkout</span>
+            </div>
+            <div class="badge-item">
+              <i class="fas fa-truck"></i>
+              <span>Fast Delivery</span>
+            </div>
+            <div class="badge-item">
+              <i class="fas fa-undo"></i>
+              <span>Easy Returns</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recently Viewed -->
+        <div class="recently-viewed">
+          <h3>Recently Viewed</h3>
+          <div class="recently-viewed-items">
+            <!-- Recently viewed items will be loaded via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <!-- Empty Cart -->
+    <div class="empty-cart">
+      <div class="empty-cart-content">
+        <div class="empty-cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any items to your cart yet.</p>
+        <div class="empty-cart-suggestions">
+          <h3>Popular Categories</h3>
+          <div class="category-suggestions">
+            <a href="/shop/indoor-plants" class="category-card">
+              <i class="fas fa-seedling"></i>
+              <span>Indoor Plants</span>
+            </a>
+            <a href="/shop/outdoor-plants" class="category-card">
+              <i class="fas fa-tree"></i>
+              <span>Outdoor Plants</span>
+            </a>
+            <a href="/shop/seeds" class="category-card">
+              <i class="fas fa-seed"></i>
+              <span>Seeds</span>
+            </a>
+            <a href="/shop/tools" class="category-card">
+              <i class="fas fa-tools"></i>
+              <span>Garden Tools</span>
+            </a>
+          </div>
+        </div>
+        <div class="empty-cart-actions">
+          <a href="/shop" class="btn btn-primary btn-lg">
+            <i class="fas fa-store"></i> Start Shopping
+          </a>
+          {% if current_user.is_authenticated %}
+          <a href="/wishlist" class="btn btn-outline btn-lg">
+            <i class="fas fa-heart"></i> View Wishlist
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Recommended Products -->
+<div class="recommended-section">
+  <div class="container">
+    <h2>You Might Also Like</h2>
+    <div class="recommended-products">
+      <!-- Recommended products will be loaded via JavaScript -->
+    </div>
+  </div>
+</div>
+{% endblock %} {% block extra_js %}
+<script>
+  // Cart functionality
+  function updateQuantity(itemId, change) {
+    const input = document.querySelector(`input[data-item-id="${itemId}"]`);
+    let newQuantity = parseInt(input.value) + change;
+
+    if (newQuantity < 1) newQuantity = 1;
+    if (newQuantity > 99) newQuantity = 99;
+
+    input.value = newQuantity;
+
+    // Update cart via API
+    fetch("/api/cart/update", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        item_id: itemId,
+        quantity: newQuantity,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          // Update UI
+          updateCartTotals();
+          showNotification("Cart updated successfully", "success");
+        } else {
+          showNotification(data.message || "Failed to update cart", "error");
+        }
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        showNotification("Failed to update cart", "error");
+      });
+  }
+
+  function removeFromCart(itemId) {
+    if (confirm("Remove this item from cart?")) {
+      fetch("/api/cart/remove", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          item_id: itemId,
+        }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            // Remove item from UI
+            document.querySelector(`[data-item-id="${itemId}"]`).remove();
+            updateCartTotals();
+            updateCartCount();
+            showNotification("Item removed from cart", "success");
+
+            // Check if cart is empty
+            if (document.querySelectorAll(".cart-item").length === 0) {
+              location.reload();
+            }
+          } else {
+            showNotification(data.message || "Failed to remove item", "error");
+          }
+        })
+        .catch((error) => {
+          console.error("Error:", error);
+          showNotification("Failed to remove item", "error");
+        });
+    }
+  }
+
+  function moveToWishlist(itemId) {
+    // First add to wishlist, then remove from cart
+    fetch("/api/wishlist/add", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        product_id: itemId,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          removeFromCart(itemId);
+          showNotification("Item moved to wishlist", "success");
+        } else {
+          showNotification(
+            data.message || "Failed to move to wishlist",
+            "error",
+          );
+        }
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        showNotification("Failed to move to wishlist", "error");
+      });
+  }
+
+  function clearCart() {
+    if (confirm("Remove all items from cart?")) {
+      fetch("/api/cart/clear", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            location.reload();
+          } else {
+            showNotification("Failed to clear cart", "error");
+          }
+        })
+        .catch((error) => {
+          console.error("Error:", error);
+          showNotification("Failed to clear cart", "error");
+        });
+    }
+  }
+
+  function applyPromo() {
+    const promoCode = document.getElementById("promoCode").value;
+    if (!promoCode) {
+      showNotification("Please enter a promo code", "warning");
+      return;
+    }
+
+    // Apply promo code via API
+    fetch("/api/cart/promo", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        code: promoCode,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          updateCartTotals();
+          showNotification("Promo code applied successfully", "success");
+        } else {
+          showNotification(data.message || "Invalid promo code", "error");
+        }
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        showNotification("Failed to apply promo code", "error");
+      });
+  }
+
+  function proceedToCheckout() {
+    // Check if cart has items
+    const cartItems = document.querySelectorAll(".cart-item");
+    if (cartItems.length === 0) {
+      alert("Your cart is empty! Please add some items first.");
+      window.location.href = "/shop";
+      return;
+    }
+
+    // Show loading state
+    const checkoutBtn = document.querySelector(".checkout-btn");
+    if (checkoutBtn) {
+      checkoutBtn.innerHTML =
+        '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      checkoutBtn.disabled = true;
+    }
+
+    // Simulate order processing then redirect to thanks page
+    setTimeout(() => {
+      // Send POST request to checkout route
+      fetch("/checkout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          cart_items: Array.from(cartItems).map((item) => ({
+            name: item.querySelector(".item-name")?.textContent,
+            quantity: item.querySelector(".qty-input")?.value,
+            price: item.dataset.price,
+          })),
+        }),
+      })
+        .then((response) => {
+          if (response.redirected) {
+            window.location.href = response.url;
+          } else {
+            window.location.href = "/thanks";
+          }
+        })
+        .catch((error) => {
+          console.error("Checkout error:", error);
+          window.location.href = "/thanks";
+        });
+    }, 1000);
+  }
+
+  function updateCartTotals() {
+    // Recalculate totals based on current quantities
+    let total = 0;
+    document.querySelectorAll(".cart-item").forEach((item) => {
+      const quantity = parseInt(item.querySelector(".qty-input").value);
+      const price = parseFloat(item.dataset.price);
+      const subtotal = quantity * price;
+
+      item.querySelector(".item-total-price").textContent =
+        "₹" + subtotal.toFixed(0);
+      total += subtotal;
+    });
+
+    document.querySelector(".total-amount").textContent =
+      "₹" + total.toFixed(0);
+  }
+
+  // Initialize cart functionality
+  document.addEventListener("DOMContentLoaded", function () {
+    // Load cart from localStorage
+    loadCartFromLocalStorage();
+
+    updateCartCount();
+
+    // Add event listeners for quantity inputs
+    document.querySelectorAll(".qty-input").forEach((input) => {
+      input.addEventListener("change", function () {
+        const itemId = this.dataset.itemId;
+        const newQuantity = parseInt(this.value);
+
+        if (newQuantity < 1) this.value = 1;
+        if (newQuantity > 99) this.value = 99;
+
+        // Update via API
+        updateQuantity(itemId, 0);
+      });
+    });
+
+    // Delegated handlers for server-rendered buttons that use data attributes
+    document.addEventListener("click", function (e) {
+      const qtyBtn = e.target.closest(".qty-btn[data-item-id]");
+      if (qtyBtn) {
+        const itemId = Number(qtyBtn.dataset.itemId);
+        const change = Number(qtyBtn.dataset.change || 0);
+        updateQuantity(itemId, change);
+        return;
+      }
+
+      const actionBtn = e.target.closest(
+        ".btn-secondary[data-action], .btn-danger[data-action]",
+      );
+      if (actionBtn && actionBtn.dataset.itemId) {
+        const id = Number(actionBtn.dataset.itemId);
+        const action = actionBtn.dataset.action;
+        if (action === "wishlist") moveToWishlist(id);
+        if (action === "remove") removeFromCart(id);
+      }
+    });
+  });
+
+  // Load cart from localStorage and display
+  function loadCartFromLocalStorage() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length > 0) {
+      // Hide server-side cart if exists
+      const serverCart = document.querySelector(".cart-layout");
+      if (
+        serverCart &&
+        !document.getElementById("dynamicCart").contains(serverCart)
+      ) {
+        serverCart.style.display = "none";
+      }
+
+      // Show dynamic cart
+      document.getElementById("dynamicCart").style.display = "block";
+
+      // Hide empty cart message
+      const emptyCart = document.querySelector(".empty-cart");
+      if (emptyCart) emptyCart.style.display = "none";
+
+      displayCartItems(cart);
+    } else {
+      // Show empty cart if no items
+      document.getElementById("dynamicCart").style.display = "none";
+      const emptyCart = document.querySelector(".empty-cart");
+      if (emptyCart) emptyCart.style.display = "block";
+    }
+  }
+
+  function displayCartItems(cart) {
+    const cartItemsList = document.getElementById("cartItemsList");
+    let total = 0;
+    let totalItems = 0;
+
+    cartItemsList.innerHTML = cart
+      .map((item, index) => {
+        const itemPrice = Number(item.price) || 0;
+        const itemQuantity = Number(item.quantity) || 1;
+        const subtotal = itemPrice * itemQuantity;
+        total += subtotal;
+        totalItems += itemQuantity;
+
+        // Properly escape the ID for use in onclick attributes
+        const escapedId =
+          typeof item.id === "string" ? `'${item.id}'` : item.id;
+
+        return `
+            <div class="cart-item" data-item-id="${item.id}" data-price="${itemPrice}">
+                <div class="cart-item-image">
+                    <img src="${item.image || "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=150&h=150&fit=crop"}" 
+                         alt="${item.name}" loading="lazy" style="width: 150px; height: 150px; object-fit: cover; border-radius: 8px;">
+                </div>
+                
+                <div class="cart-item-details">
+                    <div class="cart-item-info">
+                        <h3 class="cart-item-name">${item.name}</h3>
+                        <div class="cart-item-stock">
+                            <i class="fas fa-check-circle"></i> In Stock
+                        </div>
+                    </div>
+                    
+                    <div class="cart-item-actions">
+                        <div class="quantity-controls">
+                            <button class="qty-btn minus" onclick="updateLocalQuantity(${escapedId}, -1)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="qty-input" value="${itemQuantity}" 
+                                   min="1" max="99" data-item-id="${item.id}" readonly>
+                            <button class="qty-btn plus" onclick="updateLocalQuantity(${escapedId}, 1)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="cart-item-price">
+                            <span class="item-unit-price">₹${itemPrice.toFixed(0)} each</span>
+                            <span class="item-total-price">₹${subtotal.toFixed(0)}</span>
+                        </div>
+                        
+                        <div class="cart-item-buttons">
+                            <button class="btn-danger remove-item" onclick="removeFromLocalCart(${escapedId})">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+      })
+      .join("");
+
+    // Update totals with proper item counting
+    document.getElementById("itemCount").textContent = totalItems;
+    document.getElementById("summaryItemCount").textContent = totalItems;
+    document.getElementById("summaryTotal").textContent = total.toFixed(0);
+    document.getElementById("grandTotal").textContent = total.toFixed(0);
+
+    // Update header cart count
+    updateCartCount();
+  }
+
+  function updateLocalQuantity(itemId, change) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const item = cart.find((i) => i.id == itemId); // Use == for loose comparison
+
+    if (item) {
+      item.quantity = Number(item.quantity) + change;
+      if (item.quantity < 1) item.quantity = 1;
+      if (item.quantity > 99) item.quantity = 99;
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      displayCartItems(cart);
+    }
+  }
+
+  function removeFromLocalCart(itemId) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart = cart.filter((item) => item.id != itemId); // Use != for loose comparison
+
+    updateCartCount();
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    if (cart.length === 0) {
+      location.reload();
+    } else {
+      displayCartItems(cart);
+    }
+  }
+
+  function clearLocalCart() {
+    if (confirm("Are you sure you want to clear your cart?")) {
+      localStorage.removeItem("cart");
+      location.reload();
+    }
+  }
+</script>
+{% endblock %}

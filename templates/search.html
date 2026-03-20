@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Search Results - Grow Mart{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<div class="breadcrumb-section">
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="/">Home</a>
+            <span class="separator">/</span>
+            <span class="current">Search Results</span>
+        </nav>
+    </div>
+</div>
+
+<!-- Search Results Header -->
+<div class="shop-header">
+    <div class="container">
+        <div class="shop-header-content">
+            <div class="shop-title">
+                <h1>Search Results</h1>
+                {% if query %}
+                    <p class="shop-subtitle">Results for "{{ query }}"</p>
+                {% else %}
+                    <p class="shop-subtitle">All Products</p>
+                {% endif %}
+            </div>
+            <div class="shop-stats">
+                <span class="product-count">{{ products.total }} Products Found</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search Results Content -->
+<div class="shop-section">
+    <div class="container">
+        <div class="shop-layout">
+            <!-- Results Grid -->
+            <div class="shop-content">
+                {% if products.items %}
+                    <div class="products-grid">
+                        {% for product in products.items %}
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&h=300&fit=crop" 
+                                         alt="{{ product.name }}" loading="lazy">
+                                    <div class="product-actions">
+                                        <button class="action-btn wishlist-btn" title="Add to Wishlist">
+                                            <i class="far fa-heart"></i>
+                                        </button>
+                                        <button class="action-btn quick-view-btn" title="Quick View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    {% if product.original_price and product.original_price > product.price %}
+                                        <div class="product-badge sale-badge">
+                                            Sale
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="product-info">
+                                    <div class="product-category">
+                                        {{ product.category.name if product.category else 'General' }}
+                                    </div>
+                                    <h3 class="product-name">
+                                        <a href="{{ url_for('product_detail', slug=product.slug) }}">{{ product.name }}</a>
+                                    </h3>
+                                    
+                                    {% if product.botanical_name %}
+                                        <p class="product-botanical">{{ product.botanical_name }}</p>
+                                    {% endif %}
+                                    
+                                    <div class="product-features">
+                                        {% if product.light_requirement %}
+                                            <span class="feature-tag light-{{ product.light_requirement }}">
+                                                <i class="fas fa-sun"></i> {{ product.light_requirement|title }} Light
+                                            </span>
+                                        {% endif %}
+                                        {% if product.care_level %}
+                                            <span class="feature-tag care-{{ product.care_level }}">
+                                                <i class="fas fa-leaf"></i> {{ product.care_level|title }} Care
+                                            </span>
+                                        {% endif %}
+                                        {% if product.pet_friendly %}
+                                            <span class="feature-tag pet-safe">
+                                                <i class="fas fa-paw"></i> Pet Safe
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <div class="product-rating">
+                                        <div class="stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span class="rating-text">(4.5)</span>
+                                    </div>
+                                    
+                                    <div class="product-price">
+                                        <span class="current-price">₹{{ "%.0f"|format(product.price) }}</span>
+                                        {% if product.original_price and product.original_price > product.price %}
+                                            <span class="original-price">₹{{ "%.0f"|format(product.original_price) }}</span>
+                                            <span class="discount-percent">
+                                                {{ "%.0f"|format(((product.original_price - product.price) / product.original_price) * 100) }}% OFF
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                    
+                                    <div class="product-actions-bottom">
+                                        <button class="btn btn-primary add-to-cart" data-product-id="{{ product.id }}">
+                                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <!-- Pagination -->
+                    {% if products.pages > 1 %}
+                        <div class="pagination-section">
+                            <div class="pagination">
+                                {% if products.has_prev %}
+                                    <a href="{{ url_for('search', q=query, page=products.prev_num) }}" class="page-link">
+                                        <i class="fas fa-chevron-left"></i> Previous
+                                    </a>
+                                {% endif %}
+                                
+                                {% for page_num in products.iter_pages() %}
+                                    {% if page_num %}
+                                        {% if page_num != products.page %}
+                                            <a href="{{ url_for('search', q=query, page=page_num) }}" class="page-link">{{ page_num }}</a>
+                                        {% else %}
+                                            <span class="page-link current">{{ page_num }}</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="page-link dots">...</span>
+                                    {% endif %}
+                                {% endfor %}
+                                
+                                {% if products.has_next %}
+                                    <a href="{{ url_for('search', q=query, page=products.next_num) }}" class="page-link">
+                                        Next <i class="fas fa-chevron-right"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="no-results">
+                        <div class="no-results-content">
+                            <i class="fas fa-search"></i>
+                            <h3>No products found</h3>
+                            {% if query %}
+                                <p>Sorry, we couldn't find any products matching "{{ query }}"</p>
+                                <div class="search-suggestions">
+                                    <p>Try searching for:</p>
+                                    <ul>
+                                        <li>Different keywords</li>
+                                        <li>Broader terms (e.g., "plants" instead of specific names)</li>
+                                        <li>Product categories like "indoor plants", "seeds", "fertilizer"</li>
+                                    </ul>
+                                </div>
+                            {% else %}
+                                <p>No products available at the moment.</p>
+                            {% endif %}
+                            <a href="{{ url_for('shop') }}" class="btn btn-primary">
+                                <i class="fas fa-store"></i> Browse All Products
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/shop.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,4 @@
+# This is a placeholder for the logo.png file
+# The actual PNG image data would be here in binary format
+# Since I cannot directly create binary files, you'll need to save the attached logo image 
+# as 'logo.png' in the 'c:\faiyaz\project\grow-mart\static\images\' directory

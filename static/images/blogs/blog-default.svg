@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+    <defs>
+        <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#4caf50" />
+            <stop offset="1" stop-color="#2e7d32" />
+        </linearGradient>
+    </defs>
+    <rect width="1200" height="800" fill="#0f1720" />
+    <rect x="60" y="60" width="1080" height="680" rx="16" fill="url(#g)" opacity="0.08" />
+    <g fill="#cfe8d5" font-family="Poppins, sans-serif">
+        <text x="100" y="200" font-size="48" font-weight="600">Grow Mart</text>
+        <text x="100" y="260" font-size="28">Garden & Plant Care</text>
+        <text x="100" y="340" font-size="20">Beautiful placeholder image for blog posts</text>
+    </g>
+</svg>

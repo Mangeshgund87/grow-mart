@@ -1,0 +1,667 @@
+{% extends "base.html" %} {% block title %}Services - Grow Mart{% endblock %} {%
+block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/services.css') }}"
+/>
+{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section class="services-hero">
+  <div class="hero-bg">
+    <img
+      src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1920&h=800&fit=crop"
+      alt="Garden Services"
+      loading="lazy"
+    />
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-badge"
+        ><i class="fas fa-award"></i> Certified Professionals</span
+      >
+      <h1 class="hero-title">Professional Garden Services</h1>
+      <p class="hero-subtitle">
+        Expert landscaping, maintenance, and consultation services for your
+        green spaces
+      </p>
+      <div class="hero-features">
+        <div class="feature-item">
+          <i class="fas fa-leaf"></i>
+          <span>Eco-Friendly</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-award"></i>
+          <span>Certified Experts</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-clock"></i>
+          <span>On-Time Service</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-shield-alt"></i>
+          <span>Quality Guarantee</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Services</h2>
+      <p>Complete garden solutions tailored to your needs</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Landscaping Service -->
+      <div class="service-card featured">
+        <div class="service-image">
+          <img
+            src="https://5.imimg.com/data5/SELLER/Default/2023/11/362344792/EL/FD/OV/26560868/terrace-garden-landscaping-services-500x500.jpeg"
+            alt="Garden Landscaping"
+            loading="lazy"
+          />
+          <div class="service-overlay">
+            <div class="service-actions">
+              <a href="/service/garden-landscaping" class="btn-primary"
+                >Learn More</a
+              >
+              <a href="#book-service" class="btn-secondary">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="service-content">
+          <div class="service-header">
+            <h3>Garden Landscaping</h3>
+            <span class="service-price">Starting from ₹15,000</span>
+          </div>
+          <p class="service-description">
+            Transform your outdoor space with our professional landscaping
+            services. Complete garden design, plant selection, and installation.
+          </p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Site analysis and design</li>
+            <li><i class="fas fa-check"></i> Plant selection consultation</li>
+            <li><i class="fas fa-check"></i> Hardscape installation</li>
+            <li><i class="fas fa-check"></i> Irrigation system setup</li>
+          </ul>
+          <div class="service-meta">
+            <span class="service-duration"
+              ><i class="fas fa-clock"></i> 5-10 days</span
+            >
+            <span class="service-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              (4.9)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terrace Garden -->
+      <div class="service-card">
+        <div class="service-image">
+          <img
+            src="https://st.hzcdn.com/simgs/f86165130d0b268a_14-7383/_.jpg"
+            alt="Terrace Garden Setup"
+            loading="lazy"
+          />
+          <div class="service-overlay">
+            <div class="service-actions">
+              <a href="/service/terrace-garden" class="btn-primary"
+                >Learn More</a
+              >
+              <a href="#book-service" class="btn-secondary">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="service-content">
+          <div class="service-header">
+            <h3>Terrace Garden Setup</h3>
+            <span class="service-price">Starting from ₹8,000</span>
+          </div>
+          <p class="service-description">
+            Create beautiful rooftop gardens with proper drainage, plant
+            selection, and weather protection systems.
+          </p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Waterproofing consultation</li>
+            <li><i class="fas fa-check"></i> Container selection</li>
+            <li><i class="fas fa-check"></i> Plant arrangement</li>
+            <li><i class="fas fa-check"></i> Drip irrigation setup</li>
+          </ul>
+          <div class="service-meta">
+            <span class="service-duration"
+              ><i class="fas fa-clock"></i> 2-4 days</span
+            >
+            <span class="service-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              (4.8)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Garden Maintenance -->
+      <div class="service-card">
+        <div class="service-image">
+          <img
+            src="https://plus.unsplash.com/premium_photo-1664299228258-8890ef6dc22c?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Z2FyZGVuJTIwbWFpbnRlbmFuY2V8ZW58MHx8MHx8fDA%3D"
+            alt="Garden Maintenance"
+            loading="lazy"
+          />
+          <div class="service-overlay">
+            <div class="service-actions">
+              <a href="/service/garden-maintenance" class="btn-primary"
+                >Learn More</a
+              >
+              <a href="#book-service" class="btn-secondary">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="service-content">
+          <div class="service-header">
+            <h3>Garden Maintenance</h3>
+            <span class="service-price">₹500/visit</span>
+          </div>
+          <p class="service-description">
+            Regular garden maintenance services including pruning, fertilizing,
+            pest control, and seasonal care.
+          </p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Weekly/Monthly visits</li>
+            <li><i class="fas fa-check"></i> Pruning and trimming</li>
+            <li><i class="fas fa-check"></i> Fertilizer application</li>
+            <li><i class="fas fa-check"></i> Pest and disease control</li>
+          </ul>
+          <div class="service-meta">
+            <span class="service-duration"
+              ><i class="fas fa-clock"></i> 2-3 hours</span
+            >
+            <span class="service-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              (4.7)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plant Consultation -->
+      <div class="service-card">
+        <div class="service-image">
+          <img
+            src="https://www.shutterstock.com/image-photo/indoor-consultation-by-maintenance-expert-600nw-2658009457.jpg"
+            alt="Plant Consultation"
+            loading="lazy"
+          />
+          <div class="service-overlay">
+            <div class="service-actions">
+              <a href="/service/plant-consultation" class="btn-primary"
+                >Learn More</a
+              >
+              <a href="#book-service" class="btn-secondary">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="service-content">
+          <div class="service-header">
+            <h3>Plant Consultation</h3>
+            <span class="service-price">₹1,500/hour</span>
+          </div>
+          <p class="service-description">
+            Expert advice on plant selection, care, disease diagnosis, and
+            garden planning from certified horticulturists.
+          </p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> On-site consultation</li>
+            <li><i class="fas fa-check"></i> Plant health assessment</li>
+            <li><i class="fas fa-check"></i> Care recommendations</li>
+            <li><i class="fas fa-check"></i> Follow-up support</li>
+          </ul>
+          <div class="service-meta">
+            <span class="service-duration"
+              ><i class="fas fa-clock"></i> 1-2 hours</span
+            >
+            <span class="service-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              (5.0)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Irrigation -->
+      <div class="service-card">
+        <div class="service-image">
+          <img
+            src="https://relevant.software/media/Smart-irrigation-1536x878.webp"
+            alt="Smart Irrigation"
+            loading="lazy"
+          />
+          <div class="service-overlay">
+            <div class="service-actions">
+              <a href="/service/smart-irrigation" class="btn-primary"
+                >Learn More</a
+              >
+              <a href="#book-service" class="btn-secondary">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="service-content">
+          <div class="service-header">
+            <h3>Smart Irrigation Setup</h3>
+            <span class="service-price">Starting from ₹12,000</span>
+          </div>
+          <p class="service-description">
+            Install automated irrigation systems with smart sensors and
+            smartphone control for efficient water management.
+          </p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Soil moisture sensors</li>
+            <li><i class="fas fa-check"></i> Automated timers</li>
+            <li><i class="fas fa-check"></i> Mobile app control</li>
+            <li><i class="fas fa-check"></i> Weather integration</li>
+          </ul>
+          <div class="service-meta">
+            <span class="service-duration"
+              ><i class="fas fa-clock"></i> 1-2 days</span
+            >
+            <span class="service-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="far fa-star"></i>
+              (4.6)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indoor Plant Setup -->
+      <div class="service-card">
+        <div class="service-image">
+          <img
+            src="https://cdn.shopify.com/s/files/1/1129/1308/files/HOW_TO_SET_UP_AN_INDOOR_GARDEN_480x480.png?v=1620127396"
+            alt="Indoor Plant Setup"
+            loading="lazy"
+          />
+          <div class="service-overlay">
+            <div class="service-actions">
+              <a href="/service/indoor-plants" class="btn-primary"
+                >Learn More</a
+              >
+              <a href="#book-service" class="btn-secondary">Book Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="service-content">
+          <div class="service-header">
+            <h3>Indoor Plant Setup</h3>
+            <span class="service-price">Starting from ₹3,000</span>
+          </div>
+          <p class="service-description">
+            Transform your home and office with beautiful indoor plants.
+            Professional selection and arrangement service.
+          </p>
+          <ul class="service-features">
+            <li><i class="fas fa-check"></i> Light assessment</li>
+            <li><i class="fas fa-check"></i> Air-purifying plants</li>
+            <li><i class="fas fa-check"></i> Decorative planters</li>
+            <li><i class="fas fa-check"></i> Care instructions</li>
+          </ul>
+          <div class="service-meta">
+            <span class="service-duration"
+              ><i class="fas fa-clock"></i> 2-4 hours</span
+            >
+            <span class="service-rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              (4.9)
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Process -->
+<section class="service-process">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Simple steps to get your garden project started</p>
+    </div>
+
+    <div class="process-steps" role="list">
+      <div class="step">
+        <div class="step-icon" role="listitem">
+          <i class="fas fa-calendar-check"></i>
+          <span class="step-number">1</span>
+        </div>
+        <div class="step-content">
+          <h3>Book Consultation</h3>
+          <p>
+            Schedule a visit from our garden experts to assess your space and
+            requirements
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon" role="listitem">
+          <i class="fas fa-drafting-compass"></i>
+          <span class="step-number">2</span>
+        </div>
+        <div class="step-content">
+          <h3>Custom Design</h3>
+          <p>
+            Receive a detailed plan and quote tailored to your space, budget,
+            and preferences
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon" role="listitem">
+          <i class="fas fa-tools"></i>
+          <span class="step-number">3</span>
+        </div>
+        <div class="step-content">
+          <h3>Implementation</h3>
+          <p>
+            Our certified team executes the project with quality materials and
+            expert craftsmanship
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-icon" role="listitem">
+          <i class="fas fa-seedling"></i>
+          <span class="step-number">4</span>
+        </div>
+        <div class="step-content">
+          <h3>Ongoing Support</h3>
+          <p>
+            Receive care instructions and optional maintenance services to keep
+            your garden thriving
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Booking Form -->
+<section class="booking-section" id="book-service">
+  <div class="container">
+    <div class="booking-header">
+      <span class="booking-badge"
+        ><i class="fas fa-calendar-check"></i> Book Now</span
+      >
+      <h2>Ready to Transform Your Garden?</h2>
+      <p>Book a consultation with our experts today</p>
+    </div>
+
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-phone"></i>
+        </div>
+        <h4>Call Us</h4>
+        <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <h4>Email Us</h4>
+        <p><a href="mailto:services@growmart.com">services@growmart.com</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h4>Working Hours</h4>
+        <p>Mon-Sat: 8AM - 6PM</p>
+      </div>
+    </div>
+
+    <div class="booking-content">
+      <div class="booking-form">
+        <div class="form-header">
+          <h3><i class="fas fa-clipboard-list"></i> Consultation Form</h3>
+          <p>Fill in your details and we'll get back to you within 24 hours</p>
+        </div>
+        <form id="serviceBookingForm" class="form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName"
+                ><i class="fas fa-user"></i> Full Name *</label
+              >
+              <input
+                type="text"
+                id="fullName"
+                name="full_name"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="phone"
+                ><i class="fas fa-mobile-alt"></i> Phone Number *</label
+              >
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                placeholder="9876543210"
+                pattern="[0-9]{10}"
+              />
+              <small class="form-help">Enter 10 digit mobile number</small>
+            </div>
+            <div class="form-group">
+              <label for="email"
+                ><i class="fas fa-envelope"></i> Email Address *</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="service"
+                ><i class="fas fa-leaf"></i> Service Type *</label
+              >
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="landscaping">🌳 Garden Landscaping</option>
+                <option value="terrace">🏠 Terrace Garden Setup</option>
+                <option value="maintenance">🔧 Garden Maintenance</option>
+                <option value="consultation">💬 Plant Consultation</option>
+                <option value="irrigation">💧 Smart Irrigation</option>
+                <option value="indoor">🌿 Indoor Plant Setup</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="preferredDate"
+                ><i class="fas fa-calendar"></i> Preferred Date *</label
+              >
+              <input
+                type="date"
+                id="preferredDate"
+                name="preferred_date"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="areaSize"
+                ><i class="fas fa-ruler-combined"></i> Area Size (sq ft)</label
+              >
+              <input
+                type="number"
+                id="areaSize"
+                name="area_size"
+                placeholder="e.g. 500"
+              />
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="address"
+              ><i class="fas fa-map-marker-alt"></i> Complete Address *</label
+            >
+            <textarea
+              id="address"
+              name="address"
+              rows="2"
+              required
+              placeholder="Enter your complete address with landmark"
+            ></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="requirements"
+              ><i class="fas fa-comment-dots"></i> Special Requirements</label
+            >
+            <textarea
+              id="requirements"
+              name="requirements"
+              rows="3"
+              placeholder="Describe your specific needs, preferences, or any special requirements"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Consultation Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>What Our Customers Say</h2>
+      <p>Trusted by thousands of happy customers</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>
+            "Amazing transformation! The team created a beautiful garden that
+            exceeded our expectations. Professional service and excellent
+            follow-up support."
+          </p>
+        </div>
+        <div class="testimonial-author">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="Priya Sharma"
+            loading="lazy"
+          />
+          <div class="author-info">
+            <h4>Priya Sharma</h4>
+            <span>Landscaping Service</span>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>
+            "The smart irrigation system has been a game-changer. My plants are
+            healthier and my water bills have reduced significantly. Highly
+            recommend!"
+          </p>
+        </div>
+        <div class="testimonial-author">
+          <img
+            src="data:image/jpeg;base64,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"
+            alt="Rajesh Kumar"
+            loading="lazy"
+          />
+          <div class="author-info">
+            <h4>Rajesh Kumar</h4>
+            <span>Smart Irrigation</span>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <p>
+            "Perfect terrace garden setup! The team handled everything from
+            waterproofing consultation to plant selection. Very satisfied with
+            the results."
+          </p>
+        </div>
+        <div class="testimonial-author">
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMTEhUTExMWFhUXGSEZFxgYGR0fHxsgGh0eHyAgHhsdICggHR4lHh8dITEiJikrLi4uGCAzODMtNygtLisBCgoKDg0OGxAQGi0mICUtLS0tLS0vLS8tLS0tLS0tLy0tLS8wLy0tLS0tLS0tLS0tLTUtLS0tLS0tLS0tLS0tLf/AABEIAQMAwgMBIgACEQEDEQH/xAAcAAACAgMBAQAAAAAAAAAAAAAEBQMGAAIHAQj/xABEEAACAQIEBAQEBAQEBAMJAAABAhEDIQAEEjEFIkFRBhNhcTKBkaEUQsHwI1Kx0WJy4fEVM4KSBxYkF0NjZJOistLi/8QAGQEAAwEBAQAAAAAAAAAAAAAAAQIDAAQF/8QAMhEAAgIBAwIDBwQBBQEAAAAAAAECEQMSITFBUQQTIkJhcYGRofAUMlLB4RUjU7HRBf/aAAwDAQACEQMRAD8AtdThDVGLqpKOoDebVqS4ABWVI5bzNunqca8VoVab6xBo1CoqIXKmRyr5cDlEXM232viWh4lAV/O0LURWcqDAAB5QS0S/WBO09RjzNCrUai4hqTqQ4m2kqDYDYsNVzNgBYycKOCVnyL1glQJVaoFZiASIB5evwy09Z3vFqV454OtOhQdAOQtRLagSwpkqAerFYN+gIBmJw9r/AIepUJyVSnQKgGo2gEr0C007km/KYIG+PKT1i1Sk9VVy4HlkAjQxcFJaQXEMRqhu1hfGszOc8Orsjq6kyDNmKyOolbiRbBufz1WqAKlRnCk6FZi2kHpJ3MQJAExgJ6DUtQYEdL2ONVqwZxgdATM0yOmHvg5Mq1OumYVtbCaTKTuokLA6k2mNidpGEmbcM4iw64ZeHMwcu/mspKMrLsYYbEAgj7HAYGqLTlquVp5bSda16dZvLQ2ZW0wp1xEBgRfUBqb0ODvCmWqVKpStVp1KDaluUfWVRYAmSdDWBH8rd77jwG+YrGqzeRTYagukSGHTTaARed7nDbw/4ZNEKmtKkHVIYoUJ1TAAbUCGJmxkb/y6twpAXGcotXMKoK1KighVVgrGHlRuAD0LelrxLMZKm2tazUNdQEvqE7rIZdUCFuOskHY4PPB8sMyn8IkmaitYgMLEzMjpIAiSMT8Qq0V0sFE0xMKslQSBZR62n0O5wwxUqfA8vSrBAwQNpKmTrbQTI3OmmeVYN+Wb4BbIqtF1/DPrJgXEvqOkQzqpF4ITswPri00M8r5ipWSkadNVGquFCmpczzNYKIjv9cNMvSp1GWsscpbyxYXYcxNp1MQPUD3IxgUVTK8HzFBNNDL1+ckuzNTUzJIIFOuFMWswIN/bG2Z4bm6pFOomWvIDMxV4EEl1pHSSbCAwFhti6ZmuygEFbkCTt6/mlj1t7Y2oJALaix7mLC1otEm/faekYNHK+OcC4hQLU6RVaVVCjJSEUyDvZy2kmYJWJjrincTzmaWtoruxeivlgMQYXsCLEY7rm9D1op3qkBCTOlFUnUSuzRMQQRLLNsK+KeF6OYo+TVDuwELV5dSMZYkAQIYsJtB62AjAa7Ff8CcUpnLUk0avLSK0BJ06jpi2ogAkkza/eTJ4yq0Wq06NBlJpC5pzrUSF0KUuXZQR8JhVJO4xz3M0K+RqaSw7gqbjbcfEnsflO+HPhbjVFKgqVnNNwxdqoEl5NwQBK3vNxaLWGMxW+g28ScHpUaNLTH4TWjPVPxqGsQLTEGYN5kgEbL18WV0pJl6IJrligJB16VAAX+aJLGCLQN7wZ4w8TUHRGy1Sqamss+oEWAhQbARebTsZ3JxXeH1alPNeZVqFK0gtUqCSpbaS20qZntHUCMB8l1yHglvIqVczUQ5qqQ2p0JamLyBLDTNzYA2F4sJHyqtl841Wq1KoWqE81pokaZQ2LOqobCbb3xX+KeL6rPKZiq40hC1FFUM07BimoC8DrN+uFVXxHmkpVaBZyK5/iCooLkwBYnmuABt0xhth5/wcG7NlEY3ZTQBKk7gkGCQbWxmKuvFm60AT3Oq/rvjMA1I6sTlVlTTdIYk+ZT1a2NmMtJ0bEwbyI3gz/jMxWZVA5FXU0LGuVIXTI0kEkEgkQfaQi4lWyuZprmDK11LljDhLdyTpWRcG+8G2J340K2WVaFKrRVqgRHphSCEOpto0xPzg73wLHVBfGOBZFQjAHL1K1QEESDIInc8q/Qc0wcELlkXMU6KeQ6qSCAdLqHuJ0mDAWIME6PliLimU8s5armGU+USWJaSyFUBay7atxH598JvEubejXFSnVp0VeqA58uWplobWy7MDJE9j3wQFV8S8ArZas61AxpMT5dS5BEkgSfzQbybx1wkdbfLHSfFvGEbIrSUmpLg6xEDciRuCbjpsfTHOa5wGxZbbC/MLi4ZlqTcNyultVSkzBqYTo5BMt/NMXvPYYqNU9cdXz1On+EytEsq+doHKAFQECGYwOcC24mL98FGC6PGKopo7ZiGgeXlgmuo8QwAAMklR8dwJMxBxZ+F5dWVKy1DDpI0xB1QZmOwiT/pijVeEVsvmZypZ2WmzFyFjSxvomwM302E3GLH4FrO2Wq0WKzSqPTkHoTNoNgNUQLC2CFB+fCEqgzD06vlsUBYDcQCw2sf1wh4vl/IRW0s1LTBqLWZYLQNZAYLGoyCBG2GWeqUXr04cVC1FwGDWgG/WJtOo/wAo98IOC062coVqasFywqny3azE6p0pFo2MnY4xiCjTqKFy7ZsVtRLuoUqzKTb+KBZWYkgNaQRIF8XTIZum1KlUVWgmDqEOGj/3vYm0k9x8/aOZp0h5SLqNJCGiNXKvLJ7kX9MUXxV4hSrq01TScKsUwupakEGHsdRB0xtHN89dG4Oj1qP5qhELfm06Vi8zvH9sU7K8RzaE1EVnQGHLDSpEwCrGWYkFSCEvAtEYr/BPHTKWXMyVIJpECVRt/hMagDESbRbDjL+J80xRagoqX2eLydoQE83Uk2HL6DAs2oYZPiYqVmX/AJbVLOKhC6WX8ggw5uWOlryLmMPODZpdWimVcz/EKk6VgESJktJAtJ3N7DCPJZqlQZqFSoj0mLAjVJW5ksSLz6GeaY7NszwLLUkL01NPoBSc09RYwBKx1MT0+WCFCfxycslVDWpO5KaUVVVtbA8o0bnmYfFawjrjjjUH5mVLX1BQdIjeDflHvjs9fhtOkdeYqGpyMKQeCAHKwqSdRMKbsSxGqOoxUeLcPJy5qV6Rp+UWqatCoCWEhBpaSDpC2EgnbfAYklZU04vVq1kd62lkv5rjVog6pC/mMzC7Enpg+jVy4Y+RR/FVLs9TMRpAuSRT+ET8UmWExfqn8OZJa+ZppU/5bNNS8cvod52Axd/E3D6dFteTINJjpekWPlsEgEx1AIALTvpEEnBMkDcM4Cc6yea4QSFFOnAUAsQCXOtuYiJ0j32nbgfDkqZmq1Oj5dBNKF5ZVK6wGE3ZyzAgNOw2G2COB8Op11zFVYR/KecuxSxKlabo7aQVmTrERpIG8YvHDOO5KvQRaQOjSCUUFdOkD4ovywB6R2GAgpEP/CKJueHSepFRIPqJacZh071JOmgzDoQVgjoRfY4zBGo149w7zKBRSqQQdUfCF3IiIYDbpaDbCjh3BNeS/DvUiYKsouAGlQxsH9R/i7HFlzNYICzkaNognfvH9sLuJVHAXy0DVGIKzLKLbgmFWJncSAesDGD0KrxnhWaStQmpqRU0F3VfLQbsWRSDp2AkzK7mBir8QIOpUzJqEBVGYZtE+WQSsyeeIjUJIU98XrxHQVMqaxlKsqWIZgJRubTrtcTAPKek745Pla4ZGDgLcNaw5TLEAgy0H8t7LAwpNhmYpkJDLUUi66pg6iZkbAg2t3I6XV1MHHNCpqRXLKglGIMwZLamJJ+KCBcX6XldUU4X3G94PVTHZ8rw4U8ulMJprEA6VgVBB3FyY6sIg6onbHGGNxjqqcTp1lNWg2io1MOyH/Bcg7kzc3N9IsbYaI8aPMl4nSiGpnzK7yErIdIVd1IWWJgHcgGyj3xXOA8fq08zVNKnSVajEMKrDl3glyCwAHy9NsWVspl8my1qtQHNVKbVFsdCkgkwE2uSA3vYb4qHFKUZegGqq1cFiaeqmwCEkjm9Z+Em+49CJJux9xutXFFfOy2XqUgWak61gJtcAsASP8IAHLHvnD/GJygSlVpladNiCaZpVJOm4ENYFiSSO5A6gVnJ8NzdWgzAny6YiCpMB2E6ZEDfUSDsMSZrw6KbKs6m0amduVZILBQWHMQARbeemCC2M8zxjhxD+U2bYuByBTc3kkSAYmfkehwm4tSrDmOU8oMoZS7TaDsFMiSCYO3XqcH5fMikTUr1EqIV8plSpeI0jUaYsdM6ZidJmBi5ZnKZepR0VKeZcqFVWFOqSEMRvYxc+6iZgE6hkkzneQ4Fmqyllp0dGkOXd9IWZjmmQbHYWtMYXtmq1MlGFRWEq0HvuLd7T7R0x1XiuSpinQJdqdBXU1C1KoFFyZ5li5IWIi4mQMUDjjjMZg+XUZ+dg1XTqAUk6WhP+YSFLEqOvpgNAaFPDeMeRVFQLqKHUAymJ6TBFp+uLTwTx0001c6lSYDAwJBFhPrHoJAw/wDC1LJ1U8kBVQDWJKtJEkszxzESguB8Jwm8XeDFpkVaCA0tKL/DZRLloFj1K797Hczg0kZKuC8ZDitDM1gyVAqoAacEBgTZgwIJ67zB1GO+OZf+IvH3rVDlz8COWUyCCDN7dTM3uNrXwnXMtRdwsjSSvNF4OxGxiMa8D4YM1WY1qop0l5qtRoMD/LILE7W264xtVhnD6ApZYVHUS7agWB5wDGhSBAIjXeLEb2xZuB8IWtTZqsrUYBmYtGlQG0ysqCDvBKkaQb6sH5fKV6y1ToSsJJoiHIk216X0gKQJVln4gRY4Y8QytaojnPeUtKmq6QswxYG1SLkgBduUFpIIFhQVZXU8MHOurUqjVaNEENUqyoZmg6E0w2kSGLHvYnER8OZzKUzXpMhSrvTBMsCS0DVeNKgkEzGmSelgopWpLpy1N0ouxqI/mAEzTSzAsSIA6Radr4n4hmquWydAo+oypOmoDGwiwAaQdyDv7E6zUIf/AGo5hORqaSvKZDzIsZvvj3FkVM8QCjppPw/xenT8nbGYNmtls4vURaep1LBWBAG8zY4WHxLTLBWUidj0+Yt3wF4wrVSSEYGmoGpVIJEzJZdyBhBSQ6gWEruASQdrxEEXxGc6fIbZdM7nqDDyAUuvKSoZF/lMehiPlhNV8Khcm2XMVWqPqZ2m2pgWKLNyBJgRqj2wjzOd0vCgSDYxEyZA7GL3xYuEcY1FVrFgQ40MNr20kgbHth73o1p7HPc1wGnQy/nK7MasaRUplHVQv+Yypt0/L74r1VbY6N/4jZB6dNC1Y1C1RoBAEDeLdtoFsc9qjCvZgAVMFTGxB+hx1zhmWpVwM9UoHWXMU1blhZghbTAk39d7Y5MiS6A7FgD8zjviVFA8qmWXSGQsQJXRAAFusgi0Rh4sZKyiVuBCpUqV2/g0YILKSSFBJ5fWFIPWWgjFkyHhPIFKTrRDxEi5BaBOpZ03623jBWYyfm0/J0I1Mi6ITFiI5oHQTbqMb5UV6SiidRg8rKg+HcCSYmLSMOGrYzylGjSplVHK2pyAvRrnlA7HbthZxKsqeWFcLWcqQCkhiABzAXja9yO0DDDL5ENUYuGkDTJNiDBH0mN++F3FKEu6rRWqqqsopOptRi99lifUE+uMChHV8MUaVSpX18zKx/D6lgnTKqNrDmIA9B3xmS8RVly4evHnMPMUCkY0qwU6oI5oDQexGAvE1TK1EXMOlamRUFPSLEj0mNOmCZgXEHvjXiHF8nSRFXMVGeOcC8/4WtzQQOt74wuxvxLxDmixcZdmpDV5LaDAmNTOpHYsk2ABbucLPB7hHr5jNG7LCqDpA0NcKRYbQI/lM9MR8V8bs9I0Fq8riKjNTuQbECGna3TEfhzxNRo0zRr0Vq020rq6BQSbzexJi2MbqXnJ5fLVMucxSpFSxCnTTViSAoMDsQApIidOCuIZRKzJQauNSRVqEaVMgkLbaI8wxc8gk4CyHFKFCgEy2YpPJ1UwwPLa4dhf2JuB3Ax5wjJJmH/FrURcwmotSDAhdSQNRiSI5tvzntgBs5n/AOIHETWzbzEU+QFTIMbmes9/QYYeD+DZhaJrIdKEaiQy83MAE6xJgwR+W8YqeZc1HZvzOxPzYzt7nHem4NppJlkCikSE0kCSF0y32eR6+s4wsVZ5kqxRgtMo4YWAJLKo03YTuSRvERcmMDjjQFTQElmIZhIIAIABabCFABAO5EdcGNlmSyU1VQjJaN55bAbwAZIAv1xHkuA0Ulo0hwF0Eix/KAd1ImBBjGKG9UnU9NEYs3OVaAo1LHY9RG/XfpisVOBUFWm/kPUDglqRYxTAHQoSVOoxEzfa1rRks7CAVqgFbZlUifQCOsEfM4qj5epXNOm9HNKWfWaityAMxNiQQLEEWm8HtjMWW5JT4DIBFGvcTZLX7SQY9xOMxZBwTMflzBA6AMYA6ASCY+ZxmNRijPm3VmYNdplZmzG4JBxEubQzDGVEwZJHttOKzWzB1Eo1huJP3g4388wDNjt1j9e/1xGWNMgpNFoXPal+KbRccvcgdZ9I64Z8J4uVUpSC6iRc2Mz37e+0Dtik0M0CTqp3NgQdoG/1wTRzKSHezdpIj12wNLjsZTY28V1KppU/OLyWYwbr1uDtPt0xVK4th3xXPVHpLTLaqasSm3UenTffbCdlt3J2Hb1ODN77Fk7ARyspPcEAbmD+7469xyk2YqUfKqQNQLaC0BZDHUVBkkbe4MjHIcwIPr1Pf/THbOEOlHJr+FFPzNKnTUaJ2m5PRSSJ64eAVsTcFqgiqlPyPK1Dy0DnUQwltY3Bk7R3+ZtOiUGh6sFmtA0gcw+E+pIEHeTin+IEo5Wo1XLlHruVgfCi6espbV6GRYW7sP8Azm8D+GpiJ1TM9+2GsCnFbMuppTIYW/rIgz98B8bzrUaRakqtUEaVaQCJvcemEeU8UsaZLiGkaewA3k/L74r3j7xjT8vRSYEkRH8sz077D9xgrca1Qh8XePDWp+V5KB9tZMlfabfPFP4fkqlZoRSx6nt88DZPLtXqrTW7Mf8Ac465wDhS0aYVRtv6+pwk56R8WPW7fBzXNeFswv5ScLk1030sCDtjuWgHFD8eZRRDiJGEjld0ys/Dxq0VMVIPKdJ9NvmP37YufDc/l6tJncihXpKNIUDSwEKBTWJgkyRqsSSPiOOfirzYNo1QIm69fn29YxY5TbhKjz6IYcvmJqB7ahP2x2OqfNDU6ySE5qI06QthpQaW1EwRJBERFhM8cy7aaik3hgQf5oOx9cd5p8F/irU1lGI50IBLAfCJnSNJJnSOo6YwIkJpOiljJYaRpDnSNpBa7E3u0AQB6zt/xNXGjQrHcEspBKm3wy1oiSNxthtm8orxPTtb5SL+mAW4aKsMyqhBDLyjUrD4T2kC39uuHET5MioarIC7MIULKqW0zzRILC3z23OGefrtRWuy61AUaSebUzTARTtG0ARt2wxytWoXKNS0qskOGEOSTsouLXM9cEZrLh10kD0JEwe49d74xii5NeJGmhp06QQqCg8uOWLW0WtjMdCAxmNQuk+b6dLlLXkC+JKgGkgNcCbdfl3xZ8zwWpYBLFQDcC+5698J83wbM0uamm+8AMR+semEck+pFrcVZbNEKYPUSfr1xNRBqn4pGoAk7j39PXB2Y4dmhS8yObqNI1RJG0ST19sF8B4TmKg1uQizeVhjHpG3qexxta5NpNOJ01XSF2Oy7ydvoP19cBMPnO57/wCmCK+aqeaUqXIkLI6DqPf++PQkg/fCSLwQszKYsOU4mBTSSbAfa2EtcYsPhPgVTNo4RkXQRJIPXbb2NjhsbS5BODktiKs0y3mETcR6/rvjemsCSY6EqRebQbxg7iXhepSkM4KrExq2HWACT8sCng4As1T2NJlH1JB+2GdPhkv0+VeyCcSzZQaVN56+g/timcRzOpiScW3j/CqqBmZIA2Mr+hnCvwNwvzKxqtGhOUE9XewA7kKS3pbG1JKy2PFK1FqrJuA0Hy9JaolalYSvLJCC49p3PpGLDwDxRUdir6T6r1xa+KcHFRBpbQQIBHYiI9owl4J4YpZfU9jaLbSfmcQnK0zthBxargkzXielTMMY9cIvFbrWol0YMPQ4WcY4aVqOzWEFlBnmP8o9fnhSmYMMApUx9fQxY4VRtKVjSnTcWhNT3wVUeLemAyYOJajcw9sdZ54ZSqWE7EX/AH3x3jwt4havUqU2iwDU46rtf1xwSilsOcj4iemwK7j4bkX9e/tgWBto7JxrxAaGZp0oUqwGo7kSew2tB+eI/EniHyTTFModUlr3gRA9JnfexxyDMeJSzGo2pmY6pm89fv8ApiPN+J9blylzYX2xrRNzkdWyvjMs1NTTUanAYybKevoQT9jh4viLLa2QVQSO2xtNjtji1DjqkSyNb1/friTLcQ1zoBHve37/AKYCkm6FWSa5R1pfGNCBIaesQfvN8Zjl/wCJP8h/7cZh9LN50i5E1JPPT/8Apn/98RCpUlhrSwB+A9Z/x+mI/wALmDtSf3IA/qcQjJZnzCPKadI6psCYnm7zjgUch0OEuwePM/nT/s//ALxBWqPqFPWnMN9HY3/P7ffENHIZlmYBYgAgFhb5xe+BXyOZDFjoBVSPi6cpb+uCo5AaJB/E6TGi41IRp2CQbeurFUFO1u2H9fKZgMVL0YIFzUMCQfQTsfphG1PdTFjH0w8VJL1Dwi1yB5inbDHwhm2p1WUNp1r1BN122I6TiJ6EiwnA1GkVqKbiCJMTAO5jrbB5Ww0ovoXTiOac03/iA8jflIO3fViv8Rzz60PmOASkjUY2vImDiPij0tQArBvZT1Dd+/KP+qe+FOZzFEJdnZwB2gHt8PTvjQjKtxIprlh/jni5ZRRDS2qLTeduvrjziKfh3yWXSwWWY9yVNyPVr4q9FvNzFKTHOGJPZeY/YHHQ/EuQXMU0r5cTVQcwncDcD1n+pwXHSki+G0m1vx/kiyHEalV3Quq6NlJu3y7YireJ6kilUotAN2QHf23jHtbK0tFOq6gki5joYP764XV2qJfLuWH8hOofKQCOnXEtqO1J8lv4TWo5ikBVUEraDhf4iy+Xp020Kot0xThma6FmICFjcA2wDxXiNQqQ7fLGUG9hJZEk2xBVPMffExFx6Ygp74LpC5x2nmchOWbb3w2zmRNOqq+TBiYYMQ02BBt19BebdkCvE4ZZSvr9WHWThJLqFqy0jwuELoyFwya0ADDnBO97i5+UdsIsxwSWdVoVQyU9TKoLc0mZvOkiLgiIMYmSq4E6yCsEXb2/scaaG1agTPcEyR7ziNtdQaAKjlw9JQaD6g4TXLAHWCVEG0/m2mO+OncG4IKNMIMu87tKtcnfeY9umOdNlyTMc289ZG1zg78dmNhmKptt5j2++NJ31Cos6Jlso7IreQ11Bsp6jGY5mK1UfncempsZhfmzaWWUcXrkQGe2xLb37W9p2xqeJVSCS8NGxadunt7HHtSjtqII7COk3hZ7bHGmWQAnVyhZOqZEbTpI73vc4bWdnxBKobXr1LBA6sSDP+5j+uMy3mOpgglizwFJIj0O+33w2p0p1SwAA9eaBaJ27/P6QDLsUmWA0gaQAbXPeBe36G2CpDKG/PIpzvDnVVLNp2Em0b9hMntjagir8TARF+p+Qn6YZZdQW6QQYVlF7A2OoiMaV8oVB0gBLTa3TaDsDbfvgarJ6L3RBmSNNjc77W33Ez/thdVyTESfv+mGuYFI0xq0kCASOXr1HXv6fPHkLsbTEhhA9D36de+NqoEkmyvZjLwRSCyz2Uncd/b39ZwNxHLimdAkkDmPS/QfX7DBqZvnqVhZU/h0zHW8t7wPvhKX1EE76t/pi8eCEqHngvhNHMGr5oMqBpMkRM3HrbFt4Dwavl6g1VUqUzMwSG+a/TY4W+ERpooukLI1ORu0m0/IgRiyUsqpsABPvIxzZJ+pndixVFMH4pxVMsQHWaTkwYmD2+e/1wg4l4gyokpGr0thr4m4eGypV7kcwPtO3rBxysgdTYbeo7e/+vbGhBT5BlyvG9hlnuIEksJOFOYZjcg49qt9Tv6egxuon52Pv0P77HHTGCRwzySkRZdcT6SDtGPcrAv2v+/nj2uv3En9/f54YVcEVXBfCKwVpJIHWMBnbBGVHLGA+BoumXKkkiRJ1CVtI+Q/YnGoOpVN2kW/pB7G3znGeHqx8sAgMAbgjsRJn974Mp5Z481ZChug/ZA9/THNK0dbjtaBEXTPKRfeRaPUk9e/fHoptPTePT6wd/XB1NEK6rzebyCBBuTI26Rf1x4Rt5YI6lSDcmwAvYSbXN8T1CWu4GQ3Yf8AcP0MYzG3mN2U+unf/wC7HmNrQfNh+V/4FhwCAV5fmIt1E9YjaNsG5jJCYDahEkjlEnoLAEz9cBuhVrunaBcR6HqfU3MY9bLgKFLKOoDFQSOlyd/SYweNh5WnVWEVKJgAI7SplisRY2Enl+pv3xAKNTTJpuBpt8Wk9It+/e2COHoQ0DVOxHmC6mdo6WMgEyO0YhOSqeVrgavhgloYT0MCQB63vthnF0Geqvz8Zvl8uzWCypAFyRtsJMm/1P0xPn6qBFK1AYEG25ns1yJ9IE4ASmRqZuS1hqJBNxtEke2D9SsQSqJBgDSIa0DUfiIP6EnGSfA2NKb02lt1/F9wbNhXSQp1wGVmJuoBFhsv64jq0eUj88WgTY7CNwYH76MRloOkc1MrZQxUAgRIYATPr8zgZaTgw6SFWSb7XMm5kb9TI2tGN1JtPVbOfZmo16Z/mPy/cYhU7f5v7YlzdSXqNbebbewnpgYvsI66sdaORlq4DxJNCDVBChZ7FQP7ffFvyWakXInvjjvmlTIOLblddJUNQRqWT2GOXLirdHbgztqmjptSmlakUJFxEjvGOJ5vItSY02sVMA/zHv7G37nF+4RxQtKhhEExIEAAkmT6DHniXI5XMUqZWvTNSCAUYHT/AC6r7Ez09jvgY5tPgOaCkud+hzVkm/19DieinTv+x+/XGlUlSyusMLMD3H7/AHOPaKkkWOOw85mzR33u3pG/13x6Kk398ZXFie5t7fuMD0mwAo3J+mCqItgI4JylSSF72xgosXhViXOkBmIgD77ddsPlzXKzFXBYwCohTB2NwdRNhiseEq5Ws3LqgEkD03N8WdswzUwxkoGJIWdXzAufiEb/AFGOXJyyyk1Dn5Hq5wEo0DUW+HUOxEFZmTtbrHtietNFTBKajJtHSY5jNpg26+5xpW4YmhWNFlYEHWSA1oMaZ1Rtv/TGlZGjnDwJ+JTG9pYggA91np2xPgKckuNzUVCb+Y9+2YgfSLe2MwMMx/8ALz6gEg+x03x5jan3+42vL/L7j6lmXanqCqEJs3xFtuY6SNXUelu2BM3RRYLOTIlVpAhWA3mQTvaB/qdKmXco3msUAsEDER/0xBO5gduk41zBACBUBAA1aRULEGbjUQCT67+u2K8l3JyXCdbt7/ciSWXShAGoMxbTMXsDJvP6jBLVghsSzgyNIF9Q7BiQvsBviWk1MMIUz3/MsmBvywJuYOx721zqszBNQUA6WqFZNMGTIOwPv9OmFWxBvqeAPJUVQrWAgWAN4IjafuT3wNV/hwVqGoJUs0rtMt8RG4tsI6zifOcPmppSo7OvXQDb0cECLYE8QhKGWHKdTrZh/MxIabC8SY9saK1Mm9cm26Ja3iLLK7MpqqLBfLddovIg+/xQewwtzPH2zHLqYUwwmSSYkxMdYnbFfdQ4kb4gFQpNukY65YkkL+onN7nnFVXzIQ8pJI7wDufe/wBMCPcnHgYXIm9gCZ9/vjNJxlwIwzw/ww18yiRyg6m9h/fbHReM5RWWCNhj3gPC0y1MD8xWWPUk7/oPljzMVZnHHnn6qO/w2P033KO9PlqUgbkixMCxtvbqb9+04k4Zl2SojNCFdhIM9Bb3vO1sA+JRpqAjecS8PcEBl+YxTfRfclt5lPoWXxBwFcxTFSnAqqP+4dj/AHxS7qxVlIN5Exf2xe+E56IvhZ4wyyGKqi/XCYcjT0sp4nEpLXEqmZe4AwMwg4KYwZOByZOOw4DMeUn0sCOhnGyL9cRscAw64TnDTzAqLF7X257dCOk4vWadWbSqggAAhLFietiV95j3781yfxKD05vn0/v88XbMZaChqKdGx25lixDSIN5745sy3RRZJIZVDp+EkHqDsD/l2J+ZxBXd2UayWUXYnoe4XqO1zgBKfLFIVHZTz6hfT+U6wNJ//K2DcrRps9PU8oBJROpi3xFbSDuJMY5WmhJa2+yAm8smSzj05v7YzD9cojDVcTePxFPr6asZjUDypdzWr4idgKZFFnAkSFtHadRtI37YXNWBUbAkS9QEyQoFtQEH5fQg4I/D5cny6VRQxMG5Hwj6WiJ74lqcPRgEBGoSPjWw6gwSJJDdvli8m4vc6cyy45btP4MC16yNVfT0ARI3EH1BO2CqtBgpSoyksIDGGaJF4J09/pgRaeiG0qSJ1aSO4jrYx3nrgfh2U8xqlTWIufigQAfhLG51RMgDfvZUuWuSEbk31l0GeU/Etd/LUCFJYILXAhhEz2jedpwOcjTeoUqlCtMnSj1GCljMmw6tMEx1N8Z+EV1UGvlyFnkUlm09ZAm43EADm9Ly8R4dIFQ+bVLHSNIVV0gWmRMzv7bd7J6d2dSbgqlG/j+f9oQZvwXUUl/MUL8QVNTQOoDHrvG82xW844uFLFdgW3+2HXE6hSlCu6gKVK6tyD12neIiLYQMOU+/6YtCVo5XKL/aqNVbt/tg3KUCXTsGBP1wtVr4tXDqYClYupP/AFA/r/bDARcK2a1U6bg7crYDq1RBwqyfElpko96b7x07Ef2xOqq1hWp6f5ib/wDb39McubG5StHbgzKMWmVTxK2pp7GMAcOzflt6HfDTxOUGlUMgWk7mNz85whjHRGK00ccpvXqRaqWYi42xvn6+tIwgyOZI5Tt0waK+IvHTOqOW0L8x2wODhu2V1IWHQ4VMuOhPY5JLczV1xKpVrnpviFUnbE6U/aB9z/YfvfGASMZbuxuf36D+uHORzrVAFZhK9GMAwe/Qj+mENMsNh88H8IUkxpLEyIET98TyLYN0WfI/x3dQEWp8YBIAb2NiDHex74381aQmrrpsZBUoTeCPiF17+vfC5aJeFCsAAfib4YMGDMfLB2Uy1byQq6jzc6qZgdLA3i+OXRtsimLDkmtUYv6bEiOpAIqj5uZx7hnS4BniAQ0AiQCbjHmJeXPt+fQHkz/iwFadQc3lvqb4Seo3g9I+ZmMRnLolZvxSkkQzEKrwSLDlJYL6AdL4Leh5gU+YXXoSSyg9ZJJO3++I/KCuC1zuC1wD0giw9yBisXuTi0viFZarTzeouvlIBySCpKjdiwsBOwnvjSrnchRASmlSpe2ggLe8c02O+39cD8TVzVGkRSWLEvqqcok8osJMQO3rjSvlFZVUKsiRpUEEDuB1+t4OHeSMVsdr8RjhBRgrl1dDfPZnyQtd8oVGk+WBWVg3oHSSPb36SMI63irmEUAFPMyKxlZ/MDEjYWM/0xNQq6OVHcJEuGX+HI7BjEn/AAntibIZOVL0aaqDc1gsrPSZOkDcRhk1yC3d6qf1EzVqXlsCPMDGQpRRpLbsHBnaxAE7HphY/DDTBIdFEbNM9iug82ofp2xf1WioWpQNOtUVwXpookwekHfcif8ATAGayhSuWShUrqSpuuoxIZljbeR88FS6oSWPmVps53VypI+GDAItEqet8OcnXqKqlkkKdIYbwRaf7+mLrxjgb1ayCm6Ly6lYgLo/wggHtt0xHW8P1tTuwRlAsEabyL6QL2lo798M5y7Gl4acXbKhnATfSQD3H7vhdU1qYUE+kbfTFn4moBSpGgkNMgAxJ3E6okrYiTOCKAq5gaSCVK25NK+sRAIwHk7bknB69Kt9qRS8xkqmr+JY9pFvSOntgqpliAqMsAXjTud797Wv0jF4y3g8Es7V0p2uzPDC3QD99MCVsjQpkCnXSoZghS03/lkjUOpIuMLKcl0BPDkhKpIq75Ck6gpyMPiQk3vuCdvbE9GnpgVQhDHSrGLXiSZsB64unDvD+WcTWFSpJ1SGjTeyx+aB1xDxng2WdiaT1VLbK1oi0hSMGOsvj/8An+IctNU/fsU7jlGplqr0WE/mXSOUqdiPTv2IOEf4apI5ZJuALzjqOd4fryqCo+qrRkiowPMs3Ugb8v8ATFfyOVGwYGNgd49IuAfmPfFHJp0HN4PJHL5aW74KlWoaZsQOp/Qf3/Zk4Tkmr1lpopYn8oN4G++LTxHK1KksaYamOUCnPLYfM9yYwVkqGayuo0UprBGuykiZiTMwAdvpgLJ0ZKOGSyaJJ7e7+gLNeEixhaGYoCLmpDg/5QgJ+rYq1fJvSdhN0NyD6xP774t9GtmKxLtNWsJgN8IgSTBgBR97YReFq1PLVq9TMIHPlEBGVWYuatKRFQEA6dcm1g0QYwYz1WDLKDfpRZ/DfDNdA1KmZFNRclAob1km32OGi8Ry9NlGWzBqk7mraOwAEAHf1visuMhV8qqiUEdiPNpmpUTylL2CaFh+UtqJk2WALAi8WyOTWhVrohABFOix1fxS6qQ5MAB6YWr5iDlDPTFxcsonR4fxkoUnuu1ui7tnK5JP4gj0Gj+2Mxx8OO4x7jUdv+pw/wCJfU6Sc2ioF5hYgQOUHoT26DbAygim1XmaCAJYsZPpYLf0Pzw24lRq0xrYJe0AwbdI2Nunpha+YhFteJBMSJiQD6dBjhqnR4stnwB5fMswZahdW2UrLRM2ZVvFj/phjwfh1RiCfjvDzKA72EBv2b434g+VRtRR2FQaltaIU3kzeRuO+M4VnxS5lSEjmUmNJH8si/64eUaG0RUlF9Q/iKilSFNNKHWCRBKsDNrsDc2N+uA81xsFFp6AxEaYgKptIUKLKAbkXuNzOGuX4i9R1amtNDsGqCSo69Rc9h2xVeKcSq16oR9CBCQvlqvxAkapiYMnqN8USpWzuyxeHeS+RZaqUaVCKKDW5BhOXeJMgWtaThHmKZRqdTz2ZGYLBWHAb+czBjqRv6XwxYtpAamoYxLIILDYgnqexthTnnogcqV2ixKsqgD1AJtv9MRjP1bM5Y+IqVw+2wb/AMVzNDzESnRqBGClibmRICg2Yx2nBnEicytGrTzRyzH4RUsSYnSY5bEG0d7YhyNOkxDNKmLCoJRo3JYC20QR0GC24Y2tFzDm5LJN1IFyFuQuodugPfFXJ8vgvLLPK9Te3Y1yvBq3mUyvmZjywILCREwdBNgegkmPthmvmFj5tBqXNGpzqB9QReD/AIoxFmOMZURUao1MMNlZoGm+y9LfTC+pxumwJSpVYDqjlj/2GW/2xROkdWHOsUu357zVuA/iKk1qyKiySijmvtpZoHpPp64mp8OQMNNGoBJGqo0mwNxAOqY/m+m2AaWcqVANKVXVh0Zbf5gTb32x5kHRpViwMwJYg2HpH2xkk+GdmKEHLXDJ6n1ZPxLiDUqcU3U1CbbADuTM7D2n2wuHHl0AV1BYbVlYddzbaB0Eg9sTZHKnzjSVhpNiZLE2k824Pzxr/wCV6qlizGsgAKiQNM7z6i/UTiVttp70ebky+LyZGuXF9P6BsrxemcwgNRqq/mb07hR8Pvv7Ys1XJ1KWZpsf4uXqKackjlLfDqEXMkcw6TIteu0eDZmqhTLUURNiFIuf/iOTqNriLYs3hPgWbomcyFcWBHm6hE/yt1WBETi12Wlmk9sqakuojGcbK1yWut5ZQBBPQSdhtbthxW8T0npKiqPJYRU5bho3kH+ntgHxictSaKJDlgxILmQR10Ewb+nQ74pqZhgZVggAG8ADvtFsSTSZzQzwxZPXv7/z6lvo8UUaghDBhENa0QRqiRI/YwXwDzqpdsxTpIi9dyRE/ESbAWmb+mEnD+DRRGYqvdjK0x8RF4JPTVEx2w38LcaBFSjUow5JkHlVg3W/p2wZOMfU0dniZY56csU1d32K7rpmpXcFPII5VCiZHUdh69Zwr4XX0kEUA41EtYSQZtcXsenbDfiKU8tmNIp8i2VhPvbocC1Kyq4anGhjI7f6Ym5vtyeDPJNTYUa+VN9DD0ISR6G2MwWuckDl+wxmF1vsT8/3Bq5ekyuddarWAimCAEAP5mYnSB6kz26YAo55QmlF5iRLsAdMdUmT/wBW/YYHqs7IDZbgBQbDsYmC3qcFcP4SGvXqKDNgGANu8+mGbXKOprW/9tfM0rGqpgVJP+NQ9v8AM3QG+/6yVw9awAV3E7WUEHaCBt1O+8YHzuXDsiZdahWL3Gkg9R1F5+mB6eQdtNMuAdU/F1AOzAQb/wBMLTpGqadcjLi+YKVFRvLNMCTsPmf5ZOwG0DC6pmFVdNM05nVLibb7j0/NiatkVQBX1GZ8y5kHsDFzt74V5lOYaELi0KAY5Y/fzwXktjZPF5pNxT2e1DDK8ROqPMBEjT7+xFv1xHnKpRlCwrOwkidgZOqOkdP7Y9/AHQTD2I5o2vIHaQbd8RVOLMrEIWkrzrpF9M/CTMGJ6YCjXQ58eN6t+Bnnq9FqTMVUlQdCbgg7kepFv74DqcVZ0p06IUeUs1EaGBNxqBIhT0IEC4wqyVISruCuqYBY3+wt6Ym0rTYaWFJFF6mqGJgdd+uwxVSSdI6fP9dJElJEDKalON2QhjaOg3XT6b3ODKdcUSCKjIImACAQbCIscWXwclOoHflYSVAiYBufQg2+mCPEHB6SoHVFGj7Ax9IIB+WDPH7SZaXh225xZTctmA0kVKhkEhri4F4JI9LeuI85lqtMtrprZQXAMlVYQCeg3v7/AEJOc8uaT0FIbaBZBYyI6GBiOrxdjmWqfxHVqJpuFUkXMTpNrCD6we+JxSZzxSfIq4fxJqDggiQZ0kWB22n64sVTxMpqToCK4gvqse0/pjOJcKp6KdbSNNQsx1SDcyAQbi2FWcyrABqaqe4IBWO8enpgppSsph8Q8GS0/wDJePAmbD1K1EGxGpfWJBjrO32xX6XH6y5ipTNbXLEQVAKAGOu/yvhfw1EQpXJCtuCAV9jM2kdxhxm6FIUUzFZYrOIgnmZrj2C9SetvmzlqVIvnz5M1ybq+wjr06Fz5XmaWuJg/M/mE4H4nx3LPAFB1K7QBpnsVnbDbJUqWh4kmOskX+2K/RyNIVihJGswAdh88JGnszik3D0vce0/EdSu6NTrU6QsHV1UWG+liD9IxK/Hs9TdgrU6qjmA0DUy9xG+Fn4TK5Zi5/iVFsVsyg+w/d8NMv4qzjENTWkqRpKx953+WKr09TtcnHGnPJT7c18V0GHD+PZiqCKvDgaYE6vLdfpvf2wLl8nlMwZ1eWvTY36g7EzhenjLMtWKVLBrEadhfYHv649/Bq1RqinSVF+w1AXBXbeflvhZpPkhJQl1s8bKIDCrUIFgdIuOm74zG5QHcgnqdZv8AfGYW8fcv+kxfyj9xNTygBJY1HIPQkLbYMd/kBbvfDTJcJ86G0hYHO+gAzOy8t/eTgjI0PxBNOmfLWkJFpLgsASD6D7th9xGuKFGQs7BV79vl1PtjSmQjFV7iq06tQ5lqNMmFMKoYSdO5JPw9cSU8yVc/xGLknTqMlYm1rbTthGM8PMJCCXa5m8sbmN4m8YnVMw0cgm5JFrA7dzjNvghknKSpBiVvKLCryjcEGfSY7Yleo6jUjrp/KRcd7/MffHueRaiLIm4AG8E9P0wxXww6oCpnqUsP9CY9cQ4epEscZS3jyaDjZzdF6L0wpUByBbX5Z1EA7AwDgHN8bDVTUYktNgAOWNgOhjbAmbpOjBtYJEwVswvECPiGN6FKAP4bF41ExJBN5I9J+pxebbLSySkrYdm+IK4DvOrpb9ALYDp1AzDzCtr3AgxtjzI5fzgy3Ugaj/Mf9PQY0q5SkqjXUPYDqZ2kdTiarg5nzu9xrwniIo13qTysoARAem2/zPzxeKtVMzlC6GVdTH+3cHHO6WbR5C07sNN7CBYwRtixeA3NI1Mu9kY66Z2gxzLHQxB+RxfHP2Wej4TO0tMuBXwrP1Mq3lypVrlWXlEdjO569Jw4y3E69YsqUqSgfnkneegi4/XCvxBRivVFjpHXaSJ/UfbCShm6tMHTU3BG0/MbfU4j7VMnizaclS4RcM8uYSmzB0qECdMbj64r1Yh4Gk0u4WwM7gqbA9bYC4fxmsi62uAdPZvcjbEw41SqGDIb4oK9u2ElHfaP0Bn8SpvaOwHxHMOjkKy8hEAX5V+GR26/PAtFq1Z28xixqKQGNwLyAAdh2GGPFqY84AEK9p9QRMTGIK+X1o2tjTdRYRb3/wBsUU7XxIOWwPw8VKMpVYhe0mfkB/TB2ZyyFBpO1xAt7n1xiZNSg0sJiCzNuR6nGiuRGlCTESOt+nthXK3aJ6ldkWR4Zq5tekCZ9Z74aZLItCFXCiTJ6Ffb+mIagL1CNCACJbSJJjrGPKd6To0LJN1ntGx9cK27thlKNpjJauVqSp/5l4YwdxEHuMR8I4I4aTmApiBAJP3iLYqiiUYudMHlfv6R+98T081Xogw5IN53H0O2LNtOk0W819EqL83BqRJJgnqdIvjMUj/zTX7DGYHr/gvqV/UL+JbPBQQVmVZPKQSZtcfa32wq8V8RqMfJMQjtDjqBIgjoROJPB6BazMXYzyqO/WMaHMeWa1YqdBq2ntcSB7/XFJRqKLSh5eGLfUF4FwcVGsCFUSzEX1HoD9vvix18sG0qbR09BiTLZpSnxCN56GcRZrNBJqG+kQMJyaCSRsKKJVWxJi8mdoj0xYaVJimpYNyD6QBig18wz1VCyXcjTHTrA/pjpfDagoClSqEa3BMeo3+xGMsOqQ8bf7UUrNcBqmsgVCEdoDbgBt5jGvHqxyOvLI4ZmUFqhAsGJkRh/wAazTZWqWW1FxMAbNM/f9MCZbN5XM87U6bM/LJFzHQ/LD+UqoZeBlp1JlJymbdaiMgJab/4gNx9MHfhGqPVhdVNpYsQJXt+/TF0OQo6bKqqBv8ADGEnGsxR8kUqDAqRLlb2Hr6nCyxpepsjk8FHHG3L7CbL5cxoRQx6SReOnrJucRZXOVFcBwVqIfgOxi8Edem2JUeCpnT0UG1++GOebzaJaAalO5n4oGxkX+WJRjbo5MfXuLM7mXZXYtLOZmOp2t6bYXpWZaep2nodIAIvEjDbK1tSjUtyOuFnFMqy0zpWV1bdpP6YMeaZzqVvfuEcJztEq4dh3lzB2tCgb41q1smyqxVlI2YbH3B+GcBZek6prCAw2kyLjtifMIWhapGlrcv98F1q2LOS4SPc1mUatrmGIFz1iw9OmNMxmtZ0ysg2vPyPYY24rkQxBFiFG/8AhxtU4UAGtLMeQ/yjfAajsRtAv4BqRO5U9CBEf0+eGToqrT030kmwuJBxnlMiaWcMJF9oxB5tMMVPKCJBmwOxH1wJW0O943RI2dHljWCrbav6T++mJeHMFXQ7Bogk9IN+u4wBAAGppBItG8G2D8mqtq0iCLR/YYVrbYSkZxukHqKiwARyWEMSLX/e2B83kxRQUxqJKgvOy6jcDB1JJKq0k/pibMUkK+UQI/LqJP64VWqS4Ka4rgVrQy8D4cZiB+DvJgPE9h/bGYtt3Epdx1wlQrsyiCJj6HptgPiB/wDSoO8TOMxmGt0vidOaTeOCb7hOSpgLRUCxvHywT4gEUlAsDE+t8eYzAjyVwfsY08A5dfINaP4hqaSxuY1RAna3bE3iKq3/ABPKibCm8fMif6YzGY6kejhS0IZeKEDZcyJgT98cwBNNW0ErcmxOMxmEmDxbawxru/6GlHNv5SAuxDhtUkmeb1x5TYqIFt/sBGPMZjnnu9zyc0pSlu+gkoVmZXLEk6t/YYtPh9yXeTM0jPyxmMxT2hIfvRDwwyonAWaqE0qhJ7j74zGYguTmXIZH/p63y/TENFQwAa8oJ+QxmMxFP0v4l8f70R8eQAUYtzgb9DgribEVaMW3xmMxVbxV+800kxalEM9fUJ5iBPQb27YWZ0XXGYzFsb/PkPDhjPIoGoMDeDb0thdwRylVNJIk39d8ZjMCHtC+wywcZcoA6mGkXHvgrxaoGgjc7/THuMxHrH5kocC9My8DmO2MxmMwwh//2Q=="
+            alt="Anjali Patel"
+            loading="lazy"
+          />
+          <div class="author-info">
+            <h4>Anjali Patel</h4>
+            <span>Terrace Garden</span>
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="far fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block extra_js %}
+<script src="{{ url_for('static', filename='js/services.js') }}"></script>
+{% endblock %}

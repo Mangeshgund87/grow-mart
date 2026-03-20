@@ -1,0 +1,185 @@
+<!-- Professional Header - Consistent across all pages -->
+<header class="modern-header">
+  <!-- Top Info Bar -->
+  <div class="header-topbar">
+    <div class="container">
+      <div class="topbar-content">
+        <div class="topbar-left">
+          <a href="tel:{{ contact_phone }}" class="topbar-link">
+            <i class="fas fa-phone-alt"></i>
+            <span>{{ contact_phone }}</span>
+          </a>
+          <a href="mailto:info@growmart.com" class="topbar-link">
+            <i class="fas fa-envelope"></i>
+            <span>info@growmart.com</span>
+          </a>
+        </div>
+        <div class="topbar-right">
+          <a href="https://wa.me/{{ contact_phone|replace('+','')|replace(' ','') }}"
+            class="topbar-link topbar-whatsapp" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp Support</span>
+          </a>
+          <div class="topbar-divider"></div>
+          {% if current_user.is_authenticated %}
+          <a href="#" class="topbar-link">
+            <i class="fas fa-user-circle"></i>
+            <span>{{ current_user.username }}</span>
+          </a>
+          <a href="/logout" class="topbar-link topbar-register">
+            <span>Logout</span>
+          </a>
+          {% else %}
+          <a href="/login" class="topbar-link">
+            <i class="fas fa-user-circle"></i>
+            <span>Login</span>
+          </a>
+          <a href="/register" class="topbar-link topbar-register">
+            <span>Register</span>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <nav class="header-navbar">
+    <div class="container">
+      <div class="navbar-wrapper">
+        <!-- Logo Section -->
+        <div class="navbar-brand">
+          <a href="/" class="brand-link">
+            <div class="brand-logo">
+              <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Grow Mart" class="brand-image" />
+            </div>
+            <div class="brand-text">
+              <h1 class="brand-name">Grow Mart</h1>
+              <p class="brand-tagline">Smart Nursery & Agri Store</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="navbar-search">
+          <form class="search-wrapper" action="/search" method="GET">
+            <button type="submit" class="search-btn-icon">
+              <i class="fas fa-search"></i>
+            </button>
+            <input type="text" name="q" class="search-field" placeholder="Search for plants, seeds, tools..."
+              autocomplete="off" />
+            <button type="button" class="search-clear" style="display: none">
+              <i class="fas fa-times"></i>
+            </button>
+          </form>
+          <div class="search-dropdown" id="searchSuggestions"></div>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="navbar-menu">
+          <li class="menu-item">
+            <a href="/" class="menu-link">
+              <i class="fas fa-home"></i>
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="/shop" class="menu-link">
+              <i class="fas fa-leaf"></i>
+              <span>Plants</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="/agricultural" class="menu-link">
+              <i class="fas fa-seedling"></i>
+              <span>Agriculture</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="/services" class="menu-link">
+              <i class="fas fa-tools"></i>
+              <span>Services</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="/about" class="menu-link">
+              <i class="fas fa-info-circle"></i>
+              <span>About</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a href="/contact" class="menu-link">
+              <i class="fas fa-phone"></i>
+              <span>Contact</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Action Buttons -->
+        <div class="navbar-actions">
+          <a href="/cart" class="action-btn action-cart" title="Shopping Cart">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="action-badge" id="cartCount">0</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle" aria-label="Toggle Menu">
+          <span class="toggle-line"></span>
+          <span class="toggle-line"></span>
+          <span class="toggle-line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu">
+    <div class="mobile-menu-header">
+      <div class="mobile-brand">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Grow Mart" />
+        <span>Grow Mart</span>
+      </div>
+      <button class="mobile-close">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <ul class="mobile-nav">
+      <li>
+        <a href="/"><i class="fas fa-home"></i> Home</a>
+      </li>
+      <li>
+        <a href="/shop"><i class="fas fa-leaf"></i> Plants</a>
+      </li>
+      <li>
+        <a href="/agricultural"><i class="fas fa-seedling"></i> Agriculture</a>
+      </li>
+      <li>
+        <a href="/services"><i class="fas fa-tools"></i> Services</a>
+      </li>
+      <li>
+        <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+      </li>
+      <li>
+        <a href="/contact"><i class="fas fa-phone"></i> Contact</a>
+      </li>
+      <li class="mobile-divider"></li>
+      {% if current_user.is_authenticated %}
+      <li>
+        <a href="#"><i class="fas fa-user-circle"></i> {{ current_user.username }}</a>
+      </li>
+      <li>
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </li>
+      {% else %}
+      <li>
+        <a href="/login"><i class="fas fa-user-circle"></i> Login</a>
+      </li>
+      <li>
+        <a href="/register"><i class="fas fa-user-plus"></i> Register</a>
+      </li>
+      {% endif %}
+    </ul>
+  </div>
+</header>

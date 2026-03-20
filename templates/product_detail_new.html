@@ -1,0 +1,1276 @@
+{% extends "base.html" %}
+
+{% block title %}
+{% if product %}{{ product.name }} - Flowering Plants{% else %}Complete Plant Catalog{% endif %} - Grow Mart
+{% endblock %}
+
+{% block content %}
+<section class="breadcrumb-section">
+    <div class="container">
+        <a href="{{ url_for('index') }}">Home</a> / 
+        <a href="{{ url_for('shop') }}">Shop</a> / 
+        <span>{% if product %}{{ product.name }}{% else %}All Plants{% endif %}</span>
+    </div>
+</section>
+
+<!-- PDF Plant Catalog Header -->
+<section class="catalog-header">
+    <div class="container">
+        <h1>🌸 Complete Flowering Plants Catalog from PDF</h1>
+        <p>Explore all 12 beautiful flowering plants with detailed information, images, and specifications</p>
+    </div>
+</section>
+
+<!-- All Plants from PDF -->
+<section class="complete-catalog">
+    <div class="container">
+        
+        <!-- Rose -->
+        <div class="plant-showcase">
+            <div class="plant-grid">
+                <div class="plant-image-large">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=500&h=400&fit=crop" alt="Rose">
+                    <div class="plant-badge featured">Featured Plant</div>
+                    <div class="discount-tag">25% OFF</div>
+                </div>
+                <div class="plant-info-detailed">
+                    <div class="plant-header">
+                        <h2>🌹 Rose</h2>
+                        <p class="botanical-name">Rosa spp.</p>
+                        <div class="care-level medium">Medium Care Level</div>
+                    </div>
+                    
+                    <div class="pricing">
+                        <span class="current-price">₹150</span>
+                        <span class="original-price">₹200</span>
+                        <span class="savings">Save ₹50</span>
+                    </div>
+                    
+                    <p class="full-description">Classic flowering plant known for its beauty and fragrance. Available in multiple colors including red, white, pink, and yellow. Perfect for gardens and romantic settings with long blooming season.</p>
+                    
+                    <div class="specifications">
+                        <div class="spec-grid">
+                            <div class="spec"><strong>Height:</strong> 1-6 feet</div>
+                            <div class="spec"><strong>Type:</strong> Shrub</div>
+                            <div class="spec"><strong>Flowering:</strong> Spring to Fall</div>
+                            <div class="spec"><strong>Light:</strong> Bright Sunlight</div>
+                            <div class="spec"><strong>Water:</strong> Medium</div>
+                            <div class="spec"><strong>Soil:</strong> Well-draining</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-features">
+                        <h4>Key Features:</h4>
+                        <div class="features-list">
+                            <span class="feature">🌹 Beautiful fragrant flowers</span>
+                            <span class="feature">🎨 Multiple colors available</span>
+                            <span class="feature">🦋 Attracts butterflies</span>
+                            <span class="feature">✂️ Perfect for cut flowers</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-add-cart" data-id="0" data-name="Rose" data-price="150">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart - ₹150
+                        </button>
+                        <button class="btn-wishlist">
+                            <i class="fas fa-heart"></i> Add to Wishlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marigold -->
+        <div class="plant-showcase">
+            <div class="plant-grid">
+                <div class="plant-image-large">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&h=400&fit=crop" alt="Marigold">
+                    <div class="plant-badge budget">Budget Friendly</div>
+                    <div class="discount-tag">25% OFF</div>
+                </div>
+                <div class="plant-info-detailed">
+                    <div class="plant-header">
+                        <h2>🌼 Marigold</h2>
+                        <p class="botanical-name">Tagetes spp.</p>
+                        <div class="care-level easy">Easy Care Level</div>
+                    </div>
+                    
+                    <div class="pricing">
+                        <span class="current-price">₹45</span>
+                        <span class="original-price">₹60</span>
+                        <span class="savings">Save ₹15</span>
+                    </div>
+                    
+                    <p class="full-description">Bright and cheerful annual flowers that bloom profusely throughout the season. Excellent for borders, containers, and companion planting. Natural pest deterrent properties make them valuable garden plants.</p>
+                    
+                    <div class="specifications">
+                        <div class="spec-grid">
+                            <div class="spec"><strong>Height:</strong> 6-36 inches</div>
+                            <div class="spec"><strong>Type:</strong> Annual</div>
+                            <div class="spec"><strong>Flowering:</strong> Summer to Fall</div>
+                            <div class="spec"><strong>Light:</strong> Bright Sunlight</div>
+                            <div class="spec"><strong>Water:</strong> Medium</div>
+                            <div class="spec"><strong>Soil:</strong> Well-draining</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-features">
+                        <h4>Key Features:</h4>
+                        <div class="features-list">
+                            <span class="feature">🌞 Bright orange and yellow flowers</span>
+                            <span class="feature">🐛 Natural pest repellent</span>
+                            <span class="feature">🌱 Easy to grow from seeds</span>
+                            <span class="feature">👶 Great for beginners</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-add-cart" data-id="1" data-name="Marigold" data-price="45">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart - ₹45
+                        </button>
+                        <button class="btn-wishlist">
+                            <i class="fas fa-heart"></i> Add to Wishlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sunflower -->
+        <div class="plant-showcase">
+            <div class="plant-grid">
+                <div class="plant-image-large">
+                    <img src="https://images.unsplash.com/photo-1588951421625-0eb5e87a5aba?w=500&h=400&fit=crop" alt="Sunflower">
+                    <div class="plant-badge tall">Tall Growing</div>
+                    <div class="discount-tag">25% OFF</div>
+                </div>
+                <div class="plant-info-detailed">
+                    <div class="plant-header">
+                        <h2>🌻 Sunflower</h2>
+                        <p class="botanical-name">Helianthus annuus</p>
+                        <div class="care-level easy">Easy Care Level</div>
+                    </div>
+                    
+                    <div class="pricing">
+                        <span class="current-price">₹75</span>
+                        <span class="original-price">₹100</span>
+                        <span class="savings">Save ₹25</span>
+                    </div>
+                    
+                    <p class="full-description">Tall, dramatic annual with large yellow flower heads that follow the sun throughout the day. Seeds are edible and attract birds. Perfect for creating natural privacy screens and adding vertical interest to gardens.</p>
+                    
+                    <div class="specifications">
+                        <div class="spec-grid">
+                            <div class="spec"><strong>Height:</strong> 3-12 feet</div>
+                            <div class="spec"><strong>Type:</strong> Annual</div>
+                            <div class="spec"><strong>Flowering:</strong> Summer to Early Fall</div>
+                            <div class="spec"><strong>Light:</strong> Direct Sunlight</div>
+                            <div class="spec"><strong>Water:</strong> Medium</div>
+                            <div class="spec"><strong>Soil:</strong> Well-draining</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-features">
+                        <h4>Key Features:</h4>
+                        <div class="features-list">
+                            <span class="feature">☀️ Iconic large yellow flowers</span>
+                            <span class="feature">🐦 Attracts birds and bees</span>
+                            <span class="feature">🌾 Edible seeds</span>
+                            <span class="feature">🚀 Fast growing</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-add-cart" data-id="2" data-name="Sunflower" data-price="75">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart - ₹75
+                        </button>
+                        <button class="btn-wishlist">
+                            <i class="fas fa-heart"></i> Add to Wishlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hibiscus -->
+        <div class="plant-showcase">
+            <div class="plant-grid">
+                <div class="plant-image-large">
+                    <img src="https://images.unsplash.com/photo-1591958911259-bee2173bdcfa?w=500&h=400&fit=crop" alt="Hibiscus">
+                    <div class="plant-badge tropical">Tropical Beauty</div>
+                    <div class="discount-tag">20% OFF</div>
+                </div>
+                <div class="plant-info-detailed">
+                    <div class="plant-header">
+                        <h2>🌺 Hibiscus</h2>
+                        <p class="botanical-name">Hibiscus rosa-sinensis</p>
+                        <div class="care-level medium">Medium Care Level</div>
+                    </div>
+                    
+                    <div class="pricing">
+                        <span class="current-price">₹185</span>
+                        <span class="original-price">₹230</span>
+                        <span class="savings">Save ₹45</span>
+                    </div>
+                    
+                    <p class="full-description">Tropical flowering shrub with large, showy flowers in vibrant colors. Blooms continuously in warm weather and can be grown in containers or gardens. Evergreen in warm climates with medicinal properties.</p>
+                    
+                    <div class="specifications">
+                        <div class="spec-grid">
+                            <div class="spec"><strong>Height:</strong> 4-10 feet</div>
+                            <div class="spec"><strong>Type:</strong> Shrub</div>
+                            <div class="spec"><strong>Flowering:</strong> Spring to Fall</div>
+                            <div class="spec"><strong>Light:</strong> Bright Sunlight</div>
+                            <div class="spec"><strong>Water:</strong> High</div>
+                            <div class="spec"><strong>Soil:</strong> Rich, moist</div>
+                        </div>
+                    </div>
+                    
+                    <div class="key-features">
+                        <h4>Key Features:</h4>
+                        <div class="features-list">
+                            <span class="feature">🏵️ Large, showy flowers</span>
+                            <span class="feature">🐦 Attracts hummingbirds</span>
+                            <span class="feature">🌿 Evergreen in warm climates</span>
+                            <span class="feature">💊 Medicinal properties</span>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn-add-cart" data-id="3" data-name="Hibiscus" data-price="185">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart - ₹185
+                        </button>
+                        <button class="btn-wishlist">
+                            <i class="fas fa-heart"></i> Add to Wishlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue with remaining plants... -->
+        <div class="show-more-plants">
+            <h3>More Beautiful Plants Available...</h3>
+            <div class="remaining-plants-grid">
+                <!-- Jasmine -->
+                <div class="mini-plant-card">
+                    <img src="https://images.unsplash.com/photo-1582883977071-eed6b4e5b937?w=300&h=200&fit=crop" alt="Jasmine">
+                    <h4>🌸 Jasmine</h4>
+                    <p>Jasminum spp.</p>
+                    <span class="price">₹125</span>
+                    <button class="btn-view-detail" data-id="4">View Details</button>
+                </div>
+                
+                <!-- Petunia -->
+                <div class="mini-plant-card">
+                    <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=300&h=200&fit=crop" alt="Petunia">
+                    <h4>🌺 Petunia</h4>
+                    <p>Petunia × atkinsiana</p>
+                    <span class="price">₹55</span>
+                    <button class="btn-view-detail" data-id="5">View Details</button>
+                </div>
+                
+                <!-- Bougainvillea -->
+                <div class="mini-plant-card">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=200&fit=crop" alt="Bougainvillea">
+                    <h4>🌸 Bougainvillea</h4>
+                    <p>Bougainvillea spectabilis</p>
+                    <span class="price">₹165</span>
+                    <button class="btn-view-detail" data-id="6">View Details</button>
+                </div>
+                
+                <!-- Lavender -->
+                <div class="mini-plant-card">
+                    <img src="https://images.unsplash.com/photo-1564139308669-6319d13ab999?w=300&h=200&fit=crop" alt="Lavender">
+                    <h4>💜 Lavender</h4>
+                    <p>Lavandula angustifolia</p>
+                    <span class="price">₹95</span>
+                    <button class="btn-view-detail" data-id="7">View Details</button>
+                </div>
+                
+                <!-- Geranium -->
+                <div class="mini-plant-card">
+                    <img src="https://images.unsplash.com/photo-1520637736862-4d197d17c50a?w=300&h=200&fit=crop" alt="Geranium">
+                    <h4>🌺 Geranium</h4>
+                    <p>Pelargonium spp.</p>
+                    <span class="price">₹65</span>
+                    <button class="btn-view-detail" data-id="8">View Details</button>
+                </div>
+                
+                <!-- Zinnia -->
+                <div class="mini-plant-card">
+                    <img src="https://images.unsplash.com/photo-1487700160041-babef9c3cb55?w=300&h=200&fit=crop" alt="Zinnia">
+                    <h4>🌼 Zinnia</h4>
+                    <p>Zinnia elegans</p>
+                    <span class="price">₹40</span>
+                    <button class="btn-view-detail" data-id="9">View Details</button>
+                </div>
+                
+                <!-- Cosmos -->
+                <div class="mini-plant-card">
+                    <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?w=300&h=200&fit=crop" alt="Cosmos">
+                    <h4>🌸 Cosmos</h4>
+                    <p>Cosmos bipinnatus</p>
+                    <span class="price">₹35</span>
+                    <button class="btn-view-detail" data-id="10">View Details</button>
+                </div>
+                
+                <!-- Dahlia -->
+                <div class="mini-plant-card">
+                    <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=300&h=200&fit=crop" alt="Dahlia">
+                    <h4>🌻 Dahlia</h4>
+                    <p>Dahlia spp.</p>
+                    <span class="price">₹135</span>
+                    <button class="btn-view-detail" data-id="11">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if product %}
+<!-- Single Product Detail (Fallback) -->
+<section class="product-detail">
+    <div class="container">
+        <div class="detail-grid">
+            <div class="image-section">
+                <img src="/static/images/plants/{{ product.image }}" alt="{{ product.name }}">
+                {% if product.original_price > product.price %}
+                <div class="discount-badge">{{ ((product.original_price - product.price) / product.original_price * 100)|round|int }}% OFF</div>
+                {% endif %}
+            </div>
+            
+            <div class="info-section">
+                <span class="badge">{{ product.care_level|title }} Care</span>
+                <h1>{{ product.name }}</h1>
+                <p class="botanical">{{ product.botanical_name }}</p>
+                
+                <div class="price-box">
+                    <span class="current">₹{{ product.price }}</span>
+                    {% if product.original_price > product.price %}
+                    <span class="original">₹{{ product.original_price }}</span>
+                    <span class="save">Save ₹{{ product.original_price - product.price }}</span>
+                    {% endif %}
+                </div>
+                
+                <p class="description">{{ product.description }}</p>
+                
+                <div class="plant-details">
+                    <div class="detail"><strong>Height:</strong> {{ product.mature_height }}</div>
+                    <div class="detail"><strong>Flowering:</strong> {{ product.flowering_season }}</div>
+                    <div class="detail"><strong>Light:</strong> {{ product.light_requirement|title }}</div>
+                    <div class="detail"><strong>Water:</strong> {{ product.water_requirement|title }}</div>
+                    <div class="detail"><strong>Soil:</strong> {{ product.soil_preference|title }}</div>
+                </div>
+                
+                <div class="quantity-box">
+                    <label>Quantity:</label>
+                    <input type="number" id="qty" value="1" min="1" max="10">
+                </div>
+{% endif %}
+                
+                <div class="action-buttons" data-product-id="{{ product_id }}" data-product-name="{{ product.name }}" data-product-price="{{ product.price }}">
+                    <button class="btn-add" id="addToCartBtn">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    <button class="btn-buy" id="buyNowBtn">
+                        <i class="fas fa-bolt"></i> Buy Now
+                    </button>
+                </div>
+                
+                <div class="features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        {% for feature in product.key_features %}
+                        <li>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="care-section">
+            <h2>Care Guide</h2>
+            <div class="care-grid">
+                {% for tip in product.care_tips %}
+                <div class="care-tip">
+                    <i class="fas fa-check-circle"></i>
+                    <p>{{ tip }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Catalog Header */
+.catalog-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.catalog-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.catalog-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Complete Catalog Section */
+.complete-catalog {
+    padding: 4rem 0;
+    background: #f8f9fa;
+}
+
+/* Plant Showcase */
+.plant-showcase {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    margin-bottom: 4rem;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plant-showcase:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+}
+
+.plant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    min-height: 500px;
+}
+
+.plant-image-large {
+    position: relative;
+    overflow: hidden;
+}
+
+.plant-image-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.plant-showcase:hover .plant-image-large img {
+    transform: scale(1.05);
+}
+
+.plant-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.plant-badge.featured {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+    color: white;
+}
+
+.plant-badge.budget {
+    background: linear-gradient(45deg, #4caf50, #45a049);
+    color: white;
+}
+
+.plant-badge.tall {
+    background: linear-gradient(45deg, #2196f3, #1976d2);
+    color: white;
+}
+
+.plant-badge.tropical {
+    background: linear-gradient(45deg, #ff9800, #f57c00);
+    color: white;
+}
+
+.discount-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #e91e63, #c2185b);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.plant-info-detailed {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.plant-header h2 {
+    font-size: 2.5rem;
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.botanical-name {
+    font-style: italic;
+    color: #7f8c8d;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.care-level {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.care-level.easy {
+    background: #e8f5e8;
+    color: #2e7d32;
+}
+
+.care-level.medium {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+.pricing {
+    background: linear-gradient(135deg, #f8f9fa, #e8f5e8);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.current-price {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #4caf50;
+}
+
+.original-price {
+    font-size: 1.2rem;
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 1rem;
+}
+
+.savings {
+    background: #4caf50;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-left: 1rem;
+    font-size: 0.9rem;
+}
+
+.full-description {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 2rem;
+}
+
+.specifications {
+    margin-bottom: 2rem;
+}
+
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.spec {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 10px;
+    border-left: 4px solid #4caf50;
+}
+
+.key-features {
+    margin-bottom: 2.5rem;
+}
+
+.key-features h4 {
+    margin-bottom: 1rem;
+    color: #2c3e50;
+    font-size: 1.2rem;
+}
+
+.features-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.feature {
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    color: #1976d2;
+    padding: 0.6rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+}
+
+.btn-add-cart, .btn-wishlist {
+    padding: 1.2rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.btn-add-cart {
+    background: linear-gradient(45deg, #4caf50, #66bb6a);
+    color: white;
+}
+
+.btn-wishlist {
+    background: linear-gradient(45deg, #f44336, #ef5350);
+    color: white;
+}
+
+.btn-add-cart:hover {
+    background: linear-gradient(45deg, #45a049, #5cb85c);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+}
+
+.btn-wishlist:hover {
+    background: linear-gradient(45deg, #d32f2f, #e53935);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(244, 67, 54, 0.3);
+}
+
+/* Show More Plants Section */
+.show-more-plants {
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.show-more-plants h3 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+}
+
+.remaining-plants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.mini-plant-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.mini-plant-card:hover {
+    transform: translateY(-8px);
+}
+
+.mini-plant-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.mini-plant-card h4 {
+    padding: 1rem 1rem 0.5rem;
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+.mini-plant-card p {
+    padding: 0 1rem;
+    margin: 0;
+    font-style: italic;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.mini-plant-card .price {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #4caf50;
+}
+
+.btn-view-detail {
+    width: 100%;
+    background: linear-gradient(45deg, #2196f3, #42a5f5);
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-view-detail:hover {
+    background: linear-gradient(45deg, #1976d2, #1e88e5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .catalog-header h1 {
+        font-size: 2rem;
+    }
+    
+    .plant-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .plant-info-detailed {
+        padding: 2rem;
+    }
+    
+    .plant-header h2 {
+        font-size: 2rem;
+    }
+    
+    .spec-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .remaining-plants-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .complete-catalog {
+        padding: 2rem 0;
+    }
+    
+    .plant-showcase {
+        margin-bottom: 2rem;
+    }
+    
+    .current-price {
+        font-size: 1.8rem;
+    }
+    
+    .features-list {
+        flex-direction: column;
+    }
+}
+
+/* Original styles preserved for fallback */
+.breadcrumb-section {
+    background: #f8f9fa;
+    padding: 1rem 0;
+}
+
+.breadcrumb-section a {
+    color: #4caf50;
+    text-decoration: none;
+}
+
+.product-detail {
+    padding: 3rem 0;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.image-section {
+    position: relative;
+}
+
+.image-section img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.discount-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #e74c3c;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.badge {
+    background: #e8f5e8;
+    color: #2e7d32;
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.info-section h1 {
+    font-size: 2.2rem;
+    margin: 1rem 0 0.5rem 0;
+}
+
+.botanical {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.price-box {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.current {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #4caf50;
+}
+
+.original {
+    font-size: 1.5rem;
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 1rem;
+}
+
+.save {
+    background: #4caf50;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    font-weight: 600;
+    margin-left: 1rem;
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.plant-details {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.detail {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.detail:last-child {
+    border-bottom: none;
+}
+
+.quantity-box {
+    margin-bottom: 2rem;
+}
+
+.quantity-box label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.quantity-box input {
+    width: 100px;
+    padding: 0.75rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-add, .btn-buy {
+    padding: 1.25rem;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-add {
+    background: #4caf50;
+    color: white;
+}
+
+.btn-buy {
+    background: #ff9800;
+    color: white;
+}
+
+.btn-add:hover { background: #45a049; }
+.btn-buy:hover { background: #f57c00; }
+
+.features h3 {
+    margin-bottom: 1rem;
+}
+
+.features ul {
+    list-style: none;
+    padding: 0;
+}
+
+.features li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.features li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: 700;
+}
+
+.care-section {
+    background: #f8f9fa;
+    padding: 3rem;
+    border-radius: 15px;
+}
+
+.care-section h2 {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.care-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.care-tip {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    gap: 1rem;
+}
+
+.care-tip i {
+    color: #4caf50;
+    font-size: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+// Shopping cart functionality
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Plant data for detailed views
+const plantsData = {
+    4: { name: 'Jasmine', price: 125, botanical: 'Jasminum spp.', description: 'Highly fragrant climbing vine with small white or yellow flowers. Perfect for trellises, arbors, or as ground cover.' },
+    5: { name: 'Petunia', price: 55, botanical: 'Petunia × atkinsiana', description: 'Popular annual bedding plant with trumpet-shaped flowers in wide range of colors. Excellent for containers and hanging baskets.' },
+    6: { name: 'Bougainvillea', price: 165, botanical: 'Bougainvillea spectabilis', description: 'Vibrant tropical vine with colorful bracts. Very drought tolerant once established. Perfect for hot, sunny locations.' },
+    7: { name: 'Lavender', price: 95, botanical: 'Lavandula angustifolia', description: 'Aromatic perennial herb with fragrant purple flower spikes. Used for aromatherapy, cooking, and natural pest control.' },
+    8: { name: 'Geranium', price: 65, botanical: 'Pelargonium spp.', description: 'Popular bedding plant with clusters of colorful flowers and aromatic foliage. Perfect for containers and window boxes.' },
+    9: { name: 'Zinnia', price: 40, botanical: 'Zinnia elegans', description: 'Colorful annual flowers that are easy to grow and attract butterflies. Available in many colors and sizes.' },
+    10: { name: 'Cosmos', price: 35, botanical: 'Cosmos bipinnatus', description: 'Delicate annual with feathery foliage and daisy-like flowers. Very easy to grow and self-seeds readily.' },
+    11: { name: 'Dahlia', price: 135, botanical: 'Dahlia spp.', description: 'Showy perennial with large, colorful blooms in various forms. Tuberous roots can be lifted and stored for winter.' }
+};
+
+function updateCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    
+    // Update cart count if element exists
+    const cartCount = document.getElementById('cartCount');
+    if (cartCount) {
+        cartCount.textContent = cart.length;
+    }
+    
+    // Update cart total if element exists
+    const cartTotal = document.getElementById('cartTotal');
+    if (cartTotal) {
+        let total = 0;
+        cart.forEach(item => total += item.price * item.quantity);
+        cartTotal.textContent = total;
+    }
+}
+
+function addToCart(id, name, price) {
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        existing.quantity += 1;
+    } else {
+        cart.push({ id, name, price, quantity: 1 });
+    }
+    updateCart();
+    showNotification(name + ' added to cart! 🛒');
+}
+
+function showNotification(message) {
+    // Create notification if it doesn't exist
+    let notification = document.getElementById('notification');
+    if (!notification) {
+        notification = document.createElement('div');
+        notification.id = 'notification';
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 1001;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        `;
+        document.body.appendChild(notification);
+    }
+    
+    notification.textContent = message;
+    notification.style.transform = 'translateX(0)';
+    
+    setTimeout(() => {
+        notification.style.transform = 'translateX(400px)';
+    }, 3000);
+}
+
+function expandPlantDetail(id) {
+    const plant = plantsData[id];
+    if (!plant) return;
+    
+    const detailHtml = `
+        <div class="expanded-detail" style="
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1000;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        ">
+            <button onclick="closeExpandedDetail()" style="
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                background: #f44336;
+                color: white;
+                border: none;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                cursor: pointer;
+                font-size: 1.2rem;
+            ">×</button>
+            
+            <h2>${plant.name}</h2>
+            <p style="font-style: italic; color: #7f8c8d;">${plant.botanical}</p>
+            <p style="font-size: 1.5rem; color: #4caf50; font-weight: 700;">₹${plant.price}</p>
+            <p>${plant.description}</p>
+            
+            <button onclick="addToCart(${id}, '${plant.name}', ${plant.price})" style="
+                background: linear-gradient(45deg, #4caf50, #66bb6a);
+                color: white;
+                border: none;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                font-weight: 600;
+                cursor: pointer;
+                width: 100%;
+                margin-top: 1rem;
+            ">Add to Cart - ₹${plant.price}</button>
+        </div>
+        
+        <div class="overlay" onclick="closeExpandedDetail()" style="
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        "></div>
+    `;
+    
+    const detailContainer = document.createElement('div');
+    detailContainer.id = 'expandedDetailContainer';
+    detailContainer.innerHTML = detailHtml;
+    document.body.appendChild(detailContainer);
+}
+
+function closeExpandedDetail() {
+    const container = document.getElementById('expandedDetailContainer');
+    if (container) {
+        container.remove();
+    }
+}
+
+// Event listeners
+document.addEventListener('DOMContentLoaded', function() {
+    // Add to cart buttons
+    const addCartButtons = document.querySelectorAll('.btn-add-cart');
+    addCartButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            const name = this.dataset.name;
+            const price = parseInt(this.dataset.price);
+            addToCart(id, name, price);
+        });
+    });
+    
+    // View detail buttons
+    const viewDetailButtons = document.querySelectorAll('.btn-view-detail');
+    viewDetailButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            expandPlantDetail(id);
+        });
+    });
+    
+    // Wishlist buttons
+    const wishlistButtons = document.querySelectorAll('.btn-wishlist');
+    wishlistButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            showNotification('Added to wishlist! ❤️');
+        });
+    });
+    
+    // Initialize cart
+    updateCart();
+    
+    // Smooth scroll animations
+    const plantShowcases = document.querySelectorAll('.plant-showcase');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    plantShowcases.forEach(showcase => {
+        showcase.style.opacity = '0';
+        showcase.style.transform = 'translateY(30px)';
+        showcase.style.transition = 'opacity 0.6s, transform 0.6s';
+        observer.observe(showcase);
+    });
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeExpandedDetail();
+    }
+});
+</script>
+document.addEventListener('DOMContentLoaded', function() {
+    const actionButtons = document.querySelector('.action-buttons');
+    const productId = parseInt(actionButtons.dataset.productId);
+    const productName = actionButtons.dataset.productName;
+    const productPrice = parseInt(actionButtons.dataset.productPrice);
+    
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    const buyNowBtn = document.getElementById('buyNowBtn');
+    
+    function addToCart() {
+        const qty = document.getElementById('qty').value;
+        
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existing = cart.find(item => item.id === productId);
+        
+        if (existing) {
+            existing.quantity += parseInt(qty);
+        } else {
+            cart.push({ 
+                id: productId, 
+                name: productName, 
+                price: productPrice, 
+                quantity: parseInt(qty) 
+            });
+        }
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        alert(qty + ' × ' + productName + ' added to cart!');
+    }
+    
+    addToCartBtn.addEventListener('click', addToCart);
+    
+    buyNowBtn.addEventListener('click', function() {
+        addToCart();
+        window.location.href = '/checkout';
+    });
+});
+</script>
+{% endblock %}

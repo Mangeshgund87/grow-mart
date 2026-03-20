@@ -1,0 +1,304 @@
+{% extends "base.html" %} {% block title %}My Wishlist - Grow Mart{% endblock %}
+{% block extra_css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/wishlist.css') }}"
+/>
+{% endblock %} {% block content %}
+<main class="wishlist-page dark-theme">
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="header-content">
+        <h1><i class="fas fa-heart"></i> My Wishlist</h1>
+        <p>Save your favorite plants and products for later</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wishlist Content -->
+  <section class="wishlist-content">
+    <div class="container">
+      {% if wishlist_items %}
+      <div class="wishlist-grid">
+        {% for item in wishlist_items %}
+        <div class="wishlist-card" data-id="{{ item.id }}">
+          <div class="card-image">
+            <img
+              src="{{ item.product.image_url or 'https://via.placeholder.com/300x300?text=No+Image' }}"
+              alt="{{ item.product.name }}"
+            />
+            <button
+              class="btn-remove"
+              data-id="{{ item.id }}"
+              title="Remove from wishlist"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="card-info">
+            <h3>{{ item.product.name }}</h3>
+            <p class="botanical">{{ item.product.botanical_name or '' }}</p>
+            <p class="description">{{ item.product.description or '' }}</p>
+            <div class="card-footer">
+              <span class="price">₹{{ item.product.price }}</span>
+              <button
+                class="btn-add-cart"
+                data-id="{{ item.product.id }}"
+                data-name="{{ item.product.name }}"
+                data-price="{{ item.product.price }}"
+              >
+                <i class="fas fa-shopping-cart"></i> Add to Cart
+              </button>
+            </div>
+            <span class="added-date"
+              >Added {{ item.added_date.strftime('%b %d, %Y') if item.added_date
+              else '' }}</span
+            >
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-wishlist">
+        <div class="empty-icon">
+          <i class="fas fa-heart-broken"></i>
+        </div>
+        <h2>Your Wishlist is Empty</h2>
+        <p>
+          Start adding your favorite plants and products to save them for later!
+        </p>
+        <a href="/shop" class="btn btn-primary">
+          <i class="fas fa-leaf"></i> Browse Plants
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+
+<style>
+  .wishlist-page {
+    min-height: 100vh;
+    background: var(--bg-color);
+    padding-bottom: 3rem;
+  }
+  .page-header {
+    padding: 3rem 0 2rem;
+    background: linear-gradient(
+      135deg,
+      rgba(76, 175, 80, 0.1),
+      rgba(0, 0, 0, 0.05)
+    );
+    border-bottom: 1px solid var(--border-color);
+  }
+  .header-content {
+    text-align: center;
+  }
+  .header-content h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+  }
+  .header-content h1 i {
+    margin-right: 0.5rem;
+  }
+  .header-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+  .wishlist-content {
+    padding: 3rem 0;
+  }
+  .wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .wishlist-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+  }
+  .wishlist-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+  }
+  .card-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+  }
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .btn-remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  .btn-remove:hover {
+    background: rgba(255, 0, 0, 1);
+    transform: scale(1.1);
+  }
+  .card-info {
+    padding: 1.5rem;
+  }
+  .card-info h3 {
+    font-size: 1.3rem;
+    color: var(--heading-color);
+    margin-bottom: 0.5rem;
+  }
+  .botanical {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+  .description {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+  }
+  .btn-add-cart {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+  }
+  .btn-add-cart:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+  }
+  .added-date {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: block;
+  }
+  .empty-wishlist {
+    text-align: center;
+    padding: 5rem 2rem;
+  }
+  .empty-icon {
+    font-size: 5rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+  }
+  .empty-wishlist h2 {
+    font-size: 2rem;
+    color: var(--heading-color);
+    margin-bottom: 1rem;
+  }
+  .empty-wishlist p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 768px) {
+    .wishlist-grid {
+      grid-template-columns: 1fr;
+    }
+    .header-content h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Remove from wishlist
+    document.querySelectorAll(".btn-remove").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const itemId = this.dataset.id;
+        const card = this.closest(".wishlist-card");
+
+        fetch("/api/wishlist/remove", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ item_id: itemId }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              card.style.opacity = "0";
+              setTimeout(() => card.remove(), 300);
+
+              // Check if wishlist is empty
+              setTimeout(() => {
+                if (document.querySelectorAll(".wishlist-card").length === 0) {
+                  location.reload();
+                }
+              }, 400);
+            }
+          })
+          .catch((err) => console.error("Remove error:", err));
+      });
+    });
+
+    // Add to cart
+    document.querySelectorAll(".btn-add-cart").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const productData = {
+          id: this.dataset.id,
+          name: this.dataset.name,
+          price: this.dataset.price,
+        };
+
+        fetch("/api/cart/add", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(productData),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              // Update cart count
+              const cartCount = document.getElementById("cartCount");
+              if (cartCount) cartCount.textContent = data.cart_count || "0";
+
+              // Show notification
+              alert("Added to cart! ✓");
+            }
+          })
+          .catch((err) => console.error("Add to cart error:", err));
+      });
+    });
+  });
+</script>
+{% endblock %}

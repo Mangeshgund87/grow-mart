@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+    <rect width="1200" height="800" fill="#e8f5e9" />
+    <g fill="#0b5f23" font-family="Poppins, sans-serif">
+        <text x="80" y="160" font-size="48" font-weight="700">Plant Care</text>
+        <text x="80" y="220" font-size="20">Essential care tips for healthy plants</text>
+    </g>
+</svg>

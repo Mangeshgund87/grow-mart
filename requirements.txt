@@ -1,0 +1,117 @@
+# Python dependencies for Grow Mart
+# Web Framework
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# Database
+SQLAlchemy==2.0.23
+Flask-SQLAlchemy==3.1.1
+PyMySQL==1.1.0
+cryptography==41.0.7
+
+# Authentication & Security
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+WTForms==3.1.0
+argon2-cffi==23.1.0
+itsdangerous==2.1.2
+
+# Email
+Flask-Mail==0.9.1
+
+# Caching
+Flask-Caching==2.1.0
+redis==5.0.1
+
+# HTTP Requests
+requests==2.31.0
+urllib3==2.0.7
+
+# Image Processing
+Pillow==10.1.0
+
+# Date/Time handling
+python-dateutil==2.8.2
+
+# JSON handling
+flask-json==0.4.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# API Rate Limiting
+Flask-Limiter==3.5.0
+
+# CORS support
+Flask-CORS==4.0.0
+
+# AI & ML Libraries
+openai==1.3.5
+numpy==1.24.4
+
+# Computer Vision (for plant image analysis)
+opencv-python==4.8.1.78
+
+# HTTP server for production
+gunicorn==21.2.0
+
+# Background task processing
+celery==5.3.4
+
+# Payment processing
+razorpay==1.3.0
+stripe==7.8.0
+
+# SMS/WhatsApp integration
+twilio==8.10.0
+
+# Weather API
+pyowm==3.3.0
+
+# File handling
+pathlib2==2.3.7
+
+# Validation
+marshmallow==3.20.1
+
+# Timezone handling
+pytz==2023.3
+
+# CSV processing
+pandas==2.0.3
+
+# QR Code generation
+qrcode==7.4.2
+
+# PDF generation
+reportlab==4.0.7
+
+# Excel file processing
+openpyxl==3.1.2
+
+# JWT tokens
+PyJWT==2.8.0
+
+# API documentation
+flask-restx==1.3.0
+
+# Logging
+loguru==0.7.2
+
+# Configuration management
+dynaconf==3.2.4
+
+# Testing dependencies (development)
+pytest==7.4.3
+pytest-flask==1.3.0
+pytest-cov==4.1.0
+
+# Code quality (development)
+flake8==6.1.0
+black==23.11.0
+
+# Development tools
+flask-debugtoolbar==0.13.1
+
+# Monitoring
+prometheus-client==0.19.0

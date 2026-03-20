@@ -1,0 +1,574 @@
+{% extends "base.html" %} {% block title %}Grow Mart - Smart Nursery & Agri
+Store | Fresh Plants, Smart Farming Solutions{% endblock %} {% block extra_css%}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/home.css') }}"
+/>
+{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg-image">
+    <img
+      src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1920&h=1080&fit=crop"
+      alt="Beautiful Garden"
+    />
+  </div>
+  <div class="hero-content">
+    <div class="container">
+      <span class="hero-badge"
+        ><i class="fas fa-leaf"></i> India's #1 Plant Store</span
+      >
+      <h1 class="hero-title">
+        Welcome to <span class="text-gradient">Grow Mart</span>
+      </h1>
+      <p class="hero-subtitle">
+        Transform your space with our premium plants, seeds, and smart gardening
+        solutions
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="number">50+</span>
+          <span class="label">Plant Varieties</span>
+        </div>
+        <div class="stat">
+          <span class="number">₹25-₹500</span>
+          <span class="label">Price Range</span>
+        </div>
+        <div class="stat">
+          <span class="number">4.8★</span>
+          <span class="label">Customer Rating</span>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <a href="/shop" class="btn btn-primary btn-glow"
+          ><i class="fas fa-shopping-bag"></i> Shop All Plants</a
+        >
+        <a href="#featured-products" class="btn btn-outline"
+          ><i class="fas fa-eye"></i> Browse Featured</a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span>Scroll Down</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- Plant Categories -->
+<section class="category-links">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-grid">
+      <a href="/shop#indoor" class="category-card">
+        <div class="category-icon">
+          <i class="fas fa-home"></i>
+        </div>
+        <img
+          src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=400&h=300&fit=crop"
+          alt="Indoor Plants"
+        />
+        <h3>🏠 Indoor Plants</h3>
+        <p>Perfect for home decoration</p>
+        <span class="category-count">6 varieties</span>
+      </a>
+
+      <a href="/shop#outdoor" class="category-card">
+        <div class="category-icon">
+          <i class="fas fa-tree"></i>
+        </div>
+        <img
+          src="https://www.realsimple.com/thmb/P9g1f-xU0Zr2cq2_3dMwfXizZcM=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/impossible-to-kill-outdoor-plants-1-2000-f513b0574cb04674a1bce40b832b28dd.jpg"
+          alt="Outdoor Plants"
+        />
+        <h3>🌳 Outdoor Plants</h3>
+        <p>For gardens and landscapes</p>
+        <span class="category-count">6 varieties</span>
+      </a>
+
+      <a href="/shop#fruit" class="category-card">
+        <div class="category-icon">
+          <i class="fas fa-apple-alt"></i>
+        </div>
+        <img
+          src="https://t3.ftcdn.net/jpg/00/28/04/36/360_F_28043686_jKt2Tir36nqwC34zLBoilXTKgHQPltVK.jpg"
+          alt="Fruit Plants"
+        />
+        <h3>🍎 Fruit Plants</h3>
+        <p>Fresh fruit from your garden</p>
+        <span class="category-count">6 varieties</span>
+      </a>
+
+      <a href="/shop#vegetable" class="category-card">
+        <div class="category-icon">
+          <i class="fas fa-carrot"></i>
+        </div>
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/5811566d20099e23814644fd/1614612987724-H72TGE8G7J4XHXG531E4/dammanns+garden+co+seed+starting+vs+veggie+transplants+seedlings+in+garden.jpg"
+          alt="Vegetable Seedlings"
+        />
+        <h3>🥕 Vegetable Seedlings</h3>
+        <p>Fresh vegetables at home</p>
+        <span class="category-count">7 varieties</span>
+      </a>
+
+      <a href="/shop#seeds" class="category-card">
+        <div class="category-icon">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <img
+          src="https://www.shutterstock.com/image-photo/expert-farmer-sowing-seed-on-600nw-2292508739.jpg"
+          alt="Agriculture Seeds"
+        />
+        <h3>🌾 Agriculture Seeds</h3>
+        <p>Professional farming seeds</p>
+        <span class="category-count">15+ varieties</span>
+      </a>
+
+      <a href="/shop#flowering" class="category-card">
+        <div class="category-icon">
+          <i class="fas fa-flower"></i>
+        </div>
+        <img
+          src="https://media.istockphoto.com/id/1415568863/photo/summer-flower-container-display-in-patio-container-gardening-ideas.jpg?s=612x612&w=0&k=20&c=KmB3q3halsB_Hxc9MWwqacGRtsfST6-6a5KseWBxmWI="
+          alt="Flowering Plants"
+        />
+        <h3>🌸 Flowering Plants</h3>
+        <p>Beautiful blooming plants</p>
+        <span class="category-count">12 varieties</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products section removed per request -->
+
+<!-- Offers & Discounts -->
+<section class="offers-section">
+  <div class="container">
+    <h2 class="section-title">Special Offers</h2>
+    <div class="offers-slider">
+      <div class="offer-card">
+        <div class="offer-content">
+          <div class="offer-badge">50% OFF</div>
+          <h3>Indoor Plant Collection</h3>
+          <p>
+            Buy 2 Get 1 Free on all indoor plants. Perfect for home decoration.
+          </p>
+          <div class="offer-countdown" data-end="2025-12-31">
+            <div class="countdown-item">
+              <span class="countdown-number" id="days">30</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" id="hours">12</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" id="minutes">45</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+          </div>
+          <a href="/shop/indoor-plants" class="btn btn-primary">Shop Now</a>
+        </div>
+        <div class="offer-image">
+          <img
+            src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&h=400&fit=crop"
+            alt="Indoor Plants Offer"
+          />
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-content">
+          <div class="offer-badge">FREE DELIVERY</div>
+          <h3>Smart Garden Kit</h3>
+          <p>
+            Complete IoT kit with sensors, automation, and mobile app
+            integration.
+          </p>
+          <div class="offer-features">
+            <span><i class="fas fa-check"></i> Soil Moisture Sensor</span>
+            <span><i class="fas fa-check"></i> Auto Irrigation</span>
+            <span><i class="fas fa-check"></i> Mobile App</span>
+          </div>
+          <a href="/shop/smart-devices" class="btn btn-primary">Learn More</a>
+        </div>
+        <div class="offer-image">
+          <img
+            src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600&h=400&fit=crop"
+            alt="Smart Garden Kit"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews -->
+<section class="reviews-section">
+  <div class="container">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>
+          "Amazing quality plants! The smart plant finder helped me choose
+          perfect plants for my low-light apartment. Excellent service!"
+        </p>
+        <div class="reviewer">
+          <img
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face"
+            alt="Priya Sharma"
+          />
+          <div class="reviewer-info">
+            <h4>Priya Sharma</h4>
+            <span>Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>
+          "The IoT soil sensors revolutionized my garden! Automated watering and
+          mobile notifications are fantastic. Highly recommended!"
+        </p>
+        <div class="reviewer">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face"
+            alt="Rajesh Kumar"
+          />
+          <div class="reviewer-info">
+            <h4>Rajesh Kumar</h4>
+            <span>Delhi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p>
+          "Professional landscaping service transformed our terrace into a
+          beautiful garden. The team is knowledgeable and punctual!"
+        </p>
+        <div class="reviewer">
+          <img
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face"
+            alt="Anita Verma"
+          />
+          <div class="reviewer-info">
+            <h4>Anita Verma</h4>
+            <span>Bangalore</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-stats">
+      <div class="stat-item">
+        <div class="stat-number">4.8</div>
+        <div class="stat-label">Average Rating</div>
+        <div class="stat-stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2,500+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10,000+</div>
+        <div class="stat-label">Plants Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Customer Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Smart Tips Section -->
+<section class="smart-tips">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Smart Tips for Healthy Plants</h2>
+      <p class="section-subtitle">Expert advice to help your plants thrive</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-image">
+          <img
+            src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=400&h=250&fit=crop"
+            alt="Watering Plants"
+          />
+        </div>
+        <div class="tip-content">
+          <div class="tip-icon">
+            <i class="fas fa-tint"></i>
+          </div>
+          <h3>Watering Guide</h3>
+          <p>
+            Learn the perfect watering schedule for different plants.
+            Overwatering is one of the most common mistakes.
+          </p>
+          <a href="/blogs/watering-guide" class="tip-link"
+            >Read More <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-image">
+          <img
+            src="https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?w=400&h=250&fit=crop"
+            alt="Plant Light"
+          />
+        </div>
+        <div class="tip-content">
+          <div class="tip-icon">
+            <i class="fas fa-sun"></i>
+          </div>
+          <h3>Light Requirements</h3>
+          <p>
+            Understand how much light your plants need and position them
+            accordingly for optimal growth.
+          </p>
+          <a href="/blogs/light-guide" class="tip-link"
+            >Read More <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-image">
+          <img
+            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=250&fit=crop"
+            alt="Seasonal Plants"
+          />
+        </div>
+        <div class="tip-content">
+          <div class="tip-icon">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3>Seasonal Care</h3>
+          <p>
+            Adjust your plant care routine based on seasons. Different plants
+            have different seasonal needs.
+          </p>
+          <a href="/blogs/seasonal-care" class="tip-link"
+            >Read More <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-image">
+          <img
+            src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=400&h=250&fit=crop"
+            alt="Pest Control"
+          />
+        </div>
+        <div class="tip-content">
+          <div class="tip-icon">
+            <i class="fas fa-bug"></i>
+          </div>
+          <h3>Pest Control</h3>
+          <p>
+            Identify and treat common plant pests naturally without harming your
+            plants or the environment.
+          </p>
+          <a href="/blogs/pest-control" class="tip-link"
+            >Read More <i class="fas fa-arrow-right"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="plant-care-widget">
+      <h3><i class="fas fa-calendar-alt"></i> Plant Care Reminders</h3>
+      <p>
+        Get personalized care reminders for your plants via WhatsApp or email!
+      </p>
+      <form class="reminder-form">
+        <input type="text" placeholder="Your Name" required />
+        <input type="tel" placeholder="WhatsApp Number" required />
+        <select required>
+          <option value="">Select Plant Type</option>
+          <option value="indoor">Indoor Plants</option>
+          <option value="outdoor">Outdoor Plants</option>
+          <option value="succulents">Succulents</option>
+          <option value="flowering">Flowering Plants</option>
+        </select>
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-bell"></i> Set Reminders
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Services Highlight -->
+<section class="services-highlight">
+  <div class="container">
+    <h2 class="section-title">Our Professional Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-image">
+          <img
+            src="https://5.imimg.com/data5/SELLER/Default/2025/2/490456396/ZM/KH/BD/183372141/garden-landscaping-services.jpg"
+            alt="Landscaping"
+          />
+          <div class="service-overlay">
+            <a href="/services/landscaping" class="btn btn-light">Learn More</a>
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-mountain"></i> Landscaping</h3>
+          <p>
+            Professional landscape design and installation for homes and
+            commercial spaces.
+          </p>
+          <ul>
+            <li>Custom garden design</li>
+            <li>Plant installation</li>
+            <li>Hardscape elements</li>
+            <li>Maintenance planning</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-image">
+          <img
+            src="https://goodearth.org.in/cochin/wp-content/uploads/2022/05/terrace-garden.jpg"
+            alt="Terrace Garden"
+          />
+          <div class="service-overlay">
+            <a href="/services/terrace-garden" class="btn btn-light"
+              >Learn More</a
+            >
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-building"></i> Terrace Garden</h3>
+          <p>
+            Transform your terrace into a green oasis with our expert setup and
+            design services.
+          </p>
+          <ul>
+            <li>Space optimization</li>
+            <li>Drip irrigation setup</li>
+            <li>Plant selection</li>
+            <li>Weather protection</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-image">
+          <img
+            src="https://www.richgro.com.au/app/uploads/2022/01/Indoor-3-scaled.jpg"
+            alt="Plant Maintenance"
+          />
+          <div class="service-overlay">
+            <a href="/services/maintenance" class="btn btn-light">Learn More</a>
+          </div>
+        </div>
+        <div class="service-content">
+          <h3><i class="fas fa-tools"></i> Plant Maintenance</h3>
+          <p>
+            Regular care and maintenance services to keep your plants healthy
+            and thriving.
+          </p>
+          <ul>
+            <li>Regular health checkups</li>
+            <li>Pruning & trimming</li>
+            <li>Fertilization schedule</li>
+            <li>Pest management</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter & App Download -->
+<section class="newsletter-app">
+  <div class="container">
+    <div class="newsletter-app-content">
+      <div class="newsletter-section">
+        <h3><i class="fas fa-envelope"></i> Stay Updated</h3>
+        <p>
+          Get weekly plant care tips, exclusive offers, and new arrival
+          notifications!
+        </p>
+        <form class="newsletter-form-large">
+          <input type="email" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <div class="newsletter-benefits">
+          <span><i class="fas fa-check"></i> Weekly care tips</span>
+          <span><i class="fas fa-check"></i> Exclusive discounts</span>
+          <span><i class="fas fa-check"></i> New arrivals</span>
+        </div>
+      </div>
+
+      <div class="app-section">
+        <h3><i class="fas fa-mobile-alt"></i> Download Our App</h3>
+        <p>
+          Plant care reminders, smart watering alerts, and shopping on the go!
+        </p>
+        <div class="app-buttons">
+          <a href="#" class="app-button">
+            <img
+              src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+              alt="App Store"
+              class="app-badge"
+            />
+          </a>
+          <a href="#" class="app-button">
+            <img
+              src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+              alt="Google Play"
+              class="app-badge"
+            />
+          </a>
+        </div>
+        <div class="app-features">
+          <span><i class="fas fa-bell"></i> Care reminders</span>
+          <span><i class="fas fa-camera"></i> Plant diagnosis</span>
+          <span><i class="fas fa-shopping-bag"></i> Easy shopping</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %} {% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+<script src="{{ url_for('static', filename='js/products.js') }}"></script>
+{% endblock %}

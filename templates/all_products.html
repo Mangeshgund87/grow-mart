@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}All Flowering Plants - Grow Mart{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Complete Plant Collection</h1>
+        <p>All {{ products|length }} beautiful flowering plants</p>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="container">
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="/static/images/plants/{{ product.image }}" alt="{{ product.name }}">
+                    {% if product.original_price > product.price %}
+                    <div class="discount">{{ ((product.original_price - product.price) / product.original_price * 100)|round|int }}% OFF</div>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <span class="badge">{{ product.care_level|title }}</span>
+                    <h3>{{ product.name }}</h3>
+                    <p class="botanical">{{ product.botanical_name }}</p>
+                    <div class="price">
+                        <span class="current">₹{{ product.price }}</span>
+                        {% if product.original_price > product.price %}
+                        <span class="original">₹{{ product.original_price }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="actions">
+                        <button class="btn-add-cart" data-id="{{ loop.index0 }}" data-name="{{ product.name }}" data-price="{{ product.price }}">Add to Cart</button>
+                        <a href="{{ url_for('product_detail_new', product_id=loop.index0) }}">Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<style>
+.page-header {
+    background: linear-gradient(135deg, #4caf50, #81c784);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.products-section {
+    padding: 3rem 0;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    position: relative;
+    height: 200px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.discount {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e74c3c;
+    color: white;
+    padding: 0.5rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.badge {
+    background: #e8f5e8;
+    color: #2e7d32;
+    padding: 0.25rem 0.75rem;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.product-info h3 {
+    font-size: 1.2rem;
+    margin: 0.75rem 0 0.5rem 0;
+}
+
+.botanical {
+    font-style: italic;
+    color: #666;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.price {
+    margin-bottom: 1rem;
+}
+
+.current {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4caf50;
+}
+
+.original {
+    font-size: 1rem;
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 0.5rem;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 0.5rem;
+}
+
+.actions button, .actions a {
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.actions button {
+    background: #4caf50;
+    color: white;
+}
+
+.actions a {
+    background: #2196f3;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const addButtons = document.querySelectorAll('.btn-add-cart');
+    addButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const id = parseInt(this.dataset.id);
+            const name = this.dataset.name;
+            const price = parseInt(this.dataset.price);
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(name + ' added to cart!');
+        });
+    });
+});
+</script>
+{% endblock %}
